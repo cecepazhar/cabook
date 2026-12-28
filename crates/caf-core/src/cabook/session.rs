@@ -3,11 +3,12 @@
 
 use super::license::{self, Answer, Client};
 use super::service::{self, App, Read, Write};
-use super::{Actor, db_err, export, migrate};
+use super::{Actor, archive, db_err, export, lock, migrate};
 use crate::error::{CafError, IoError};
 use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+use std::path::{Path, PathBuf};
 
 pub const SHOP_URL: &str = "https://cabook.fathforce.com";
 
@@ -124,6 +125,108 @@ pub fn license_refresh_job() -> Result<(), CafError> {
         now: chrono::Utc::now().timestamp(),
     }
     .refresh(&conn, false)
+}
+
+/// Path of the file for `Create` and `Restore`, chosen by the user in a system dialog.
+#[derive(Debug, Deserialize)]
+#[serde(tag = "op", rename_all = "snake_case")]
+pub enum BackupRequest {
+    Status,
+    Create {
+        path: PathBuf,
+        password: String,
+        include_library: bool,
+    },
+    Restore {
+        path: PathBuf,
+        password: String,
+    },
+    Schedule {
+        folder: PathBuf,
+        password: String,
+    },
+    Unschedule,
+}
+
+fn now_ms() -> i64 {
+    chrono::Utc::now().timestamp_millis()
+}
+
+fn absolute(path: &Path) -> Result<(), CafError> {
+    if path.is_absolute() {
+        Ok(())
+    } else {
+        Err(CafError::generic("choose a file".to_owned()))
+    }
+}
+
+/// Backup and restore never ask for a licence.
+pub fn backup(request: &BackupRequest) -> Result<Value, CafError> {
+    let data_dir = crate::paths::data_dir()?;
+    let mut conn = open()?;
+    match request {
+        BackupRequest::Status => {}
+        BackupRequest::Create {
+            path,
+            password,
+            include_library,
+        } => {
+            absolute(path)?;
+            let sealer = archive::Sealer::new(password)?;
+            archive::create(&conn, &data_dir, &sealer, *include_library, path, now_ms())?;
+            archive::mark_done(&conn, now_ms())?;
+        }
+        BackupRequest::Restore { path, password } => {
+            absolute(path)?;
+            let safety = archive::restore(&mut conn, &data_dir, path, password, now_ms())?;
+            return Ok(serde_json::json!({ "safety": safety }));
+        }
+        BackupRequest::Schedule { folder, password } => {
+            archive::schedule(&conn, folder, password)?;
+            // The first file is written now, so a folder that cannot take it shows at once.
+            archive::run_due(&conn, &data_dir, now_ms())?;
+        }
+        BackupRequest::Unschedule => archive::unschedule(&conn)?,
+    }
+    serde_json::to_value(archive::status(&conn, now_ms())?)
+        .map_err(|e| CafError::generic(e.to_string()))
+}
+
+/// Writes the weekly backup when it is due.
+pub fn backup_job() -> Result<(), CafError> {
+    let data_dir = crate::paths::data_dir()?;
+    let conn = open()?;
+    archive::run_due(&conn, &data_dir, now_ms()).map(|_| ())
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(tag = "op", rename_all = "snake_case")]
+pub enum LockRequest {
+    Status,
+    Prepare { password: String },
+    Confirm { words: String },
+    Disable { password: String },
+}
+
+pub fn app_lock(request: &LockRequest) -> Result<Value, CafError> {
+    let data_dir = crate::paths::data_dir()?;
+    match request {
+        LockRequest::Status => {}
+        LockRequest::Prepare { password } => {
+            let words = lock::prepare(&data_dir, password)?;
+            return Ok(serde_json::json!({ "words": words }));
+        }
+        LockRequest::Confirm { words } => lock::confirm(&data_dir, words)?,
+        LockRequest::Disable { password } => lock::disable(&data_dir, password)?,
+    }
+    Ok(serde_json::json!({ "enabled": lock::enabled(&data_dir) }))
+}
+
+/// From the lock screen: set a new password with the recovery code, then open the database.
+pub fn recover(words: &str, password: &str) -> Result<(), CafError> {
+    let data_dir = crate::paths::data_dir()?;
+    lock::recover(&data_dir, words, password)?;
+    crate::vault::unlock_with_password(password).map(|_| ())
 }
 
 /// Opens the shop page. No other address can be opened through this function.

@@ -69,6 +69,9 @@
     "allow-cabook-open-shop",
     "allow-cabook-export",
     "allow-cabook-print-pdf",
+    "allow-cabook-backup",
+    "allow-cabook-lock",
+    "allow-cabook-recover",
     "dialog:default",
     "process:default",
     "fs:default"

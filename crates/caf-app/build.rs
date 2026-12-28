@@ -13,6 +13,9 @@ const COMMANDS: &[&str] = &[
     "cabook_open_shop",
     "cabook_export",
     "cabook_print_pdf",
+    "cabook_backup",
+    "cabook_lock",
+    "cabook_recover",
     // Window controls
     "window_minimize",
     "window_maximize",

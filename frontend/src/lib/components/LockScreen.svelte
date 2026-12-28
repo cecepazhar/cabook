@@ -15,6 +15,7 @@
   import { BRAND_CONFIG } from '$lib/generated/brand';
   import LanguageSwitcher from './LanguageSwitcher.svelte';
   import ProLoginForm from './ProLoginForm.svelte';
+  import Recovery from '$lib/cabook/Recovery.svelte';
   import type { ProAccount } from '$lib/api/pro';
   import { getTheme, setTheme } from '$lib/stores/theme.svelte';
 
@@ -558,6 +559,7 @@
               {isSetup ? t('lock.createVault') : t('lock.unlockVault')}
             {/if}
           </button>
+          {#if !isSetup}<Recovery unlocked={onUnlocked} />{/if}
         </div>
       {:else}
         <ProLoginForm onSignedIn={handleProSignedIn} />

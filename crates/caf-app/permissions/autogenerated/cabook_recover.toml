@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-cabook-recover"
+description = "Enables the cabook_recover command without any pre-configured scope."
+commands.allow = ["cabook_recover"]
+
+[[permission]]
+identifier = "deny-cabook-recover"
+description = "Denies the cabook_recover command without any pre-configured scope."
+commands.deny = ["cabook_recover"]

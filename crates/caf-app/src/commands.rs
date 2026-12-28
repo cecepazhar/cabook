@@ -70,6 +70,28 @@ pub async fn cabook_print_pdf(
 }
 
 #[tauri::command]
+pub async fn cabook_backup(
+    request: cabook::session::BackupRequest,
+) -> Result<serde_json::Value, CafError> {
+    run_guarded("cabook_backup", move || cabook::session::backup(&request)).await
+}
+
+#[tauri::command]
+pub async fn cabook_lock(
+    request: cabook::session::LockRequest,
+) -> Result<serde_json::Value, CafError> {
+    run_guarded("cabook_lock", move || cabook::session::app_lock(&request)).await
+}
+
+#[tauri::command]
+pub async fn cabook_recover(words: String, password: String) -> Result<(), CafError> {
+    run_guarded("cabook_recover", move || {
+        cabook::session::recover(&words, &password)
+    })
+    .await
+}
+
+#[tauri::command]
 pub async fn cabook_open_shop() -> Result<(), CafError> {
     run_guarded("cabook_open_shop", cabook::session::open_shop).await
 }

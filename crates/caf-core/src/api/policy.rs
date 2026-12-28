@@ -62,6 +62,24 @@ pub const COMMAND_POLICIES: &[CommandPolicy] = &[
         returns_list: false,
         module: None,
     },
+    CommandPolicy {
+        name: "cabook_backup",
+        policy: Policy::Session,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
+        name: "cabook_lock",
+        policy: Policy::Session,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
+        name: "cabook_recover",
+        policy: Policy::Public,
+        returns_list: false,
+        module: None,
+    },
     // Window management (Public)
     CommandPolicy {
         name: "splash_ready",

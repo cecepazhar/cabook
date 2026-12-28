@@ -3,6 +3,7 @@
   import { getLocale, setLocale, t } from '$lib/i18n/index.svelte';
   import { readToday } from '$lib/cabook/api';
   import { errorText } from '$lib/cabook/autosave';
+  import { invoke_cabookBackup } from '$lib/api/generated_bindings';
   import { formatDate, tx } from '$lib/cabook/text';
   import type { TodayCard } from '$lib/cabook/types';
 
@@ -15,6 +16,9 @@
   }
   load();
 
+  let remind = $state(false);
+  invoke_cabookBackup({ op: 'status' }).then((s) => (remind = s.remind), () => {});
+
   const link = (card: TodayCard, period: string) =>
     `/buku?${new URLSearchParams({ book: card.book, page: card.page, period })}`;
 </script>
@@ -22,6 +26,9 @@
 <PageContainer surface="none">
   <PageHeader title={t('nav.hari-ini')} />
   {#if data}<p class="mt-0 text-[var(--ca-text-muted)]">{formatDate(data.date, { dateStyle: 'full' })}</p>{/if}
+  {#if remind}
+    <p class="text-sm" role="status">{t('cabook.backupReminder')} <a class="underline" href="/settings">{t('cabook.backupOpen')}</a></p>
+  {/if}
   {#if failure}
     <p role="alert">{failure} <button class="underline" onclick={load}>{t('cabook.retry')}</button></p>
   {:else if data && data.cards.length === 0}

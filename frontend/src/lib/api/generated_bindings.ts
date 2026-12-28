@@ -82,6 +82,18 @@ export async function invoke_cabookPrintPdf(path: string, paper: string, landsca
   return invoke('cabook_print_pdf', { path: path, paper: paper, landscape: landscape });
 }
 
+export async function invoke_cabookBackup(request: any): Promise<any> {
+  return invoke('cabook_backup', { request: request });
+}
+
+export async function invoke_cabookLock(request: any): Promise<any> {
+  return invoke('cabook_lock', { request: request });
+}
+
+export async function invoke_cabookRecover(words: string, password: string): Promise<any> {
+  return invoke('cabook_recover', { words: words, password: password });
+}
+
 export async function invoke_cabookOpenShop(): Promise<any> {
   return invoke('cabook_open_shop');
 }

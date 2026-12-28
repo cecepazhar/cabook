@@ -44,3 +44,11 @@ Tidak dilakukan: deploy, rilis, tag, belanja, kirim pesan, ubah `caframework` da
 - Reset oleh admin tidak memakai jatah pindah, dan komputer lama diberi tahu `device_released` saat verifikasi.
 - Branch GCC dikerjakan di worktree `C:\Product\gcc-cabook-license` karena folder `C:\Product\gcc` berisi perubahan Anda yang belum di-commit.
 - Build rilis wajib diberi `CA_LICENSE_PUBKEY_V1` (public key produksi GCC). `CABOOK_TEST_BUILD=1` hanya untuk uji lokal.
+
+## Cadangan dan kunci (fase 7)
+
+- Pemulihan mengganti isi basis data, bukan berkasnya, sehingga skema tetap yang terbaru. Cadangan dari versi lebih baru ditolak.
+- Token lisensi, jam lisensi, daftar paket terpasang, dan pengaturan cadangan komputer ini tidak pernah ikut.
+- Cadangan mingguan menyimpan kunci turunan (bukan kata sandi) di dalam basis data terenkripsi.
+- Tab "Cadangkan & Pulihkan" bawaan kerangka diganti dengan milik CABook.
+- Uji gerbang 7 memakai empat buku dengan kunci edisi berbeda di inti; uji dengan empat edisi asli menunggu fase 11. Dialog pilih berkas tidak diklik otomatis, perintah di baliknya yang dipanggil.

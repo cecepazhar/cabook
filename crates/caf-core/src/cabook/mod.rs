@@ -1,10 +1,12 @@
 //! CABook product data layer. Repository functions take a connection and an actor, so they
 //! can be tested on a real encrypted database without a session.
 
+pub mod archive;
 pub mod catalog;
 pub mod data;
 pub mod export;
 pub mod license;
+pub mod lock;
 pub mod service;
 pub mod session;
 pub mod store;

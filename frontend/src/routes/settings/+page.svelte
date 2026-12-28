@@ -1,10 +1,9 @@
 <script lang="ts">
+  import BackupSettings from "$lib/cabook/BackupSettings.svelte";
   import { onMount } from "svelte";
   import { page } from "$app/state";
   import { changeMasterPassword, MIN_VAULT_PASSWORD_LEN } from "$lib/api/vault";
   import {
-    exportEncryptedBackup,
-    importEncryptedBackup,
   } from "$lib/api/backup";
   import {
     listJobs,
@@ -486,86 +485,15 @@
     }
   }
 
-  let backupPassphrase = $state("");
-  let showBackupPassphrase = $state(false);
   let backupMsg = $state("");
   let backupMsgKind = $state<"success" | "error">("success");
-  let restorePassphrase = $state("");
-  let showRestorePassphrase = $state(false);
   let restoreMsg = $state("");
   let restoreMsgKind = $state<"success" | "error">("success");
   let lastSuccessfulBackupTime = $state<string | null>(null);
   let backupFolder = $state("");
   let backupRetention = $state(5);
 
-  async function handleExport(e: Event) {
-    e.preventDefault();
-    if (backupPassphrase.length < 8) {
-      showToast(t("settings.backup.errPassphrase"), "error");
-      return;
-    }
 
-    try {
-      showToast(t("settings.backup.creating"), "info");
-      const data = await exportEncryptedBackup(backupPassphrase);
-
-      const blob = new Blob([new Uint8Array(data)], {
-        type: "application/octet-stream",
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${APP_CONFIG.slug}-backup-${new Date().toISOString().split("T")[0]}.catb`;
-      a.click();
-      URL.revokeObjectURL(url);
-
-      lastSuccessfulBackupTime = new Date().toLocaleTimeString();
-      showToast(t("settings.backup.savedToast"), "success");
-      backupPassphrase = "";
-    } catch (err: any) {
-      showToast(err?.message || t("settings.backup.exportFailed"), "error");
-    }
-  }
-
-  async function handleImport(e: Event) {
-    e.preventDefault();
-    if (restorePassphrase.length < 8) {
-      showToast(t("settings.backup.errPassphrase"), "error");
-      return;
-    }
-
-    try {
-      const input = document.createElement("input");
-      input.type = "file";
-      input.accept = ".catb,.enc,.txt,.bin";
-      input.onchange = async () => {
-        const file = input.files?.[0];
-        if (!file) return;
-
-        showToast(t("settings.backup.importing"), "info");
-
-        const reader = new FileReader();
-        reader.onload = async (event) => {
-          try {
-            const buffer = event.target?.result as ArrayBuffer;
-            const bytes = Array.from(new Uint8Array(buffer));
-            await importEncryptedBackup(bytes, restorePassphrase);
-            showToast(t("settings.backup.restored"), "success");
-            restorePassphrase = "";
-          } catch (err: any) {
-            showToast(
-              err?.message || t("settings.backup.restoreFailed"),
-              "error",
-            );
-          }
-        };
-        reader.readAsArrayBuffer(file);
-      };
-      input.click();
-    } catch (err: any) {
-      showToast(err?.message || t("settings.backup.restoreFailed"), "error");
-    }
-  }
 
   let schedulerJobs = $state<JobStatusDto[]>([]);
   let schedulerHistory = $state<JobRunRecord[]>([]);
@@ -1881,231 +1809,7 @@
       </div>
     </div>
   {:else if activeTab === "backup"}
-    <div class="{CARD} space-y-8">
-      <div>
-        <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
-          {t("settings.backup.title")}
-        </h2>
-        <p class="{MUTED} text-sm mt-1">{t("settings.backup.subtitle")}</p>
-      </div>
-
-      {#if lastSuccessfulBackupTime}
-        <div
-          class="p-3 bg-[var(--ca-brand)] border border-[var(--ca-brand)] rounded-md"
-        >
-          <p class="text-xs text-[var(--ca-brand)] font-medium">
-            Last successful backup: {lastSuccessfulBackupTime}
-          </p>
-        </div>
-      {/if}
-
-      <div class="space-y-4">
-        <h3 class="text-base font-semibold text-[var(--ca-text-primary)]">
-          Scheduled Backup & Retention
-        </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg">
-          <div>
-            <label for="backup-folder" class={LABEL}
-              >Backup Destination Folder</label
-            >
-            <input
-              id="backup-folder"
-              type="text"
-              bind:value={backupFolder}
-              class={INPUT}
-            />
-          </div>
-          <div>
-            <label for="backup-retention" class={LABEL}
-              >Retention (Copies kept)</label
-            >
-            <input
-              id="backup-retention"
-              type="number"
-              min="1"
-              max="50"
-              bind:value={backupRetention}
-              class={INPUT}
-            />
-          </div>
-        </div>
-      </div>
-
-      <hr class="border-[var(--ca-border)]" />
-
-      <div class="space-y-4">
-        <h3 class="text-base font-semibold text-[var(--ca-text-primary)]">
-          {t("settings.backup.exportTitle")}
-        </h3>
-        <p class="text-xs {MUTED}">{t("settings.backup.exportBody")}</p>
-        <form onsubmit={handleExport} class="max-w-md space-y-4 pt-2">
-          <div>
-            <label for="backup-pass" class={LABEL}
-              >{t("settings.backup.exportPassphrase")}</label
-            >
-            <div class="relative">
-              <input
-                id="backup-pass"
-                type={showBackupPassphrase ? "text" : "password"}
-                minlength="8"
-                required
-                bind:value={backupPassphrase}
-                class="{INPUT} pr-10"
-              />
-              <button
-                type="button"
-                onclick={() => (showBackupPassphrase = !showBackupPassphrase)}
-                class={EYE_BUTTON}
-                aria-label={showBackupPassphrase
-                  ? t("settings.backup.hidePassphrase")
-                  : t("settings.backup.showPassphrase")}
-                title={showBackupPassphrase
-                  ? t("settings.backup.hidePassphrase")
-                  : t("settings.backup.showPassphrase")}
-              >
-                {#if showBackupPassphrase}
-                  <svg
-                    class="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
-                    />
-                  </svg>
-                {:else}
-                  <svg
-                    class="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                    />
-                  </svg>
-                {/if}
-              </button>
-            </div>
-          </div>
-          {#if backupMsg}
-            <p
-              class="text-xs {backupMsgKind === 'success'
-                ? 'text-[var(--ca-success)]'
-                : 'text-[var(--ca-danger)]'}"
-            >
-              {backupMsg}
-            </p>
-          {/if}
-          <button
-            type="submit"
-            class="px-4 py-2 bg-[var(--ca-brand)] hover:bg-[var(--ca-brand)]/90 text-[var(--ca-brand-contrast)] text-sm font-medium rounded-md transition-colors"
-          >
-            {t("settings.backup.exportButton")}
-          </button>
-        </form>
-      </div>
-
-      <hr class="border-[var(--ca-border)]" />
-
-      <div class="space-y-4">
-        <h3 class="text-base font-semibold text-[var(--ca-text-primary)]">
-          {t("settings.backup.restoreTitle")}
-        </h3>
-        <p class="text-xs {MUTED}">{t("settings.backup.restoreBody")}</p>
-        <form onsubmit={handleImport} class="max-w-md space-y-4 pt-2">
-          <div>
-            <label for="restore-pass" class={LABEL}
-              >{t("settings.backup.restorePassphrase")}</label
-            >
-            <div class="relative">
-              <input
-                id="restore-pass"
-                type={showRestorePassphrase ? "text" : "password"}
-                required
-                bind:value={restorePassphrase}
-                class="{INPUT} pr-10"
-              />
-              <button
-                type="button"
-                onclick={() => (showRestorePassphrase = !showRestorePassphrase)}
-                class={EYE_BUTTON}
-                aria-label={showRestorePassphrase
-                  ? t("settings.backup.hidePassphrase")
-                  : t("settings.backup.showPassphrase")}
-                title={showRestorePassphrase
-                  ? t("settings.backup.hidePassphrase")
-                  : t("settings.backup.showPassphrase")}
-              >
-                {#if showRestorePassphrase}
-                  <svg
-                    class="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
-                    />
-                  </svg>
-                {:else}
-                  <svg
-                    class="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                    />
-                  </svg>
-                {/if}
-              </button>
-            </div>
-          </div>
-          {#if restoreMsg}
-            <p
-              class="text-xs {restoreMsgKind === 'success'
-                ? 'text-[var(--ca-success)]'
-                : 'text-[var(--ca-danger)]'}"
-            >
-              {restoreMsg}
-            </p>
-          {/if}
-          <button
-            type="submit"
-            class="px-4 py-2 bg-[var(--ca-warning)] hover:bg-[var(--ca-warning)]/90 text-white text-sm font-medium rounded-md transition-colors"
-          >
-            {t("settings.backup.restoreButton")}
-          </button>
-        </form>
-      </div>
-    </div>
+    <div class={CARD}><BackupSettings /></div>
   {:else if activeTab === "schedules"}
     <div class="{CARD} space-y-8">
       <div>

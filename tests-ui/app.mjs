@@ -23,7 +23,8 @@ export async function launch(dir, env = {}, port = 9333) {
   });
   const exited = new Promise((resolve) => child.once('exit', resolve));
   const app = await connect(port);
-  await app.waitFor('document.querySelector("main")');
+  // A locked app shows the password field instead of the pages.
+  await app.waitFor('document.querySelector("main, #master-password")');
 
   const q = JSON.stringify;
   const found = (selector) => `document.querySelector(${q(selector)})`;

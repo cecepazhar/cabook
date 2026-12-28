@@ -31,8 +31,13 @@ export async function connect(port = 9333, timeoutMs = 60_000) {
     if (message.error) done.reject(new Error(message.error.message));
     else done.resolve(message.result);
   };
+  socket.onclose = () => {
+    for (const { reject } of waiting.values()) reject(new Error('the window closed'));
+    waiting.clear();
+  };
   const send = (method, params = {}) =>
     new Promise((resolve, reject) => {
+      if (socket.readyState !== WebSocket.OPEN) return reject(new Error('the window closed'));
       const id = ++next;
       waiting.set(id, { resolve, reject });
       socket.send(JSON.stringify({ id, method, params }));

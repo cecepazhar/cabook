@@ -89,10 +89,10 @@ Sumber tugas: `task.md` di folder catatan. Keputusan: `docs/KEPUTUSAN.md`. Statu
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 7.1 | TODO | .cabook = ZIP with manifest.json (kind: "backup", versions, SHA-256), vault.cafbak, option |  |
-| 7.2 | TODO | Restore: verify everything first, make a safety copy of the current data, replace all or n |  |
-| 7.3 | TODO | Weekly job, retention of 8 files, never deletes foreign files, reminder after 30 days. |  |
-| 7.4 | TODO | App lock: password, 24-word recovery code that must be confirmed, device secret file remov |  |
+| 7.1 | DONE | .cabook = ZIP with manifest.json (kind: "backup", versions, SHA-256), vault.cafbak, option | tes inti dan aplikasi, bukti/fase-7/ |
+| 7.2 | DONE | Restore: verify everything first, make a safety copy of the current data, replace all or n | byte rusak, terpotong, sandi salah, tulis gagal: data tetap |
+| 7.3 | DONE | Weekly job, retention of 8 files, never deletes foreign files, reminder after 30 days. | retensi 8, berkas asing aman, pengingat 30 hari |
+| 7.4 | DONE | App lock: password, 24-word recovery code that must be confirmed, device secret file remov | kunci, 24 kata, pemulihan, dan jalan kembali teruji di aplikasi |
 
 ## Fase 8: Ramadan release gate
 
@@ -148,4 +148,4 @@ Lihat `PROMPT-LANJUT.md`.
 
 ## Gerbang
 
-Gerbang 0 sampai 4 dan 6 lulus (bukti di `docs/bukti/`, tidak ikut git). Gerbang 5 lulus untuk edisi contoh; halaman Ramadan diperiksa di fase 8.
+Gerbang 0 sampai 4, 6, dan 7 lulus (bukti di `docs/bukti/`, tidak ikut git). Gerbang 5 lulus untuk edisi contoh; halaman Ramadan diperiksa di fase 8.

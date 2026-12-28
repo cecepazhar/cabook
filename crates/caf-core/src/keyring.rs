@@ -363,6 +363,29 @@ pub fn rewrap_password_slot(
     new_password: &str,
 ) -> Result<(), CafError> {
     let keys = unwrap_with_password(keyring, old_password)?;
+    set_password_slot(keyring, &keys, new_password)
+}
+
+/// Sets a new password using the recovery code, for a password that is lost.
+pub fn reset_password_with_recovery(
+    keyring: &mut Keyring,
+    recovery_entropy: &[u8],
+    new_password: &str,
+) -> Result<(), CafError> {
+    if new_password.len() < MIN_MASTER_PASSWORD_LEN {
+        return Err(keyring_err(format!(
+            "new password must be at least {MIN_MASTER_PASSWORD_LEN} characters (D-7)"
+        )));
+    }
+    let keys = unwrap_with_recovery(keyring, recovery_entropy)?;
+    set_password_slot(keyring, &keys, new_password)
+}
+
+fn set_password_slot(
+    keyring: &mut Keyring,
+    keys: &UnwrappedKeys,
+    new_password: &str,
+) -> Result<(), CafError> {
     let payload = make_payload(&keys.dek, &keys.bk);
 
     let salt_pw = random_salt();

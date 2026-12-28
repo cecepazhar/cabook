@@ -14,6 +14,15 @@ pub const MAGIC: &[u8; 8] = b"CAFBAK\0\0";
 pub const FORMAT_VERSION: u16 = 2;
 pub const APP_ID: &str = "com.cabook.app";
 
+/// Tables that belong to this installation, never to a backup: a restore must not bring back a
+/// licence, move the licence clock, or claim a pack is installed.
+pub const LOCAL_TABLES: &[&str] = &[
+    "schema_version",
+    "license_tokens",
+    "license_clock",
+    "edition_packs",
+];
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum BackupAuthMode {
@@ -303,7 +312,7 @@ pub fn dump_database_tables(conn: &rusqlite::Connection) -> Result<Vec<TableDump
             .collect::<Result<Vec<_>, _>>()
             .map_err(|e| CafError::Db(DbError::Generic(format!("{e}"))))?;
 
-        if columns.is_empty() {
+        if columns.is_empty() || LOCAL_TABLES.contains(&name.as_str()) {
             continue;
         }
 
@@ -370,6 +379,9 @@ pub fn restore_database_tables(
         .map_err(|e| CafError::Db(DbError::Generic(format!("defer foreign keys: {e}"))))?;
 
     for table in tables {
+        if LOCAL_TABLES.contains(&table.name.as_str()) {
+            continue;
+        }
         tx.execute(&format!("DELETE FROM \"{}\";", table.name), [])
             .map_err(|e| {
                 CafError::Db(DbError::Generic(format!("clear table {}: {e}", table.name)))
@@ -459,6 +471,16 @@ pub fn restore_database_tables(
         .map_err(|e| CafError::Db(DbError::Generic(format!("re-enable foreign keys: {e}"))))?;
 
     Ok(())
+}
+
+/// The key a password gives with this salt.
+pub fn passphrase_key(passphrase: &str, salt: &[u8; 32]) -> Result<Zeroizing<[u8; 32]>, CafError> {
+    derive_key_argon2(passphrase, salt)
+}
+
+/// Encrypts a payload under a key from [`passphrase_key`]; the salt travels in the header.
+pub fn seal(payload: &BackupPayload, salt: &[u8; 32], key: &[u8; 32]) -> Result<Vec<u8>, CafError> {
+    pack_and_encrypt(payload, salt, BackupAuthMode::Passphrase, key)
 }
 
 fn derive_key_argon2(passphrase: &str, salt: &[u8; 32]) -> Result<Zeroizing<[u8; 32]>, CafError> {
@@ -615,7 +637,8 @@ pub fn derive_key_from_bk_for_test(bk: &[u8; 32], salt: &[u8; 32]) -> Zeroizing<
     derive_key_from_bk(bk, salt)
 }
 
-pub fn test_decrypt_payload(data: &[u8], passphrase: &str) -> Result<BackupPayload, CafError> {
+/// Decrypts a passphrase backup.
+pub fn open_sealed(data: &[u8], passphrase: &str) -> Result<BackupPayload, CafError> {
     let (header, header_len) = parse_header_meta(data)?;
     let salt_bytes = hex::decode(&header.salt)
         .map_err(|e| CafError::Vault(VaultError::Generic(format!("invalid salt: {e}"))))?;
@@ -646,4 +669,8 @@ pub fn test_decrypt_payload(data: &[u8], passphrase: &str) -> Result<BackupPaylo
     let payload: BackupPayload = serde_json::from_slice(&plaintext)
         .map_err(|e| CafError::Vault(VaultError::Generic(format!("json: {e}"))))?;
     Ok(payload)
+}
+
+pub fn test_decrypt_payload(data: &[u8], passphrase: &str) -> Result<BackupPayload, CafError> {
+    open_sealed(data, passphrase)
 }

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-cabook-backup"
+description = "Enables the cabook_backup command without any pre-configured scope."
+commands.allow = ["cabook_backup"]
+
+[[permission]]
+identifier = "deny-cabook-backup"
+description = "Denies the cabook_backup command without any pre-configured scope."
+commands.deny = ["cabook_backup"]
