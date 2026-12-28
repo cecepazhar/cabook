@@ -62,6 +62,30 @@ inactiveSessionSleep: boolean;
 lowPowerMode: boolean;
 }
 
+export async function invoke_cabookRead(request: any): Promise<any> {
+  return invoke('cabook_read', { request: request });
+}
+
+export async function invoke_cabookWrite(request: any): Promise<any> {
+  return invoke('cabook_write', { request: request });
+}
+
+export async function invoke_cabookLicense(request: any): Promise<any> {
+  return invoke('cabook_license', { request: request });
+}
+
+export async function invoke_cabookExport(request: any): Promise<any> {
+  return invoke('cabook_export', { request: request });
+}
+
+export async function invoke_cabookPrintPdf(path: string, paper: string, landscape: boolean): Promise<any> {
+  return invoke('cabook_print_pdf', { path: path, paper: paper, landscape: landscape });
+}
+
+export async function invoke_cabookOpenShop(): Promise<any> {
+  return invoke('cabook_open_shop');
+}
+
 export async function invoke_windowMinimize(): Promise<void> {
   return invoke('window_minimize');
 }
@@ -199,71 +223,83 @@ export async function invoke_aiChat(prompt: string, privacyLevel: any | null, co
 }
 
 export async function invoke_aiGetProviders(): Promise<any[]> {
-  return invoke('ai_get_providers');
+  throw new Error('Command ai_get_providers belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiSaveProvider(provider: any): Promise<any> {
-  return invoke('ai_save_provider', { provider: provider });
+  void [provider];
+  throw new Error('Command ai_save_provider belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiDeleteProvider(id: string): Promise<any> {
-  return invoke('ai_delete_provider', { id: id });
+  void [id];
+  throw new Error('Command ai_delete_provider belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiGetRoutingMatrix(): Promise<any[]> {
-  return invoke('ai_get_routing_matrix');
+  throw new Error('Command ai_get_routing_matrix belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiSaveRoutingRule(rule: any): Promise<any> {
-  return invoke('ai_save_routing_rule', { rule: rule });
+  void [rule];
+  throw new Error('Command ai_save_routing_rule belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiGetPersonas(): Promise<any[]> {
-  return invoke('ai_get_personas');
+  throw new Error('Command ai_get_personas belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiSavePersona(persona: any): Promise<any> {
-  return invoke('ai_save_persona', { persona: persona });
+  void [persona];
+  throw new Error('Command ai_save_persona belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiDeletePersona(id: string): Promise<any> {
-  return invoke('ai_delete_persona', { id: id });
+  void [id];
+  throw new Error('Command ai_delete_persona belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiGetHabits(): Promise<any[]> {
-  return invoke('ai_get_habits');
+  throw new Error('Command ai_get_habits belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiSearchHabits(query: string, limit: number | null): Promise<any[]> {
-  return invoke('ai_search_habits', { query: query, limit: limit });
+  void [query, limit];
+  throw new Error('Command ai_search_habits belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiToggleHabitPin(id: string): Promise<boolean> {
-  return invoke('ai_toggle_habit_pin', { id: id });
+  void [id];
+  throw new Error('Command ai_toggle_habit_pin belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiDeleteHabit(id: string): Promise<any> {
-  return invoke('ai_delete_habit', { id: id });
+  void [id];
+  throw new Error('Command ai_delete_habit belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiGetSkills(): Promise<any[]> {
-  return invoke('ai_get_skills');
+  throw new Error('Command ai_get_skills belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiSaveSkill(skill: any): Promise<any> {
-  return invoke('ai_save_skill', { skill: skill });
+  void [skill];
+  throw new Error('Command ai_save_skill belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiDeleteSkill(id: string): Promise<any> {
-  return invoke('ai_delete_skill', { id: id });
+  void [id];
+  throw new Error('Command ai_delete_skill belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiDispatchTask(taskType: string, query: string, terminalCtx: any | null): Promise<any> {
-  return invoke('ai_dispatch_task', { taskType: taskType, query: query, terminalCtx: terminalCtx });
+  void [taskType, query, terminalCtx];
+  throw new Error('Command ai_dispatch_task belongs to a module disabled in app.toml');
 }
 
 export async function invoke_aiDispatchTaskWithSkill(taskType: string, query: string, skillName: string | null, terminalCtx: any | null): Promise<any> {
-  return invoke('ai_dispatch_task_with_skill', { taskType: taskType, query: query, skillName: skillName, terminalCtx: terminalCtx });
+  void [taskType, query, skillName, terminalCtx];
+  throw new Error('Command ai_dispatch_task_with_skill belongs to a module disabled in app.toml');
 }
 
 export async function invoke_submitFeedback(rating: number, content: string, name: string | null, profession: string | null): Promise<any> {

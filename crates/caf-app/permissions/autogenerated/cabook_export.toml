@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-cabook-export"
+description = "Enables the cabook_export command without any pre-configured scope."
+commands.allow = ["cabook_export"]
+
+[[permission]]
+identifier = "deny-cabook-export"
+description = "Denies the cabook_export command without any pre-configured scope."
+commands.deny = ["cabook_export"]

@@ -21,10 +21,12 @@ pub struct Ctx<'a> {
 
 impl Ctx<'_> {
     fn licensed(&self) -> Result<(), CafError> {
-        if self.license.may_write(&self.edition.manifest.key) {
+        if self.license.may_write(&self.edition.manifest.sku) {
             Ok(())
         } else {
-            Err(CafError::Auth(AuthError::Generic("edition is read only without a licence".into())))
+            Err(CafError::Auth(AuthError::Generic(
+                "edition is read only without a licence".into(),
+            )))
         }
     }
 
@@ -32,7 +34,11 @@ impl Ctx<'_> {
     fn writable(&self, conn: &Connection, book: &str) -> Result<(), CafError> {
         self.licensed()?;
         let key: Option<String> = conn
-            .query_row("SELECT edition_key FROM books WHERE id = ?1 AND deleted_at IS NULL", [book], |r| r.get(0))
+            .query_row(
+                "SELECT edition_key FROM books WHERE id = ?1 AND deleted_at IS NULL",
+                [book],
+                |r| r.get(0),
+            )
             .optional()
             .map_err(db_err)?;
         match key {
@@ -57,7 +63,10 @@ fn user_key() -> String {
     format!("u-{}", chars.collect::<String>())
 }
 
-fn in_tx<T>(conn: &mut Connection, f: impl FnOnce(&Transaction) -> Result<T, CafError>) -> Result<T, CafError> {
+fn in_tx<T>(
+    conn: &mut Connection,
+    f: impl FnOnce(&Transaction) -> Result<T, CafError>,
+) -> Result<T, CafError> {
     let tx = conn.transaction().map_err(db_err)?;
     let out = f(&tx)?;
     tx.commit().map_err(db_err)?;
@@ -68,13 +77,28 @@ fn log_insert(tx: &Transaction, a: &Actor, table: &str, id: &str) -> Result<(), 
     sync::insert(tx, table, id, &a.profile_id, &a.device_id).map(|_| ())
 }
 
-fn soft_delete_row(tx: &Transaction, a: &Actor, table: &'static str, id: &str) -> Result<(), CafError> {
-    let sql = format!("UPDATE {table} SET deleted_at = ?1, updated_at = ?1, rev = rev + 1 WHERE id = ?2 RETURNING rev");
-    let rev: i64 = tx.query_row(&sql, params![a.now_ms, id], |r| r.get(0)).map_err(db_err)?;
+fn soft_delete_row(
+    tx: &Transaction,
+    a: &Actor,
+    table: &'static str,
+    id: &str,
+) -> Result<(), CafError> {
+    let sql = format!(
+        "UPDATE {table} SET deleted_at = ?1, updated_at = ?1, rev = rev + 1 WHERE id = ?2 RETURNING rev"
+    );
+    let rev: i64 = tx
+        .query_row(&sql, params![a.now_ms, id], |r| r.get(0))
+        .map_err(db_err)?;
     sync::soft_delete(tx, table, id, rev, &a.profile_id, &a.device_id).map(|_| ())
 }
 
-fn log_update(tx: &Transaction, a: &Actor, table: &str, id: &str, rev: i64) -> Result<(), CafError> {
+fn log_update(
+    tx: &Transaction,
+    a: &Actor,
+    table: &str,
+    id: &str,
+    rev: i64,
+) -> Result<(), CafError> {
     sync::update(tx, table, id, rev, &a.profile_id, &a.device_id).map(|_| ())
 }
 
@@ -100,6 +124,36 @@ pub fn create_book(conn: &mut Connection, ctx: &Ctx, title: &str) -> Result<Stri
     Ok(id)
 }
 
+pub fn rename_book(
+    conn: &mut Connection,
+    ctx: &Ctx,
+    book: &str,
+    title: &str,
+) -> Result<(), CafError> {
+    ctx.writable(conn, book)?;
+    let title = title.trim();
+    if title.is_empty() || title.chars().count() > 120 {
+        return Err(invalid("title must have 1 to 120 characters"));
+    }
+    let a = ctx.actor;
+    in_tx(conn, |tx| {
+        let rev: i64 = tx
+            .query_row(
+                "UPDATE books SET title = ?1, updated_at = ?2, rev = rev + 1 WHERE id = ?3 RETURNING rev",
+                params![title, a.now_ms, book],
+                |r| r.get(0),
+            )
+            .map_err(db_err)?;
+        log_update(tx, a, "books", book, rev)
+    })
+}
+
+/// Soft delete: the rows of the book stay in the database and in backups.
+pub fn delete_book(conn: &mut Connection, ctx: &Ctx, book: &str) -> Result<(), CafError> {
+    ctx.writable(conn, book)?;
+    in_tx(conn, |tx| soft_delete_row(tx, ctx.actor, "books", book))
+}
+
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct PersonRow {
     pub id: String,
@@ -113,7 +167,14 @@ pub fn people(conn: &Connection, book: &str) -> Result<Vec<PersonRow>, CafError>
         .prepare("SELECT id, name, role, hidden FROM people WHERE book_id = ?1 AND deleted_at IS NULL ORDER BY sort, created_at, id")
         .map_err(db_err)?;
     let rows = stmt
-        .query_map([book], |r| Ok(PersonRow { id: r.get(0)?, name: r.get(1)?, role: r.get(2)?, hidden: r.get(3)? }))
+        .query_map([book], |r| {
+            Ok(PersonRow {
+                id: r.get(0)?,
+                name: r.get(1)?,
+                role: r.get(2)?,
+                hidden: r.get(3)?,
+            })
+        })
         .map_err(db_err)?;
     rows.collect::<Result<_, _>>().map_err(db_err)
 }
@@ -123,13 +184,26 @@ fn person_input<'n>(ctx: &Ctx, name: &'n str, role: &str) -> Result<&'n str, Caf
     if name.is_empty() || name.chars().count() > 80 {
         return Err(invalid("name must have 1 to 80 characters"));
     }
-    if !ctx.edition.manifest.people.roles.iter().any(|r| r.key == role) {
+    if !ctx
+        .edition
+        .manifest
+        .people
+        .roles
+        .iter()
+        .any(|r| r.key == role)
+    {
         return Err(invalid("unknown role"));
     }
     Ok(name)
 }
 
-pub fn add_person(conn: &mut Connection, ctx: &Ctx, book: &str, name: &str, role: &str) -> Result<String, CafError> {
+pub fn add_person(
+    conn: &mut Connection,
+    ctx: &Ctx,
+    book: &str,
+    name: &str,
+    role: &str,
+) -> Result<String, CafError> {
     ctx.writable(conn, book)?;
     let name = person_input(ctx, name, role)?;
     let (id, a) = (new_id(), ctx.actor);
@@ -146,7 +220,15 @@ pub fn add_person(conn: &mut Connection, ctx: &Ctx, book: &str, name: &str, role
 }
 
 /// Renames, changes the role, hides or shows. Data of a hidden person is kept.
-pub fn update_person(conn: &mut Connection, ctx: &Ctx, book: &str, id: &str, name: &str, role: &str, hidden: bool) -> Result<(), CafError> {
+pub fn update_person(
+    conn: &mut Connection,
+    ctx: &Ctx,
+    book: &str,
+    id: &str,
+    name: &str,
+    role: &str,
+    hidden: bool,
+) -> Result<(), CafError> {
     ctx.writable(conn, book)?;
     let name = person_input(ctx, name, role)?;
     let a = ctx.actor;
@@ -160,7 +242,13 @@ pub fn update_person(conn: &mut Connection, ctx: &Ctx, book: &str, id: &str, nam
             )
             .optional()
             .map_err(db_err)?;
-        log_update(tx, a, "people", id, rev.ok_or_else(|| invalid("person not found"))?)
+        log_update(
+            tx,
+            a,
+            "people",
+            id,
+            rev.ok_or_else(|| invalid("person not found"))?,
+        )
     })
 }
 
@@ -191,7 +279,14 @@ pub fn custom_items(conn: &Connection, book: &str) -> Result<Vec<CustomItem>, Ca
         .map_err(db_err)?;
     let rows = stmt
         .query_map([book], |r| {
-            Ok(CustomItem { list: r.get(0)?, key: r.get(1)?, label: r.get(2)?, points: r.get(3)?, sort: r.get(4)?, hidden: r.get(5)? })
+            Ok(CustomItem {
+                list: r.get(0)?,
+                key: r.get(1)?,
+                label: r.get(2)?,
+                points: r.get(3)?,
+                sort: r.get(4)?,
+                hidden: r.get(5)?,
+            })
         })
         .map_err(db_err)?;
     rows.collect::<Result<_, _>>().map_err(db_err)
@@ -209,7 +304,13 @@ pub fn custom_fields(conn: &Connection, book: &str) -> Result<Vec<CustomField>, 
                 "number" => FieldType::Number,
                 _ => FieldType::Text,
             };
-            Ok(CustomField { block: r.get(0)?, key: r.get(1)?, label: r.get(2)?, kind, hidden: r.get(4)? })
+            Ok(CustomField {
+                block: r.get(0)?,
+                key: r.get(1)?,
+                label: r.get(2)?,
+                kind,
+                hidden: r.get(4)?,
+            })
         })
         .map_err(db_err)?;
     rows.collect::<Result<_, _>>().map_err(db_err)
@@ -223,10 +324,22 @@ fn label_input(label: &str) -> Result<&str, CafError> {
     Ok(label)
 }
 
-pub fn add_item(conn: &mut Connection, ctx: &Ctx, book: &str, list: &str, label: &str) -> Result<String, CafError> {
+pub fn add_item(
+    conn: &mut Connection,
+    ctx: &Ctx,
+    book: &str,
+    list: &str,
+    label: &str,
+) -> Result<String, CafError> {
     ctx.writable(conn, book)?;
     let label = label_input(label)?;
-    if !ctx.edition.lists.lists.get(list).is_some_and(|l| l.extensible) {
+    if !ctx
+        .edition
+        .lists
+        .lists
+        .get(list)
+        .is_some_and(|l| l.extensible)
+    {
         return Err(invalid("this list cannot be extended"));
     }
     let (id, key, a) = (new_id(), user_key(), ctx.actor);
@@ -242,6 +355,12 @@ pub fn add_item(conn: &mut Connection, ctx: &Ctx, book: &str, list: &str, label:
     Ok(key)
 }
 
+pub struct ItemChange<'a> {
+    pub label: Option<&'a str>,
+    pub sort: Option<i64>,
+    pub hidden: bool,
+}
+
 /// Renames, reorders or hides an item, whether it came from the pack or from the user.
 pub fn change_item(
     conn: &mut Connection,
@@ -249,13 +368,21 @@ pub fn change_item(
     book: &str,
     list: &str,
     key: &str,
-    label: Option<&str>,
-    sort: Option<i64>,
-    hidden: bool,
+    change: &ItemChange,
 ) -> Result<(), CafError> {
+    let ItemChange {
+        label,
+        sort,
+        hidden,
+    } = *change;
     ctx.writable(conn, book)?;
     let label = label.map(label_input).transpose()?;
-    let in_pack = ctx.edition.lists.lists.get(list).is_some_and(|l| l.items.iter().any(|i| i.key == key));
+    let in_pack = ctx
+        .edition
+        .lists
+        .lists
+        .get(list)
+        .is_some_and(|l| l.items.iter().any(|i| i.key == key));
     let a = ctx.actor;
     in_tx(conn, |tx| {
         let found: Option<(String, i64)> = tx
@@ -285,12 +412,24 @@ pub fn change_item(
 }
 
 /// New field in a `fields` block, or new column in a table or a grid with a fields axis.
-pub fn add_field(conn: &mut Connection, ctx: &Ctx, book: &str, block: &str, label: &str, kind: FieldType) -> Result<String, CafError> {
+pub fn add_field(
+    conn: &mut Connection,
+    ctx: &Ctx,
+    book: &str,
+    block: &str,
+    label: &str,
+    kind: FieldType,
+) -> Result<String, CafError> {
     ctx.writable(conn, book)?;
     let label = label_input(label)?;
     let b = find_block(ctx.edition, block)?.0;
-    let grid_fields = [&b.rows, &b.cols].into_iter().flatten().any(|a| a.from == AxisFrom::Fields);
-    if !(matches!(b.kind, BlockType::Fields | BlockType::Table) || grid_fields) || b.view_of.is_some() {
+    let grid_fields = [&b.rows, &b.cols]
+        .into_iter()
+        .flatten()
+        .any(|a| a.from == AxisFrom::Fields);
+    if !(matches!(b.kind, BlockType::Fields | BlockType::Table) || grid_fields)
+        || b.view_of.is_some()
+    {
         return Err(invalid("this block cannot take new fields"));
     }
     let kind = match kind {
@@ -314,10 +453,22 @@ pub fn add_field(conn: &mut Connection, ctx: &Ctx, book: &str, block: &str, labe
 
 // ---------------------------------------------------------------- addresses and values
 
-pub fn find_block<'e>(edition: &'e Edition, reference: &str) -> Result<(&'e Block, Kind), CafError> {
-    let (page, id) = reference.split_once('.').ok_or_else(|| invalid("unknown block"))?;
-    let page = edition.pages.get(page).ok_or_else(|| invalid("unknown page"))?;
-    let block = page.blocks.iter().find(|b| b.id == id).ok_or_else(|| invalid("unknown block"))?;
+pub fn find_block<'e>(
+    edition: &'e Edition,
+    reference: &str,
+) -> Result<(&'e Block, Kind), CafError> {
+    let (page, id) = reference
+        .split_once('.')
+        .ok_or_else(|| invalid("unknown block"))?;
+    let page = edition
+        .pages
+        .get(page)
+        .ok_or_else(|| invalid("unknown page"))?;
+    let block = page
+        .blocks
+        .iter()
+        .find(|b| b.id == id)
+        .ok_or_else(|| invalid("unknown block"))?;
     Ok((block, kind_of(page.period)))
 }
 
@@ -358,9 +509,16 @@ fn check_period(ctx: &Ctx, period: PeriodKey, kind: Kind) -> Result<(), CafError
         PeriodKey::Year(y) | PeriodKey::Quarter(y, _) | PeriodKey::Month(y, _) => y,
         PeriodKey::Week(y, _) => {
             // A week that touches the range is shown.
-            let (first, last) = period.span(ctx.hijri).ok_or_else(|| invalid("unknown week"))?;
-            let touches = chrono::Datelike::year(&last) >= cal.from && chrono::Datelike::year(&first) <= cal.to;
-            return if touches { Ok(()) } else { Err(invalid(format!("week {y} is outside this book"))) };
+            let (first, last) = period
+                .span(ctx.hijri)
+                .ok_or_else(|| invalid("unknown week"))?;
+            let touches = chrono::Datelike::year(&last) >= cal.from
+                && chrono::Datelike::year(&first) <= cal.to;
+            return if touches {
+                Ok(())
+            } else {
+                Err(invalid(format!("week {y} is outside this book")))
+            };
         }
         PeriodKey::Day(d) => chrono::Datelike::year(&d),
         PeriodKey::Book => return Ok(()),
@@ -404,8 +562,15 @@ fn allowed(roles: Option<&Vec<String>>, role: &str) -> bool {
     roles.is_none_or(|r| r.is_empty() || r.iter().any(|x| x == role))
 }
 
-fn custom_field(conn: &Connection, book: &str, block: &str, key: &str) -> Result<Option<Field>, CafError> {
-    let found = custom_fields(conn, book)?.into_iter().find(|f| f.block == block && f.key == key);
+fn custom_field(
+    conn: &Connection,
+    book: &str,
+    block: &str,
+    key: &str,
+) -> Result<Option<Field>, CafError> {
+    let found = custom_fields(conn, book)?
+        .into_iter()
+        .find(|f| f.block == block && f.key == key);
     Ok(found.and_then(|f| {
         serde_json::from_value(serde_json::json!({
             "key": f.key, "label": {"id": f.label}, "type": f.kind.as_str()
@@ -414,7 +579,7 @@ fn custom_field(conn: &Connection, book: &str, block: &str, key: &str) -> Result
     }))
 }
 
-fn slots(b: &Block) -> Vec<String> {
+pub fn slots(b: &Block) -> Vec<String> {
     let minutes = |s: &str| -> Option<u32> {
         let (h, m) = s.split_once(':')?;
         Some(h.parse::<u32>().ok()? * 60 + m.parse::<u32>().ok()?)
@@ -426,11 +591,19 @@ fn slots(b: &Block) -> Vec<String> {
     ) else {
         return Vec::new();
     };
-    (start..end).step_by(usize::from(step.max(1))).map(|t| format!("{:02}:{:02}", t / 60, t % 60)).collect()
+    (start..end)
+        .step_by(usize::from(step.max(1)))
+        .map(|t| format!("{:02}:{:02}", t / 60, t % 60))
+        .collect()
 }
 
 /// Checks a cell address against the pack and the user's additions.
-fn resolve<'e>(conn: &Connection, ctx: &Ctx<'e>, book: &str, at: &Address) -> Result<Target<'e>, CafError> {
+fn resolve<'e>(
+    conn: &Connection,
+    ctx: &Ctx<'e>,
+    book: &str,
+    at: &Address,
+) -> Result<Target<'e>, CafError> {
     let edition: &'e Edition = ctx.edition;
     let (block, kind) = find_block(edition, &at.block)?;
     if block.view_of.is_some() {
@@ -444,7 +617,9 @@ fn resolve<'e>(conn: &Connection, ctx: &Ctx<'e>, book: &str, at: &Address) -> Re
     let mut role = None;
     if people_axis.is_some() || block.per_person == Some(true) {
         let r = role_of(conn, book, &at.person)?;
-        if !allowed(block.person_roles.as_ref(), &r) || !allowed(people_axis.and_then(|a| a.roles.as_ref()), &r) {
+        if !allowed(block.person_roles.as_ref(), &r)
+            || !allowed(people_axis.and_then(|a| a.roles.as_ref()), &r)
+        {
             return Err(invalid("this person does not use this block"));
         }
         role = Some(r);
@@ -454,9 +629,15 @@ fn resolve<'e>(conn: &Connection, ctx: &Ctx<'e>, book: &str, at: &Address) -> Re
 
     let mut item = None;
     if let Some(list) = axes.iter().find_map(|a| a.list.as_deref()) {
-        item = edition.lists.lists.get(list).and_then(|l| l.items.iter().find(|i| i.key == at.item));
+        item = edition
+            .lists
+            .lists
+            .get(list)
+            .and_then(|l| l.items.iter().find(|i| i.key == at.item));
         let user = at.item.starts_with("u-")
-            && custom_items(conn, book)?.iter().any(|c| c.list == list && c.key == at.item);
+            && custom_items(conn, book)?
+                .iter()
+                .any(|c| c.list == list && c.key == at.item);
         if item.is_none() && !user {
             return Err(invalid("unknown item"));
         }
@@ -470,7 +651,9 @@ fn resolve<'e>(conn: &Connection, ctx: &Ctx<'e>, book: &str, at: &Address) -> Re
 
     let fields_axis = axes.iter().find(|a| a.from == AxisFrom::Fields);
     let pack: Option<&Field> = match block.kind {
-        BlockType::Fields | BlockType::Schedule => block.fields.iter().flatten().find(|f| f.key == at.field),
+        BlockType::Fields | BlockType::Schedule => {
+            block.fields.iter().flatten().find(|f| f.key == at.field)
+        }
         BlockType::Calculator => block.inputs.iter().flatten().find(|f| f.key == at.field),
         BlockType::Grid => match fields_axis {
             Some(a) => a.fields.iter().flatten().find(|f| f.key == at.field),
@@ -480,7 +663,8 @@ fn resolve<'e>(conn: &Connection, ctx: &Ctx<'e>, book: &str, at: &Address) -> Re
     };
     let field = match pack {
         Some(f) => f.clone(),
-        None => custom_field(conn, book, &at.block, &at.field)?.ok_or_else(|| invalid("unknown field"))?,
+        None => custom_field(conn, book, &at.block, &at.field)?
+            .ok_or_else(|| invalid("unknown field"))?,
     };
     if field.computed.is_some() {
         return Err(invalid("computed fields are never stored"));
@@ -509,31 +693,64 @@ fn number_value(field: &Field, v: &Json) -> Result<String, CafError> {
     if field.kind == FieldType::Money && !d.fract().is_zero() {
         return Err(invalid("money is whole rupiah"));
     }
-    let limit = |n: &Option<serde_json::Number>| n.as_ref().and_then(|n| parse_decimal(&n.to_string()));
+    let limit =
+        |n: &Option<serde_json::Number>| n.as_ref().and_then(|n| parse_decimal(&n.to_string()));
     if limit(&field.min).is_some_and(|m| d < m) || limit(&field.max).is_some_and(|m| d > m) {
         return Err(invalid("the number is out of range"));
     }
-    if field.kind == FieldType::Percent && !(parse_decimal("0").is_some_and(|z| d >= z) && parse_decimal("1").is_some_and(|o| d <= o)) {
+    if field.kind == FieldType::Percent
+        && !(parse_decimal("0").is_some_and(|z| d >= z)
+            && parse_decimal("1").is_some_and(|o| d <= o))
+    {
         return Err(invalid("a percentage is between 0 and 1"));
     }
     Ok(d.normalize().to_string())
 }
 
 /// Type and limits of one value.
-fn value_of(conn: &Connection, ctx: &Ctx, book: &str, field: &Field, item: Option<&Item>, v: &Json) -> Result<Stored, CafError> {
-    let string = || v.as_str().filter(|s| !s.is_empty()).ok_or_else(|| invalid("a text is expected"));
+fn value_of(
+    conn: &Connection,
+    ctx: &Ctx,
+    book: &str,
+    field: &Field,
+    item: Option<&Item>,
+    v: &Json,
+) -> Result<Stored, CafError> {
+    let string = || {
+        v.as_str()
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| invalid("a text is expected"))
+    };
     let option = |key: &str| -> Result<bool, CafError> {
         if let Some(o) = &field.options {
             return Ok(o.iter().any(|o| o.key == key));
         }
-        let Some(list) = field.options_from.as_deref() else { return Ok(false) };
-        let pack = ctx.edition.lists.lists.get(list).is_some_and(|l| l.items.iter().any(|i| i.key == key));
-        Ok(pack || custom_items(conn, book)?.iter().any(|c| c.list == list && c.key == key))
+        let Some(list) = field.options_from.as_deref() else {
+            return Ok(false);
+        };
+        let pack = ctx
+            .edition
+            .lists
+            .lists
+            .get(list)
+            .is_some_and(|l| l.items.iter().any(|i| i.key == key));
+        Ok(pack
+            || custom_items(conn, book)?
+                .iter()
+                .any(|c| c.list == list && c.key == key))
     };
-    let text = |s: String| Ok(Stored { text: Some(s), num: None });
+    let text = |s: String| {
+        Ok(Stored {
+            text: Some(s),
+            num: None,
+        })
+    };
     match field.kind {
         FieldType::Number | FieldType::Money | FieldType::Percent | FieldType::Rating => {
-            Ok(Stored { text: None, num: Some(number_value(field, v)?) })
+            Ok(Stored {
+                text: None,
+                num: Some(number_value(field, v)?),
+            })
         }
         FieldType::Check => {
             let s = string()?;
@@ -548,7 +765,11 @@ fn value_of(conn: &Connection, ctx: &Ctx, book: &str, field: &Field, item: Optio
         }
         FieldType::Text | FieldType::Longtext => {
             let s = string()?;
-            let max = if field.kind == FieldType::Text { 500 } else { 20_000 };
+            let max = if field.kind == FieldType::Text {
+                500
+            } else {
+                20_000
+            };
             if s.chars().count() > max {
                 return Err(invalid("the text is too long"));
             }
@@ -576,7 +797,10 @@ fn value_of(conn: &Connection, ctx: &Ctx, book: &str, field: &Field, item: Optio
             text(s.to_string())
         }
         FieldType::Multi => {
-            let list = v.as_array().filter(|a| !a.is_empty()).ok_or_else(|| invalid("a list is expected"))?;
+            let list = v
+                .as_array()
+                .filter(|a| !a.is_empty())
+                .ok_or_else(|| invalid("a list is expected"))?;
             for x in list {
                 if !option(x.as_str().unwrap_or_default())? {
                     return Err(invalid("unknown choice"));
@@ -612,21 +836,40 @@ fn is_empty(v: &Json) -> bool {
 }
 
 /// Writes one cell. Clearing is a soft delete; filling again after that works.
-pub fn set_entry(conn: &mut Connection, ctx: &Ctx, book: &str, at: &Address, value: &Json) -> Result<(), CafError> {
+pub fn set_entry(
+    conn: &mut Connection,
+    ctx: &Ctx,
+    book: &str,
+    at: &Address,
+    value: &Json,
+) -> Result<(), CafError> {
     ctx.writable(conn, book)?;
     let target = resolve(conn, ctx, book, at)?;
     let stored = if is_empty(value) {
         None
     } else {
         if target.field.kind == FieldType::Check {
-            let rule = target.item.and_then(|i| i.available).unwrap_or(Available::Day);
-            if let Some((first, _)) = at.period.span(ctx.hijri).filter(|_| at.period.kind() == Kind::Day)
+            let rule = target
+                .item
+                .and_then(|i| i.available)
+                .unwrap_or(Available::Day);
+            if let Some((first, _)) = at
+                .period
+                .span(ctx.hijri)
+                .filter(|_| at.period.kind() == Kind::Day)
                 && !is_available(rule, first, ctx.actor.local_now)
             {
                 return Err(invalid("this day has not arrived yet"));
             }
         }
-        Some(value_of(conn, ctx, book, &target.field, target.item, value)?)
+        Some(value_of(
+            conn,
+            ctx,
+            book,
+            &target.field,
+            target.item,
+            value,
+        )?)
     };
     let a = ctx.actor;
     let period = at.period.to_string();
@@ -668,17 +911,29 @@ pub fn set_entry(conn: &mut Connection, ctx: &Ctx, book: &str, at: &Address, val
     })
 }
 
-/// Adds a table row (`id` empty) or replaces the values of one.
+pub struct RecordInput<'a> {
+    /// `None` adds a row.
+    pub id: Option<&'a str>,
+    pub block: &'a str,
+    pub period: PeriodKey,
+    pub person: &'a str,
+    pub values: &'a serde_json::Map<String, Json>,
+}
+
+/// Adds a table row or replaces the values of one.
 pub fn save_record(
     conn: &mut Connection,
     ctx: &Ctx,
     book: &str,
-    id: Option<&str>,
-    block_ref: &str,
-    period: PeriodKey,
-    person: &str,
-    values: &serde_json::Map<String, Json>,
+    row: &RecordInput,
 ) -> Result<String, CafError> {
+    let RecordInput {
+        id,
+        block: block_ref,
+        period,
+        person,
+        values,
+    } = *row;
     ctx.writable(conn, book)?;
     let (block, kind) = find_block(ctx.edition, block_ref)?;
     if block.kind != BlockType::Table {
@@ -697,7 +952,8 @@ pub fn save_record(
     for (key, value) in values {
         let field = match block.columns.iter().flatten().find(|f| &f.key == key) {
             Some(f) => f.clone(),
-            None => custom_field(conn, book, block_ref, key)?.ok_or_else(|| invalid("unknown column"))?,
+            None => custom_field(conn, book, block_ref, key)?
+                .ok_or_else(|| invalid("unknown column"))?,
         };
         if field.computed.is_some() {
             return Err(invalid("computed columns are never stored"));
@@ -733,7 +989,13 @@ pub fn save_record(
                 )
                 .optional()
                 .map_err(db_err)?;
-            log_update(tx, a, "records", id, rev.ok_or_else(|| invalid("row not found"))?)?;
+            log_update(
+                tx,
+                a,
+                "records",
+                id,
+                rev.ok_or_else(|| invalid("row not found"))?,
+            )?;
             Ok(id.to_string())
         }
         None => {
@@ -752,7 +1014,12 @@ pub fn save_record(
     })
 }
 
-pub fn delete_record(conn: &mut Connection, ctx: &Ctx, book: &str, id: &str) -> Result<(), CafError> {
+pub fn delete_record(
+    conn: &mut Connection,
+    ctx: &Ctx,
+    book: &str,
+    id: &str,
+) -> Result<(), CafError> {
     ctx.writable(conn, book)?;
     in_tx(conn, |tx| {
         let found: bool = tx
@@ -774,7 +1041,13 @@ pub fn hijri(conn: &Connection) -> Result<Hijri, CafError> {
         .prepare("SELECT hijri_year, hijri_month, start_date FROM hijri_overrides WHERE deleted_at IS NULL ORDER BY hijri_year, hijri_month")
         .map_err(db_err)?;
     let rows = stmt
-        .query_map([], |r| Ok((r.get::<_, i32>(0)?, r.get::<_, u32>(1)?, r.get::<_, String>(2)?)))
+        .query_map([], |r| {
+            Ok((
+                r.get::<_, i32>(0)?,
+                r.get::<_, u32>(1)?,
+                r.get::<_, String>(2)?,
+            ))
+        })
         .map_err(db_err)?;
     for row in rows {
         let (y, m, date) = row.map_err(db_err)?;
@@ -787,9 +1060,17 @@ pub fn hijri(conn: &Connection) -> Result<Hijri, CafError> {
 }
 
 /// Confirms or moves a month start by one day. Entries keep their Hijri keys.
-pub fn set_month_start(conn: &mut Connection, ctx: &Ctx, year: i32, month: u32, start: NaiveDate) -> Result<(), CafError> {
+pub fn set_month_start(
+    conn: &mut Connection,
+    ctx: &Ctx,
+    year: i32,
+    month: u32,
+    start: NaiveDate,
+) -> Result<(), CafError> {
     ctx.licensed()?;
-    hijri(conn)?.set_start(year, month, start).map_err(|e| invalid(e.to_string()))?;
+    hijri(conn)?
+        .set_start(year, month, start)
+        .map_err(|e| invalid(e.to_string()))?;
     let a = ctx.actor;
     let date = start.to_string();
     in_tx(conn, |tx| {

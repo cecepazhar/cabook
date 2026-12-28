@@ -33,6 +33,7 @@ pub mod backoff;
 pub mod backup;
 #[cfg(feature = "mod-pro")]
 pub mod billing;
+pub mod cabook;
 #[cfg(feature = "mod-crash")]
 pub mod crash;
 pub mod data_io;

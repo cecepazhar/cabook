@@ -1,8 +1,14 @@
 //! CABook product data layer. Repository functions take a connection and an actor, so they
 //! can be tested on a real encrypted database without a session.
 
-pub mod page;
+pub mod catalog;
+pub mod data;
+pub mod export;
+pub mod license;
+pub mod service;
+pub mod session;
 pub mod store;
+pub mod view;
 
 use crate::error::{CafError, DbError, ValidationError};
 use rusqlite::Connection;
@@ -30,7 +36,7 @@ pub struct Actor {
 
 /// Every write command asks this gate. Reading, printing and exporting never do.
 pub trait LicenseGate {
-    fn may_write(&self, edition_key: &str) -> bool;
+    fn may_write(&self, sku: &str) -> bool;
 }
 
 /// Fails closed. Used until a licence client says otherwise.

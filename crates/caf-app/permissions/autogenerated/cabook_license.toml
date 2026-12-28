@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-cabook-license"
+description = "Enables the cabook_license command without any pre-configured scope."
+commands.allow = ["cabook_license"]
+
+[[permission]]
+identifier = "deny-cabook-license"
+description = "Denies the cabook_license command without any pre-configured scope."
+commands.deny = ["cabook_license"]

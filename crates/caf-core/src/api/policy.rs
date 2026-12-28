@@ -26,6 +26,42 @@ pub struct CommandPolicy {
 }
 
 pub const COMMAND_POLICIES: &[CommandPolicy] = &[
+    CommandPolicy {
+        name: "cabook_read",
+        policy: Policy::Session,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
+        name: "cabook_write",
+        policy: Policy::Session,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
+        name: "cabook_license",
+        policy: Policy::Session,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
+        name: "cabook_open_shop",
+        policy: Policy::Session,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
+        name: "cabook_export",
+        policy: Policy::Session,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
+        name: "cabook_print_pdf",
+        policy: Policy::Session,
+        returns_list: false,
+        module: None,
+    },
     // Window management (Public)
     CommandPolicy {
         name: "splash_ready",

@@ -3,6 +3,7 @@
 #[cfg(feature = "mod-ai")]
 use caf_core::ai;
 use caf_core::api::policy::guarded;
+use caf_core::cabook::{self, service};
 #[cfg(feature = "mod-crash")]
 use caf_core::crash;
 #[cfg(feature = "mod-feedback")]
@@ -29,6 +30,48 @@ where
     R: Send + 'static,
 {
     run_blocking(move || guarded(command_name, f)).await
+}
+
+// CABook: one read and one write command; every write goes through the licence gate in core.
+#[tauri::command]
+pub async fn cabook_read(request: service::Read) -> Result<serde_json::Value, CafError> {
+    run_guarded("cabook_read", move || cabook::session::read(&request)).await
+}
+
+#[tauri::command]
+pub async fn cabook_write(request: service::Write) -> Result<serde_json::Value, CafError> {
+    run_guarded("cabook_write", move || cabook::session::write(&request)).await
+}
+
+#[tauri::command]
+pub async fn cabook_license(
+    request: cabook::session::LicenseRequest,
+) -> Result<serde_json::Value, CafError> {
+    run_guarded("cabook_license", move || cabook::session::license(&request)).await
+}
+
+#[tauri::command]
+pub async fn cabook_export(request: cabook::export::Request) -> Result<(), CafError> {
+    run_guarded("cabook_export", move || cabook::session::export(&request)).await
+}
+
+#[tauri::command]
+pub async fn cabook_print_pdf(
+    window: tauri::WebviewWindow,
+    path: String,
+    paper: String,
+    landscape: bool,
+) -> Result<(), CafError> {
+    run_guarded("cabook_print_pdf", move || {
+        let size = crate::print::check(&path, &paper)?;
+        crate::print::to_pdf(&window, path, size, landscape)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn cabook_open_shop() -> Result<(), CafError> {
+    run_guarded("cabook_open_shop", cabook::session::open_shop).await
 }
 
 // Window management commands

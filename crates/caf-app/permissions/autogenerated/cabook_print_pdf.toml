@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-cabook-print-pdf"
+description = "Enables the cabook_print_pdf command without any pre-configured scope."
+commands.allow = ["cabook_print_pdf"]
+
+[[permission]]
+identifier = "deny-cabook-print-pdf"
+description = "Denies the cabook_print_pdf command without any pre-configured scope."
+commands.deny = ["cabook_print_pdf"]

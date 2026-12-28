@@ -3,6 +3,7 @@
 //! of its own (callers pass `now`).
 #![deny(clippy::float_arithmetic)]
 
+pub mod address;
 pub mod aggregate;
 pub mod availability;
 pub mod formula;

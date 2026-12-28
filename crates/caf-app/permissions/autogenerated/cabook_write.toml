@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-cabook-write"
+description = "Enables the cabook_write command without any pre-configured scope."
+commands.allow = ["cabook_write"]
+
+[[permission]]
+identifier = "deny-cabook-write"
+description = "Denies the cabook_write command without any pre-configured scope."
+commands.deny = ["cabook_write"]

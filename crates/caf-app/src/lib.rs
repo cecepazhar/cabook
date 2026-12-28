@@ -21,6 +21,7 @@
 )]
 
 mod commands;
+mod print;
 mod splash;
 mod window;
 
@@ -132,6 +133,12 @@ pub fn run_with_start(start: std::time::Instant) {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            commands::cabook_read,
+            commands::cabook_write,
+            commands::cabook_license,
+            commands::cabook_open_shop,
+            commands::cabook_export,
+            commands::cabook_print_pdf,
             commands::window_minimize,
             commands::window_maximize,
             commands::window_close,
