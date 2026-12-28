@@ -39,6 +39,6 @@
       <button type="button" class="px-2 py-1 text-sm text-[var(--ca-text-muted)]" onclick={() => (open = false)}>{t('cabook.cancel')}</button>
     </form>
   {:else}
-    <button type="button" class="text-sm text-[var(--ca-brand)]" onclick={() => (open = true)}>+ {label}</button>
+    <button type="button" class="text-sm underline" onclick={() => (open = true)}>+ {label}</button>
   {/if}
 </div>

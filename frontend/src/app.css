@@ -68,3 +68,8 @@ html.dark {
 .font-arabic {
   font-family: 'Amiri', serif;
 }
+
+/* CAUI's dark muted grey is 4.1:1 on the canvas; this one passes WCAG AA for small text. */
+html.dark {
+  --ca-text-muted: #8b8b95;
+}

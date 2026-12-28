@@ -25,7 +25,7 @@
         {/if}
       </div>
       {#each day.marks as mark, i (i)}
-        <div class="truncate text-xs text-[var(--ca-brand)]" title={tx(mark.label)}>{mark.title ?? tx(mark.label)}</div>
+        <div class="truncate text-xs font-medium" title={tx(mark.label)}>{mark.title ?? tx(mark.label)}</div>
       {/each}
     </div>
   {/each}

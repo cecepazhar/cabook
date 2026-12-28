@@ -1,6 +1,6 @@
 <script lang="ts">
   import { EmptyState, PageContainer, PageHeader } from '@cecepazhar/caui';
-  import { t } from '$lib/i18n/index.svelte';
+  import { getLocale, setLocale, t } from '$lib/i18n/index.svelte';
   import { readToday } from '$lib/cabook/api';
   import { errorText } from '$lib/cabook/autosave';
   import { formatDate, tx } from '$lib/cabook/text';
@@ -25,8 +25,15 @@
   {#if failure}
     <p role="alert">{failure} <button class="underline" onclick={load}>{t('cabook.retry')}</button></p>
   {:else if data && data.cards.length === 0}
-    <EmptyState title={t('cabook.noBooks')} />
-    <p class="text-center"><a class="underline" href="/rak">{t('cabook.openShelf')}</a></p>
+    <EmptyState title={t('cabook.welcome')} description={t('cabook.welcomeText')} />
+    <div class="flex flex-wrap items-center justify-center gap-3 text-sm">
+      <select class="rounded-md border border-[var(--ca-border)] bg-[var(--ca-surface)] px-2 py-1" value={getLocale()} aria-label={t('cabook.language')} onchange={(e) => setLocale(e.currentTarget.value === 'en' ? 'en' : 'id')}>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="en">English</option>
+      </select>
+      <a class="underline" href="/buku?demo=contoh">{t('cabook.viewSample')}</a>
+      <a class="underline" href="/rak">{t('cabook.openShelf')}</a>
+    </div>
   {:else if data}
     <ul class="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
       {#each data.cards as card (`${card.book}|${card.page}`)}
