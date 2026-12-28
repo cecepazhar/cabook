@@ -78,12 +78,12 @@ Sumber tugas: `task.md` di folder catatan. Keputusan: `docs/KEPUTUSAN.md`. Statu
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 6.1 | DOING | Crate license-v2: pure verification, exactly the rules in lisensi-gcc.md section 3. | crate dan vektor lulus |
-| 6.2 | DOING | Client: activate, verify, transfer, refresh job. A network failure changes nothing. A revo | ditulis, tes server tiruan belum |
-| 6.3 | DOING | Gate in core on every write command. Read, print, export, backup always work. | tes tolak semua tulis lulus |
-| 6.4 | DOING | UI: enter key, bundle, transfer with next date, all messages. | panel dasar |
-| 6.5 | TODO | The build fails if a release contains the test public key, or no production key. |  |
-| 6.6 | TODO | GCC branch feat/cabook-license in C:\Product\gcc if the owner allowed it: section 4 of lis |  |
+| 6.1 | DONE | Crate license-v2: pure verification, exactly the rules in lisensi-gcc.md section 3. | vektor lulus (gerbang penuh) |
+| 6.2 | DONE | Client: activate, verify, transfer, refresh job. A network failure changes nothing. A revo | tes server tiruan lulus, bukti/fase-6/client-tests.log; job refresh jalan di app |
+| 6.3 | DONE | Gate in core on every write command. Read, print, export, backup always work. | tes tolak semua tulis lulus |
+| 6.4 | DONE | UI: enter key, bundle, transfer with next date, all messages. | 7 langkah UI lulus, bukti/fase-6/gate6-ui.log |
+| 6.5 | DONE | The build fails if a release contains the test public key, or no production key. | bukti/fase-6/release-guard.log |
+| 6.6 | DONE | GCC branch feat/cabook-license in C:\Product\gcc if the owner allowed it: section 4 of lis | commit lokal cbb44cd di feat/cabook-license (worktree ../gcc-cabook-license), tidak di-push atau di-deploy; bukti/fase-6/gcc-tests.log |
 
 ## Fase 7: Backup and lock
 
@@ -148,4 +148,4 @@ Lihat `PROMPT-LANJUT.md`.
 
 ## Gerbang
 
-Belum ada gerbang yang lulus. `main` di remote belum berubah.
+Gerbang 0 sampai 4 dan 6 lulus (bukti di `docs/bukti/`, tidak ikut git). Gerbang 5 belum: PDF cetakan belum diperiksa.

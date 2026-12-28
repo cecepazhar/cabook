@@ -37,3 +37,10 @@ Tidak dilakukan: deploy, rilis, tag, belanja, kirim pesan, ubah `caframework` da
 - Key paket yang hilang pada versi baru tetapi sudah berisi ditampilkan sebagai item tersembunyi dengan nama key-nya.
 - Dependensi baru: `@fontsource/amiri` (OFL-1.1, font Arab), `axe-core` (MPL-2.0, hanya untuk tes aksesibilitas).
 
+
+## Lisensi di GCC (fase 6)
+
+- Kembali ke komputer yang sama setelah deaktivasi tidak memakai jatah pindah.
+- Reset oleh admin tidak memakai jatah pindah, dan komputer lama diberi tahu `device_released` saat verifikasi.
+- Branch GCC dikerjakan di worktree `C:\Product\gcc-cabook-license` karena folder `C:\Product\gcc` berisi perubahan Anda yang belum di-commit.
+- Build rilis wajib diberi `CA_LICENSE_PUBKEY_V1` (public key produksi GCC). `CABOOK_TEST_BUILD=1` hanya untuk uji lokal.

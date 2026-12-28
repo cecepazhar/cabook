@@ -36,7 +36,14 @@ export function start(port, now = () => Math.floor(Date.now() / 1000)) {
       const body = JSON.parse(text || '{}');
       const key = String(body.license_key ?? '');
       const wanted = products[key.split('-')[1]];
-      if (!wanted) return reply(404, { success: false, error: 'not_found', message: 'unknown key' });
+      if (!wanted) return reply(404, { success: false, error: { message: 'license tidak ditemukan' } });
+      // The refusals, in GCC's shape. `…-FULL` is bound elsewhere, `…-USED` has moved this year.
+      const refuse = (status, code, extra = {}) =>
+        reply(status, { success: false, error: { code, message: code, ...extra } });
+      const date = { transfer_available_at: '2027-12-28T00:00:00Z' };
+      if (key.endsWith('-FULL') && !body.transfer) return refuse(409, 'device_limit', date);
+      if (key.endsWith('-USED')) return refuse(409, 'transfer_limit', date);
+      if (key.endsWith('-GONE')) return reply(400, { success: false, error: { message: 'license berstatus: revoked' } });
       const payload = JSON.stringify({
         v: 2,
         lic_id: key,
