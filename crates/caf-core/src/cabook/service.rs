@@ -374,7 +374,9 @@ fn page_view(
     query: &PageQuery,
 ) -> Result<Value, CafError> {
     let blocks = view::blocks_of(edition, &query.page);
-    let data = data::load(conn, edition, head, &blocks)?;
+    let request = page_request(query);
+    let reach = view::reach(edition, hijri, now.date(), &request, &blocks);
+    let data = data::load(conn, edition, head, &blocks, &reach)?;
     render(edition, hijri, &data, now, query)
 }
 
@@ -385,19 +387,17 @@ fn render(
     now: NaiveDateTime,
     query: &PageQuery,
 ) -> Result<Value, CafError> {
-    view::page(
-        edition,
-        hijri,
-        data,
-        now,
-        &PageRequest {
-            page: &query.page,
-            period: query.period.as_deref(),
-            date: query.date,
-            person: query.person.as_deref(),
-            show_hidden: query.show_hidden,
-        },
-    )
+    view::page(edition, hijri, data, now, &page_request(query))
+}
+
+fn page_request(query: &PageQuery) -> PageRequest<'_> {
+    PageRequest {
+        page: &query.page,
+        period: query.period.as_deref(),
+        date: query.date,
+        person: query.person.as_deref(),
+        show_hidden: query.show_hidden,
+    }
 }
 
 /// One card per book: its daily page for today, or how long until it starts.

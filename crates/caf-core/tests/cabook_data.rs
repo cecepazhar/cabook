@@ -7,9 +7,9 @@
     clippy::indexing_slicing
 )]
 
-use caf_core::cabook::catalog::Catalog;
+use caf_core::cabook::catalog::{self, Catalog};
 use caf_core::cabook::service::{self, App, CellAddress, Licensed, PageQuery, Read, Write};
-use caf_core::cabook::{self, Actor, LicenseGate};
+use caf_core::cabook::{self, Actor, LicenseGate, data, store, view};
 use license_v2::Status;
 use rusqlite::Connection;
 use serde_json::{Value, json};
@@ -402,4 +402,146 @@ fn a_preview_shows_sample_data_and_writes_nothing() {
     }
     assert_eq!(w.count("SELECT count(*) FROM change_log"), before);
     assert_eq!(w.count("SELECT count(*) FROM books"), 0);
+}
+
+#[test]
+fn loading_only_the_needed_days_shows_what_loading_everything_shows() {
+    let mut w = world();
+    w.actor.local_now = chrono::NaiveDate::from_ymd_opt(2027, 12, 31)
+        .unwrap()
+        .and_hms_opt(20, 0, 0)
+        .unwrap();
+    let (book, person) = w.book();
+    // Ticks and expenses spread over the year, with runs across month borders.
+    for day in [
+        "01-30", "01-31", "02-01", "02-02", "06-15", "11-30", "12-01",
+    ] {
+        w.ok(Write::SetEntry {
+            book: book.clone(),
+            at: check(&format!("D:2027-{day}"), &person, "olahraga"),
+            value: json!("done"),
+        });
+        let values = json!({"uraian": day, "pos": "dapur", "jumlah": "1", "harga": "1000"});
+        w.ok(Write::SaveRecord {
+            book: book.clone(),
+            block: "hari.belanja".into(),
+            period: format!("D:2027-{day}"),
+            person: String::new(),
+            id: None,
+            values: values.as_object().unwrap().clone(),
+        });
+    }
+    let head = data::book(&w.conn, &book).unwrap();
+    let edition = w.catalog.get("contoh").unwrap();
+    let hijri = store::hijri(&w.conn).unwrap();
+    let today = w.actor.local_now.date();
+    for (page, period) in [
+        ("hari", "D:2027-02-01"),
+        ("hari", "D:2027-06-15"),
+        ("bulan", "M:2027-01"),
+        ("bulan", "M:2027-02"),
+        ("bulan", "M:2027-12"),
+        ("mulai", "B"),
+    ] {
+        let request = view::PageRequest {
+            page,
+            period: Some(period),
+            date: None,
+            person: None,
+            show_hidden: false,
+        };
+        let blocks = view::blocks_of(edition, page);
+        let render = |reach: &data::Reach| {
+            let loaded = data::load(&w.conn, edition, &head, &blocks, reach).unwrap();
+            view::page(edition, &hijri, &loaded, w.actor.local_now, &request).unwrap()
+        };
+        let needed = view::reach(edition, &hijri, today, &request, &blocks);
+        assert_eq!(
+            render(&needed),
+            render(&data::Reach::default()),
+            "{page} {period}"
+        );
+    }
+}
+
+/// The sample edition as a later version: one item renamed, one added, one gone.
+fn next_version() -> edition_format::Edition {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../editions/contoh");
+    let mut raw = catalog::read_source(&dir).unwrap();
+    let mut manifest: Value = serde_json::from_slice(&raw["edition.json"]).unwrap();
+    manifest["version"] = json!("99.0.0");
+    let mut lists: Value = serde_json::from_slice(&raw["lists.json"]).unwrap();
+    let items = lists["lists"]["kebiasaan"]["items"].as_array_mut().unwrap();
+    items.retain(|i| i["key"] != "rencana-esok");
+    let reading = items.iter_mut().find(|i| i["key"] == "membaca").unwrap();
+    reading["label"]["id"] = json!("Membaca buku");
+    items.push(json!({"key": "minum-air", "label": {"id": "Minum air", "en": "Drink water"}}));
+    raw.insert(
+        "edition.json".into(),
+        serde_json::to_vec(&manifest).unwrap(),
+    );
+    raw.insert("lists.json".into(), serde_json::to_vec(&lists).unwrap());
+    edition_format::parse_and_validate(&raw).unwrap_or_else(|e| panic!("{e:#?}"))
+}
+
+#[test]
+fn a_pack_update_keeps_user_items_and_every_tick() {
+    let mut w = world();
+    let (book, person) = w.book();
+    let own = w.ok(Write::AddItem {
+        book: book.clone(),
+        list: "kebiasaan".into(),
+        label: "Tahajud".into(),
+    })["key"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    for item in ["rencana-esok", own.as_str()] {
+        w.ok(Write::SetEntry {
+            book: book.clone(),
+            at: check("D:2027-01-12", &person, item),
+            value: json!("done"),
+        });
+    }
+    let rows_before = w.count("SELECT count(*) FROM entries WHERE deleted_at IS NULL");
+
+    w.catalog.add(next_version());
+
+    let rows = |show_hidden: bool| {
+        let view = w.read(&Read::Page {
+            book: book.clone(),
+            query: PageQuery {
+                page: "hari".into(),
+                period: Some("D:2027-01-12".into()),
+                show_hidden,
+                ..PageQuery::default()
+            },
+        });
+        let grid = block(&view, "ceklis").clone();
+        grid["rows"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .enumerate()
+            .map(|(r, row)| {
+                (
+                    row["label"]["id"].as_str().unwrap().to_string(),
+                    grid["cells"][r][0]["value"].clone(),
+                )
+            })
+            .collect::<Vec<_>>()
+    };
+    let labels: Vec<String> = rows(false).into_iter().map(|r| r.0).collect();
+    assert_eq!(labels, ["Olahraga", "Membaca buku", "Minum air", "Tahajud"]);
+    let all = rows(true);
+    assert!(all.contains(&("Tahajud".into(), json!("done"))), "{all:?}");
+    // The dropped item is still readable, under its key.
+    assert!(
+        all.contains(&("rencana-esok".into(), json!("done"))),
+        "{all:?}"
+    );
+    assert_eq!(
+        w.count("SELECT count(*) FROM entries WHERE deleted_at IS NULL"),
+        rows_before
+    );
 }

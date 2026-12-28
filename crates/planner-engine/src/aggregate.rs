@@ -108,7 +108,7 @@ struct Found<'b> {
     value: Value,
 }
 
-fn kind_of(w: Window) -> Option<Kind> {
+pub fn window_kind(w: Window) -> Option<Kind> {
     Some(match w {
         Window::Month => Kind::Month,
         Window::Quarter => Kind::Quarter,
@@ -410,7 +410,7 @@ impl<'a> Book<'a> {
 
     /// The window of a source, seen from the current period.
     fn window(&self, s: &Source, scope: Scope) -> Option<PeriodKey> {
-        match s.window.and_then(kind_of) {
+        match s.window.and_then(window_kind) {
             Some(kind) => scope.period.widen(kind),
             None => Some(scope.period),
         }

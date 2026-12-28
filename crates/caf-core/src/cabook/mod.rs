@@ -13,11 +13,18 @@ pub mod view;
 use crate::error::{CafError, DbError, ValidationError};
 use rusqlite::Connection;
 
-pub const PRODUCT_MIGRATIONS: &[(i32, &str, &str)] = &[(
-    1001,
-    "1001_cabook_core",
-    include_str!("../../../../data/1001_cabook_core.sql"),
-)];
+pub const PRODUCT_MIGRATIONS: &[(i32, &str, &str)] = &[
+    (
+        1001,
+        "1001_cabook_core",
+        include_str!("../../../../data/1001_cabook_core.sql"),
+    ),
+    (
+        1002,
+        "1002_cabook_read_index",
+        include_str!("../../../../data/1002_cabook_read_index.sql"),
+    ),
+];
 
 pub fn migrate(conn: &mut Connection) -> Result<(), CafError> {
     crate::migrations::run_product_migrations(conn, PRODUCT_MIGRATIONS)

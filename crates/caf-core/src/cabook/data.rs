@@ -5,11 +5,12 @@
 use super::store::{self, CustomField, CustomItem, PersonRow};
 use super::{db_err, invalid};
 use crate::error::CafError;
+use chrono::NaiveDate;
 use edition_format::{Edition, FieldType};
 use planner_engine::PeriodKey;
 use planner_engine::aggregate::{Cell, Record, Value};
-use rusqlite::{Connection, OptionalExtension};
-use std::collections::BTreeMap;
+use rusqlite::{Connection, OptionalExtension, params};
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Debug, Clone, Default)]
 pub struct BookData {
@@ -120,11 +121,21 @@ pub fn book(conn: &Connection, id: &str) -> Result<BookHead, CafError> {
 }
 
 /// Loads the book with the data of the given blocks only.
+/// How much history a load needs. The default is everything.
+#[derive(Debug, Clone, Default)]
+pub struct Reach {
+    /// Day rows outside these dates are skipped.
+    pub days: Option<(NaiveDate, NaiveDate)>,
+    /// Blocks that need every day anyway.
+    pub whole: BTreeSet<String>,
+}
+
 pub fn load(
     conn: &Connection,
     edition: &Edition,
     head: &BookHead,
     blocks: &[String],
+    reach: &Reach,
 ) -> Result<BookData, CafError> {
     let mut data = BookData {
         id: head.id.clone(),
@@ -134,20 +145,43 @@ pub fn load(
         fields: store::custom_fields(conn, &head.id)?,
         ..BookData::default()
     };
+    // Three index ranges: keys before the day keys, the wanted days, and keys after them.
+    macro_rules! part {
+        ($range:literal) => {
+            concat!(
+                "SELECT period_key, person_id, item_key, field_key, value_text, value_num, updated_at
+                 FROM entries WHERE book_id = ?1 AND block_ref = ?2 AND deleted_at IS NULL AND ",
+                $range
+            )
+        };
+    }
     let mut cells = conn
-        .prepare_cached(
-            "SELECT period_key, person_id, item_key, field_key, value_text, value_num, updated_at
-             FROM entries WHERE book_id = ?1 AND block_ref = ?2 AND deleted_at IS NULL",
-        )
+        .prepare_cached(concat!(
+            part!("period_key < 'D:'"),
+            " UNION ALL ",
+            part!("period_key BETWEEN ?3 AND ?4"),
+            " UNION ALL ",
+            part!("period_key >= 'D;'")
+        ))
         .map_err(db_err)?;
     let mut records = conn
         .prepare_cached(
             "SELECT id, period_key, person_id, data_json, updated_at FROM records
-             WHERE book_id = ?1 AND block_ref = ?2 AND deleted_at IS NULL ORDER BY sort, created_at, id",
+             WHERE book_id = ?1 AND block_ref = ?2 AND deleted_at IS NULL
+               AND (?3 IS NULL OR period_key NOT GLOB 'D:*' OR period_key BETWEEN ?3 AND ?4)
+             ORDER BY sort, created_at, id",
         )
         .map_err(db_err)?;
     for block in blocks {
-        let mut rows = cells.query([&head.id, block]).map_err(db_err)?;
+        let days = reach.days.filter(|_| !reach.whole.contains(block));
+        // With no bounds the middle range holds every day key.
+        let (from, to) = days.map_or_else(
+            || ("D:".to_owned(), "D:~".to_owned()),
+            |(from, to)| (format!("D:{from}"), format!("D:{to}")),
+        );
+        let mut rows = cells
+            .query(params![head.id, block, from, to])
+            .map_err(db_err)?;
         while let Some(r) = rows.next().map_err(db_err)? {
             let period: String = r.get(0).map_err(db_err)?;
             let field: String = r.get(3).map_err(db_err)?;
@@ -170,7 +204,9 @@ pub fn load(
                 });
             }
         }
-        let mut rows = records.query([&head.id, block]).map_err(db_err)?;
+        let mut rows = records
+            .query(params![head.id, block, from, to])
+            .map_err(db_err)?;
         while let Some(r) = rows.next().map_err(db_err)? {
             let period: String = r.get(1).map_err(db_err)?;
             let json: String = r.get(3).map_err(db_err)?;

@@ -1,17 +1,17 @@
 //! The view of one page: values, records and computed results in one value. The screen and
 //! the printed page only draw what is here; they never build an address or add anything up.
 
-use super::data::BookData;
+use super::data::{BookData, Reach};
 use super::invalid;
 use super::store::{self, PersonRow};
 use crate::error::CafError;
 use chrono::{Datelike, NaiveDate, NaiveDateTime};
 use edition_format::{
     Available, Axis, AxisFrom, Block, BlockType, Bucket, Edition, Field, FieldType, Item, Page,
-    PersonScope, Source, Status, System, Text,
+    PersonScope, Source, Status, System, Text, Window,
 };
 use planner_engine::address::{Address, AxisValue, Context, address};
-use planner_engine::aggregate::{Book, Person, Record, Scope, Value};
+use planner_engine::aggregate::{Book, Person, Record, Scope, Value, window_kind};
 use planner_engine::availability::is_available;
 use planner_engine::period;
 use planner_engine::{Hijri, Kind, PeriodKey};
@@ -217,6 +217,42 @@ impl<'a> View<'a> {
                     item: None,
                 },
             ));
+        }
+        // A later version of a pack may no longer list a key the user has filled. It stays
+        // readable as a hidden item.
+        let orphans: BTreeSet<(&str, &str)> = self
+            .data
+            .cells
+            .iter()
+            .filter(|c| !c.item.is_empty() && !out.iter().any(|(_, _, l)| l.key == c.item))
+            .map(|c| (c.item.as_str(), c.block.as_str()))
+            .collect();
+        let mut seen = BTreeSet::new();
+        for (key, block) in orphans {
+            let uses = store::find_block(self.edition, block).is_ok_and(|(b, _)| {
+                [&b.rows, &b.cols]
+                    .into_iter()
+                    .flatten()
+                    .any(|a| a.list.as_deref() == Some(list))
+            });
+            if uses && seen.insert(key) {
+                let n = out.len();
+                let text = Text {
+                    id: key.to_owned(),
+                    en: None,
+                };
+                out.push((
+                    i64::MAX,
+                    n,
+                    Label {
+                        key: key.to_owned(),
+                        text,
+                        hidden: true,
+                        custom: false,
+                        item: None,
+                    },
+                ));
+            }
         }
         out.sort_by_key(|(sort, i, _)| (*sort, *i));
         out.into_iter()
@@ -927,6 +963,106 @@ fn days(hijri: &Hijri, period: PeriodKey, range: Option<[u8; 2]>) -> Vec<(u32, P
     }
 }
 
+/// The period a request asks for: the given key, else the one holding the date.
+fn requested_period(
+    edition: &Edition,
+    hijri: &Hijri,
+    today: NaiveDate,
+    request: &PageRequest,
+) -> Result<PeriodKey, CafError> {
+    let page = edition
+        .pages
+        .get(request.page)
+        .ok_or_else(|| invalid("unknown page"))?;
+    let kind = store::kind_of(page.period);
+    match request.period {
+        Some(text) => {
+            let key = PeriodKey::parse(text).ok_or_else(|| invalid("unknown period"))?;
+            if key.kind() != kind {
+                return Err(invalid("period does not fit this page"));
+            }
+            Ok(key)
+        }
+        None => period_for(edition, hijri, kind, request.date.unwrap_or(today))
+            .ok_or_else(|| invalid("this page has no period")),
+    }
+}
+
+/// Which day rows a page can use. Every aggregate looks at the page's period widened to its
+/// window, so older and later days are not loaded. A `book` window needs the whole history of its
+/// block, and of everything that block in turn reads.
+pub fn reach(
+    edition: &Edition,
+    hijri: &Hijri,
+    today: NaiveDate,
+    request: &PageRequest,
+    blocks: &[String],
+) -> Reach {
+    let Ok(key) = requested_period(edition, hijri, today, request) else {
+        return Reach::default();
+    };
+    let Some(mut span) = key.span(hijri) else {
+        return Reach::default();
+    };
+    let mut whole: Vec<String> = Vec::new();
+    for reference in blocks {
+        let Ok((block, _)) = store::find_block(edition, reference) else {
+            continue;
+        };
+        let Ok(json) = serde_json::to_value(block) else {
+            continue;
+        };
+        let mut todo = vec![&json];
+        while let Some(node) = todo.pop() {
+            match node {
+                Json::Object(map) => {
+                    match map.get("window").and_then(Json::as_str) {
+                        Some("book") => whole.push(
+                            map.get("block")
+                                .and_then(Json::as_str)
+                                .map_or_else(|| reference.clone(), str::to_owned),
+                        ),
+                        Some(name) => {
+                            let wider = serde_json::from_value(json!(name))
+                                .ok()
+                                .and_then(|w: Window| window_kind(w))
+                                .and_then(|k| key.widen(k))
+                                .and_then(|p| p.span(hijri));
+                            if let Some((from, to)) = wider {
+                                span = (span.0.min(from), span.1.max(to));
+                            }
+                        }
+                        None => {}
+                    }
+                    todo.extend(map.values());
+                }
+                Json::Array(list) => todo.extend(list),
+                _ => {}
+            }
+        }
+    }
+    let mut full = BTreeSet::new();
+    while let Some(reference) = whole.pop() {
+        if !full.insert(reference.clone()) {
+            continue;
+        }
+        if let Ok((block, _)) = store::find_block(edition, &reference)
+            && let Ok(json) = serde_json::to_value(block)
+        {
+            referenced(&json, &mut whole);
+        }
+    }
+    // A week that starts in the neighbouring month is shown whole.
+    let week = chrono::Days::new(7);
+    Reach {
+        days: span
+            .0
+            .checked_sub_days(week)
+            .zip(span.1.checked_add_days(week)),
+        whole: full,
+    }
+}
+
 /// Builds the view of one page.
 pub fn page(
     edition: &Edition,
@@ -941,17 +1077,7 @@ pub fn page(
         .ok_or_else(|| invalid("unknown page"))?;
     let kind = store::kind_of(page.period);
     let today = now.date();
-    let key = match request.period {
-        Some(text) => {
-            let key = PeriodKey::parse(text).ok_or_else(|| invalid("unknown period"))?;
-            if key.kind() != kind {
-                return Err(invalid("period does not fit this page"));
-            }
-            key
-        }
-        None => period_for(edition, hijri, kind, request.date.unwrap_or(today))
-            .ok_or_else(|| invalid("this page has no period"))?,
-    };
+    let key = requested_period(edition, hijri, today, request)?;
     let all = periods(edition, hijri, kind);
     let index = all
         .iter()
