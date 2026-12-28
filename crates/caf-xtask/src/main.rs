@@ -159,6 +159,8 @@ fn rename_identity(text: &str, cfg: &AppConfigFile) -> String {
     s = s
         .replace("com.fathforce.cabook", &cfg.app.identifier)
         .replace("CABook", &cfg.app.name)
+        // The data folder variable is named after the code, every other constant after the slug.
+        .replace("CABOOK_DATA_DIR", &format!("{}_DATA_DIR", cfg.app.code))
         .replace("CABOOK", &upper_slug)
         .replace("cabook", &cfg.app.slug);
     s = replace_token(&s, "CABOOK", &cfg.app.code);

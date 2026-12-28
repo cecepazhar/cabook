@@ -512,6 +512,8 @@ fn check_genericity(
         let unix_rel = rel.replace('\\', "/");
         let is_product = unix_rel == "app.toml"
             || unix_rel == "frontend/src/app.html"
+            // Written by codegen from app.toml, like frontend/src/lib/generated/.
+            || unix_rel.starts_with("crates/caf-core/src/generated/")
             || unix_rel.contains("cabook")
             || unix_rel.contains("lib/blocks/")
             || unix_rel.contains("lib/i18n/locales/")

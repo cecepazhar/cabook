@@ -293,7 +293,19 @@ fn without_disabled_gated(text: &str, disabled: &HashSet<String>) -> String {
 fn tauri_command_registry_build_script_and_acl_agree() {
     let app_dir = workspace_root().join("crates").join("caf-app");
 
-    let off = disabled_modules();
+    let mut off = disabled_modules();
+    // `[modules]` has no key for the advanced AI engine: it is compiled only when the app's
+    // default Cargo features name it.
+    let app_toml = std::fs::read_to_string(app_dir.join("Cargo.toml"))
+        .expect("gagal membaca caf-app/Cargo.toml");
+    let defaults = app_toml
+        .split_once("default = [")
+        .and_then(|(_, rest)| rest.split_once(']'))
+        .map(|(inner, _)| inner)
+        .expect("fitur default caf-app tidak ditemukan");
+    if !defaults.contains("\"mod-ai-advanced\"") {
+        off.insert("ai_advanced".to_string());
+    }
     let lib_rs = without_disabled_gated(
         &std::fs::read_to_string(app_dir.join("src").join("lib.rs"))
             .expect("gagal membaca caf-app/src/lib.rs"),

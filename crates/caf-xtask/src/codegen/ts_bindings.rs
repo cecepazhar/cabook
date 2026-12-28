@@ -100,6 +100,18 @@ pub fn generate_bindings(
         return Err(format!("commands.rs not found at {:?}", commands_path).into());
     }
 
+    // `[modules]` has no key for the advanced AI engine: it is compiled only when the app's
+    // default Cargo features name it.
+    let mut disabled = disabled.clone();
+    if let Ok(manifest) = fs::read_to_string(repo_root.join("crates/caf-app/Cargo.toml"))
+        && let Some((_, rest)) = manifest.split_once("default = [")
+        && let Some((defaults, _)) = rest.split_once(']')
+        && !defaults.contains("\"mod-ai-advanced\"")
+    {
+        disabled.insert("ai_advanced".to_string());
+    }
+    let disabled = &disabled;
+
     let code = fs::read_to_string(&commands_path)?;
     let syntax_tree = syn::parse_file(&code)?;
 

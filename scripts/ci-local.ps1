@@ -1,5 +1,4 @@
 # CABook local gate (infra.md section 5). Exits non-zero on the first failure.
-# NOT YET RUN end to end. Missing steps: Rust edition validator, secret scan, paid-content check.
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $env:PATH = "C:\Strawberry\perl\bin;$env:PATH"
@@ -21,4 +20,6 @@ Invoke-Step 'cargo test' { cargo test --workspace }
 Invoke-Step 'codegen check' { cargo run -p caf-xtask -- codegen --check }
 Invoke-Step 'guard' { cargo run -p caf-xtask -- guard }
 Invoke-Step 'edition validator (Python)' { python alat/validasi_edisi.py editions/contoh }
+Invoke-Step 'edition validator (Rust)' { cargo run -q -p edition-cli -- validate editions/contoh }
+Invoke-Step 'secrets and paid content' { python scripts/cek-repo.py }
 Write-Host 'ALL STEPS PASSED'

@@ -347,13 +347,14 @@ fn test_p08_4_desktop_tray_and_login_settings() {
 #[tokio::test]
 async fn test_p08_5_builtin_jobs_coverage() {
     let builtin_jobs = make_builtin_jobs();
-    let expected_keys = vec![
-        "backup.scheduled",
-        "backup.overdue_reminder",
-        "audit.prune",
-        "integrations.outbox_flush",
-        "pro.licence_refresh",
-    ];
+    let mut expected_keys = vec!["backup.scheduled", "backup.overdue_reminder", "audit.prune"];
+    // These jobs exist only when their module is built in.
+    if cfg!(feature = "mod-pro") {
+        expected_keys.push("pro.licence_refresh");
+    }
+    if cfg!(feature = "mod-integrations") {
+        expected_keys.push("integrations.outbox_flush");
+    }
 
     for key in expected_keys {
         let job = builtin_jobs.iter().find(|j| j.key == key);

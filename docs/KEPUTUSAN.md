@@ -22,3 +22,11 @@ Tidak dilakukan: deploy, rilis, tag, belanja, kirim pesan, ubah `caframework` da
 - Variabel folder data untuk tes adalah `CABOOK_DATA_DIR` (generator mengganti awalan `CAF`).
 - `tests/vectors/kasus-ringkasan.json` di repo publik hanya berisi angka harapan dan kunci baris, mengikuti task 0.8. Isi edisi tidak disalin.
 - Tes framework untuk modul yang dimatikan (pro, integrations) diberi syarat fitur, tidak dihapus.
+- `tests/vectors/` dikecualikan dari cek konten berbayar: berisi rumus yang juga dipakai edisi (task 0.8 meminta menyalinnya).
+
+## 2026-12-28: bukti dan penjaga repo
+
+- `docs/bukti/` disimpan di mesin ini saja dan tidak lagi dilacak git. Penjaga `repository_hygiene` dan aturan 4 di `AGENTS.md` melarang bukti dan berkas `.log` di repo publik. Log yang sudah ikut commit lokal sebelumnya tetap ada di riwayat (riwayat tidak ditulis ulang).
+- Penjaga `genericity` kini menganggap `crates/caf-core/src/generated/` sebagai berkas produk, sama seperti `frontend/src/lib/generated/`: isinya disalin dari `app.toml`.
+- `new-app`: variabel `..._DATA_DIR` diturunkan dari `code`, bukan dari slug (perbaikan yang perlu dibawa ke CAFramework).
+

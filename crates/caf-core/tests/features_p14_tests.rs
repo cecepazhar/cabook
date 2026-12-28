@@ -6,6 +6,7 @@
 //! - P14.3: `locked_when` predicates and static locked features.
 //! - P14.4: Settings → Features audit events (`FEATURE_TOGGLE`) and `change_log` tracking.
 
+#[cfg(feature = "mod-integrations")]
 use caf_core::api::policy::guarded;
 use caf_core::error::{CafError, FeatureError};
 use caf_core::features::{
@@ -131,6 +132,8 @@ fn test_p14_1_table_and_core_api() {
 // P14.2: Enforcement in guarded
 // --------------------------------------------------------------------------
 
+// The product turns the integrations module off; its runtime toggle only exists when built.
+#[cfg(feature = "mod-integrations")]
 #[test]
 fn test_p14_2_enforcement_in_guarded() {
     let _env = TestEnv::new("p14_2_guarded");
