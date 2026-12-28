@@ -1,0 +1,215 @@
+{
+ "note": "Kosong dianggap 0. Pembagian nol menghasilkan null. Uang dibulatkan setengah menjauhi nol ke rupiah bulat.",
+ "cases": [
+  {
+   "formula": "jiwa*tarif",
+   "vars": {
+    "jiwa": 8,
+    "tarif": 50000
+   },
+   "format": "money",
+   "expected": "400000"
+  },
+  {
+   "formula": "jiwa*2.5",
+   "vars": {
+    "jiwa": 8
+   },
+   "format": "number",
+   "expected": "20"
+  },
+  {
+   "formula": "jiwa*tarif",
+   "vars": {
+    "jiwa": null,
+    "tarif": 50000
+   },
+   "format": "money",
+   "expected": "0"
+  },
+  {
+   "formula": "if(emas>0 and harta-hutang>=emas*85,(harta-hutang)*0.025,0)",
+   "vars": {
+    "harta": 200000000,
+    "hutang": 10000000,
+    "emas": 2000000
+   },
+   "format": "money",
+   "expected": "4750000"
+  },
+  {
+   "formula": "if(emas>0 and harta-hutang>=emas*85,(harta-hutang)*0.025,0)",
+   "vars": {
+    "harta": 170000000,
+    "hutang": 0,
+    "emas": 2000000
+   },
+   "format": "money",
+   "expected": "4250000"
+  },
+  {
+   "formula": "if(emas>0 and harta-hutang>=emas*85,(harta-hutang)*0.025,0)",
+   "vars": {
+    "harta": 169999999,
+    "hutang": 0,
+    "emas": 2000000
+   },
+   "format": "money",
+   "expected": "0"
+  },
+  {
+   "formula": "if(emas>0 and harta-hutang>=emas*85,(harta-hutang)*0.025,0)",
+   "vars": {
+    "harta": 200000000,
+    "hutang": 0,
+    "emas": 0
+   },
+   "format": "money",
+   "expected": "0"
+  },
+  {
+   "formula": "if(emas>0 and harta-hutang>=emas*85,(harta-hutang)*0.025,0)",
+   "vars": {
+    "harta": 200000001,
+    "hutang": 0,
+    "emas": 1000000
+   },
+   "format": "money",
+   "expected": "5000000"
+  },
+  {
+   "formula": "if(emas>0 and harta-hutang>=emas*85,(harta-hutang)*0.025,0)",
+   "vars": {
+    "harta": 100000020,
+    "hutang": 0,
+    "emas": 1000000
+   },
+   "format": "money",
+   "expected": "2500001"
+  },
+  {
+   "formula": "a+b*c",
+   "vars": {
+    "a": 1,
+    "b": 2,
+    "c": 3
+   },
+   "format": "number",
+   "expected": "7"
+  },
+  {
+   "formula": "(a+b)*c",
+   "vars": {
+    "a": 1,
+    "b": 2,
+    "c": 3
+   },
+   "format": "number",
+   "expected": "9"
+  },
+  {
+   "formula": "a-b-c",
+   "vars": {
+    "a": 10,
+    "b": 3,
+    "c": 2
+   },
+   "format": "number",
+   "expected": "5"
+  },
+  {
+   "formula": "a/b",
+   "vars": {
+    "a": 1,
+    "b": 0
+   },
+   "format": "number",
+   "expected": null
+  },
+  {
+   "formula": "a/b",
+   "vars": {
+    "a": 1,
+    "b": 8
+   },
+   "format": "number",
+   "expected": "0.125"
+  },
+  {
+   "formula": "-a+b",
+   "vars": {
+    "a": 5,
+    "b": 2
+   },
+   "format": "number",
+   "expected": "-3"
+  },
+  {
+   "formula": "max(a-b,0)",
+   "vars": {
+    "a": 3,
+    "b": 5
+   },
+   "format": "number",
+   "expected": "0"
+  },
+  {
+   "formula": "min(a,b,c)",
+   "vars": {
+    "a": 3,
+    "b": 5,
+    "c": 1
+   },
+   "format": "number",
+   "expected": "1"
+  },
+  {
+   "formula": "if(a>b or c==1,10,20)",
+   "vars": {
+    "a": 1,
+    "b": 2,
+    "c": 1
+   },
+   "format": "number",
+   "expected": "10"
+  },
+  {
+   "formula": "round(a*b)",
+   "vars": {
+    "a": 2.5,
+    "b": 1
+   },
+   "format": "number",
+   "expected": "3"
+  },
+  {
+   "formula": "round(a)",
+   "vars": {
+    "a": -2.5
+   },
+   "format": "number",
+   "expected": "-3"
+  },
+  {
+   "formula": "if(t>0,a/t,0)",
+   "vars": {
+    "a": 1500000,
+    "t": 60000000
+   },
+   "format": "number",
+   "expected": "0.025"
+  }
+ ],
+ "must_fail": [
+  "a+",
+  "pow(a,b)",
+  "a b",
+  "if(a,b)",
+  "A+1",
+  "1..2",
+  "a;b",
+  "eval(a)",
+  "(a",
+  "a+*b"
+ ]
+}

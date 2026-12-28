@@ -1,0 +1,10 @@
+[variant]
+key = "dup-id"
+extends = "app.toml"
+
+[variant.app]
+name = "CABook Dup"
+identifier = "com.fathforce.cabook"
+accent = "indigo"
+platforms = ["linux"]
+icon = "assets/logo.svg"

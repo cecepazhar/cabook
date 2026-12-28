@@ -1,0 +1,123 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://cabook.fathforce.com/skema/sample.schema.json",
+ "title": "Data contoh edisi CABook",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "today": {
+   "type": "string",
+   "format": "date"
+  },
+  "people": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 40
+     },
+     "name": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 40
+     }
+    },
+    "required": [
+     "key",
+     "name",
+     "role"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "entries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "block": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
+     },
+     "period": {
+      "type": "string",
+      "pattern": "^(B|Y:\\d{4}|Q:\\d{4}-[1-4]|M:\\d{4}-\\d{2}|W:\\d{4}-\\d{2}|D:\\d{4}-\\d{2}-\\d{2}|H:\\d{4}-\\d{2}(-\\d{2})?)$"
+     },
+     "person": {
+      "type": "string"
+     },
+     "item": {
+      "type": "string"
+     },
+     "field": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 40
+     },
+     "value": {
+      "type": [
+       "string",
+       "number",
+       "array"
+      ]
+     }
+    },
+    "required": [
+     "block",
+     "period",
+     "person",
+     "item",
+     "field",
+     "value"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "records": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "block": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
+     },
+     "period": {
+      "type": "string",
+      "pattern": "^(B|Y:\\d{4}|Q:\\d{4}-[1-4]|M:\\d{4}-\\d{2}|W:\\d{4}-\\d{2}|D:\\d{4}-\\d{2}-\\d{2}|H:\\d{4}-\\d{2}(-\\d{2})?)$"
+     },
+     "person": {
+      "type": "string"
+     },
+     "values": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "block",
+     "period",
+     "values"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "today",
+  "people",
+  "entries",
+  "records"
+ ],
+ "additionalProperties": false
+}

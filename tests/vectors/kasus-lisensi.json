@@ -1,0 +1,189 @@
+{
+ "note": "Kunci UJI. Dilarang dipakai di build produksi.",
+ "test_seed_hex": "18898bc582a9d0b686b7ac1d57616dd6b803979267ac39516886a7f6e77769e1",
+ "public_keys": {
+  "1": "1ff7031934d284ecb74dee01999af56ddabc23bc06953b95f9f0a9edb841fd6d"
+ },
+ "device": {
+  "machine_uid": "TEST-MACHINE-1",
+  "os": "windows",
+  "expected_hwid": "2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116"
+ },
+ "cases": [
+  {
+   "name": "token asli",
+   "token": {
+    "payload": "{\"v\":2,\"lic_id\":\"lic-test\",\"sku\":\"CABOOKRMD\",\"products\":[\"CABOOKRMD\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116\",\"max_devices\":1,\"iat\":1799913600,\"exp\":1831449600,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "ZoyrY9A2foSPcBOj+JsF5Zu307ZNs5kgW/kSEGpZoePGWmbt45uN1+v9g3nvfamCcMO2Qm6LM9NYDybMMwqyAw==",
+    "key_version": 1
+   },
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "licensed"
+  },
+  {
+   "name": "bundel membuka semua edisi",
+   "token": {
+    "payload": "{\"v\":2,\"lic_id\":\"lic-test\",\"sku\":\"CABOOKBDL\",\"products\":[\"CABOOKRMD\",\"CABOOKFIN\",\"CABOOKAGD\",\"CABOOKANK\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116\",\"max_devices\":1,\"iat\":1799913600,\"exp\":1831449600,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "RH/+7uzyLyP6xANaWDtO29pGNTPX2vEsOY8LCLKJvjclTkRd4d0Tj+6PEF02Hs8bLB/wYXZDOrrUMYw6UP0XBw==",
+    "key_version": 1
+   },
+   "edition_sku": "CABOOKANK",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "licensed"
+  },
+  {
+   "name": "tidak ada token",
+   "token": null,
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "not_licensed"
+  },
+  {
+   "name": "json palsu tanpa tanda tangan",
+   "token": {
+    "status": "active",
+    "tier": "99"
+   },
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "not_licensed"
+  },
+  {
+   "name": "signature diubah 1 byte",
+   "token": {
+    "payload": "{\"v\":2,\"lic_id\":\"lic-test\",\"sku\":\"CABOOKRMD\",\"products\":[\"CABOOKRMD\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116\",\"max_devices\":1,\"iat\":1799913600,\"exp\":1831449600,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "Z4yrY9A2foSPcBOj+JsF5Zu307ZNs5kgW/kSEGpZoePGWmbt45uN1+v9g3nvfamCcMO2Qm6LM9NYDybMMwqyAw==",
+    "key_version": 1
+   },
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "not_licensed"
+  },
+  {
+   "name": "payload diubah",
+   "token": {
+    "payload": "{\"v\":2,\"lic_id\":\"lic-test\",\"sku\":\"CABOOKRMD\",\"products\":[\"CABOOKRMD\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116\",\"max_devices\":9,\"iat\":1799913600,\"exp\":1831449600,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "ZoyrY9A2foSPcBOj+JsF5Zu307ZNs5kgW/kSEGpZoePGWmbt45uN1+v9g3nvfamCcMO2Qm6LM9NYDybMMwqyAw==",
+    "key_version": 1
+   },
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "not_licensed"
+  },
+  {
+   "name": "edisi lain",
+   "token": {
+    "payload": "{\"v\":2,\"lic_id\":\"lic-test\",\"sku\":\"CABOOKRMD\",\"products\":[\"CABOOKRMD\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116\",\"max_devices\":1,\"iat\":1799913600,\"exp\":1831449600,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "ZoyrY9A2foSPcBOj+JsF5Zu307ZNs5kgW/kSEGpZoePGWmbt45uN1+v9g3nvfamCcMO2Qm6LM9NYDybMMwqyAw==",
+    "key_version": 1
+   },
+   "edition_sku": "CABOOKFIN",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "not_licensed"
+  },
+  {
+   "name": "perangkat lain",
+   "token": {
+    "payload": "{\"v\":2,\"lic_id\":\"lic-test\",\"sku\":\"CABOOKRMD\",\"products\":[\"CABOOKRMD\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"b963d3ca3df1ab7b8df982780acc4287a2823fa4bab12b883418f6ceaca0c4bd\",\"max_devices\":1,\"iat\":1799913600,\"exp\":1831449600,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "04CGzOqgGOHzUPciP8IFCYSnRQKbtl/+sA2R/UY4/4F4aBRX28WMPsjU5boJaCth02M5ri2MI9zmKQcSJiuLDg==",
+    "key_version": 1
+   },
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "not_licensed"
+  },
+  {
+   "name": "lewat masa offline",
+   "token": {
+    "payload": "{\"v\":2,\"lic_id\":\"lic-test\",\"sku\":\"CABOOKRMD\",\"products\":[\"CABOOKRMD\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116\",\"max_devices\":1,\"iat\":1799913600,\"exp\":1799999999,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "9JdVanCelu3f8WAK+SknseR7+9T+qnbgwDt+RnLnbXwiNBWU1YSvYkFp9g0sWIz/JRZOmOkRHRXERx2z6L2+DQ==",
+    "key_version": 1
+   },
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "expired"
+  },
+  {
+   "name": "tepat di batas exp",
+   "token": {
+    "payload": "{\"v\":2,\"lic_id\":\"lic-test\",\"sku\":\"CABOOKRMD\",\"products\":[\"CABOOKRMD\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116\",\"max_devices\":1,\"iat\":1799913600,\"exp\":1800000000,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "oTi4wwwY4j8oKNHRQ2j6CtOg5xodSRn57J3A83tp1vf5st+XiNDZPq0FkJECCTvQTd5dIqoYu+nd783PwYKbDQ==",
+    "key_version": 1
+   },
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "expired"
+  },
+  {
+   "name": "jam mundur 301 detik",
+   "token": {
+    "payload": "{\"v\":2,\"lic_id\":\"lic-test\",\"sku\":\"CABOOKRMD\",\"products\":[\"CABOOKRMD\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116\",\"max_devices\":1,\"iat\":1799913600,\"exp\":1831449600,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "ZoyrY9A2foSPcBOj+JsF5Zu307ZNs5kgW/kSEGpZoePGWmbt45uN1+v9g3nvfamCcMO2Qm6LM9NYDybMMwqyAw==",
+    "key_version": 1
+   },
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1800000301,
+   "expected": "needs_online"
+  },
+  {
+   "name": "jam mundur 300 detik masih boleh",
+   "token": {
+    "payload": "{\"v\":2,\"lic_id\":\"lic-test\",\"sku\":\"CABOOKRMD\",\"products\":[\"CABOOKRMD\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116\",\"max_devices\":1,\"iat\":1799913600,\"exp\":1831449600,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "ZoyrY9A2foSPcBOj+JsF5Zu307ZNs5kgW/kSEGpZoePGWmbt45uN1+v9g3nvfamCcMO2Qm6LM9NYDybMMwqyAw==",
+    "key_version": 1
+   },
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1800000300,
+   "expected": "licensed"
+  },
+  {
+   "name": "key_version tidak dikenal",
+   "token": {
+    "payload": "{\"v\":2,\"lic_id\":\"lic-test\",\"sku\":\"CABOOKRMD\",\"products\":[\"CABOOKRMD\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116\",\"max_devices\":1,\"iat\":1799913600,\"exp\":1831449600,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "ZoyrY9A2foSPcBOj+JsF5Zu307ZNs5kgW/kSEGpZoePGWmbt45uN1+v9g3nvfamCcMO2Qm6LM9NYDybMMwqyAw==",
+    "key_version": 9
+   },
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "not_licensed"
+  },
+  {
+   "name": "versi token 1",
+   "token": {
+    "payload": "{\"v\":1,\"lic_id\":\"lic-test\",\"sku\":\"CABOOKRMD\",\"products\":[\"CABOOKRMD\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116\",\"max_devices\":1,\"iat\":1799913600,\"exp\":1831449600,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "Oqcy7HlyMq/qj/prqzSymatr1Dqk/Ap0UTTpJBgfx4qkjmL15f7SrENg1dbHvFDdFP8C+xjbZp5JpKR3P3erDQ==",
+    "key_version": 1
+   },
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "not_licensed"
+  },
+  {
+   "name": "ALL_ACCESS tanpa CABook",
+   "token": {
+    "payload": "{\"v\":2,\"lic_id\":\"lic-test\",\"sku\":\"ALL_ACCESS\",\"products\":[\"CATERM\",\"CAMARK\",\"CASHELL\"],\"tier\":\"lifetime\",\"features\":[\"pro\"],\"hwid\":\"2a542958cf4b9e57aecdbc3cb48ff1d0d949398fe161adcc98e95c6e208af116\",\"max_devices\":1,\"iat\":1799913600,\"exp\":1831449600,\"lic_exp\":0,\"nonce\":\"n1\"}",
+    "signature": "kEBt0UJKf/yycpxbfyuc1Ka+1AX904I+mnNmxYUDrfNAXM6l4UI/CBvAx4B48FuPtCMG6+vjoMZq2sOxtrF3Cw==",
+    "key_version": 1
+   },
+   "edition_sku": "CABOOKRMD",
+   "now": 1800000000,
+   "last_seen": 1799999900,
+   "expected": "not_licensed"
+  }
+ ]
+}

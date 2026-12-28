@@ -1,0 +1,453 @@
+{
+ "note": "Dihitung mesin acuan Python dari sample.json tiap edisi. expected null = belum ada data.",
+ "cases": [
+  {
+   "edition": "ramadan",
+   "where": "anggaran.pos.realisasi",
+   "context": "H:1448-09",
+   "person": "*",
+   "row": "dapur",
+   "expected": 1230000
+  },
+  {
+   "edition": "ramadan",
+   "where": "anggaran.pos.realisasi",
+   "context": "H:1448-09",
+   "person": "*",
+   "row": "sedekah",
+   "expected": 150000
+  },
+  {
+   "edition": "ramadan",
+   "where": "anggaran.pos.sisa",
+   "context": "H:1448-09",
+   "person": "*",
+   "row": "dapur",
+   "expected": 1770000
+  },
+  {
+   "edition": "ramadan",
+   "where": "anggaran.pos.sisa",
+   "context": "H:1448-09",
+   "person": "*",
+   "row": "sedekah",
+   "expected": 350000
+  },
+  {
+   "edition": "ramadan",
+   "where": "anggaran.pos.sisa",
+   "context": "H:1448-09",
+   "person": "*",
+   "row": "thr",
+   "expected": 1500000
+  },
+  {
+   "edition": "ramadan",
+   "where": "anggaran.total.tiles[0]",
+   "context": "H:1448-09",
+   "person": "*",
+   "row": null,
+   "expected": 5000000
+  },
+  {
+   "edition": "ramadan",
+   "where": "anggaran.total.tiles[1]",
+   "context": "H:1448-09",
+   "person": "*",
+   "row": null,
+   "expected": 1380000
+  },
+  {
+   "edition": "ramadan",
+   "where": "anggaran.total.tiles[2]",
+   "context": "H:1448-09",
+   "person": "*",
+   "row": null,
+   "expected": 3620000
+  },
+  {
+   "edition": "ramadan",
+   "where": "bintang.poin.tiles[0]",
+   "context": "H:1448-09",
+   "person": "aisyah",
+   "row": null,
+   "expected": 36
+  },
+  {
+   "edition": "ramadan",
+   "where": "qadha.sisa.tiles[0]",
+   "context": "B",
+   "person": "ayah",
+   "row": null,
+   "expected": 0
+  },
+  {
+   "edition": "ramadan",
+   "where": "qadha.sisa.tiles[0]",
+   "context": "B",
+   "person": "ibu",
+   "row": null,
+   "expected": 0
+  },
+  {
+   "edition": "ramadan",
+   "where": "qadha.sisa.tiles[0]",
+   "context": "B",
+   "person": "aisyah",
+   "row": null,
+   "expected": 0
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.angka.tiles[0]",
+   "context": "H:1448-09",
+   "person": "ayah",
+   "row": null,
+   "expected": 12
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.angka.tiles[0]",
+   "context": "H:1448-09",
+   "person": "ibu",
+   "row": null,
+   "expected": 8
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.angka.tiles[0]",
+   "context": "H:1448-09",
+   "person": "aisyah",
+   "row": null,
+   "expected": 8
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.angka.tiles[1]",
+   "context": "H:1448-09",
+   "person": "ayah",
+   "row": null,
+   "expected": 12
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.angka.tiles[1]",
+   "context": "H:1448-09",
+   "person": "ibu",
+   "row": null,
+   "expected": 8
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.angka.tiles[1]",
+   "context": "H:1448-09",
+   "person": "aisyah",
+   "row": null,
+   "expected": 12
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.angka.tiles[2]",
+   "context": "H:1448-09",
+   "person": "ayah",
+   "row": null,
+   "expected": 120
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.angka.tiles[2]",
+   "context": "H:1448-09",
+   "person": "ibu",
+   "row": null,
+   "expected": 96
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.angka.tiles[2]",
+   "context": "H:1448-09",
+   "person": "aisyah",
+   "row": null,
+   "expected": 24
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.khatam.target",
+   "context": "H:1448-09",
+   "person": "ayah",
+   "row": null,
+   "expected": 604
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.khatam.progress",
+   "context": "H:1448-09",
+   "person": "ayah",
+   "row": null,
+   "expected": 120
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.khatam.target",
+   "context": "H:1448-09",
+   "person": "ibu",
+   "row": null,
+   "expected": 604
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.khatam.progress",
+   "context": "H:1448-09",
+   "person": "ibu",
+   "row": null,
+   "expected": 96
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.khatam.target",
+   "context": "H:1448-09",
+   "person": "aisyah",
+   "row": null,
+   "expected": 0
+  },
+  {
+   "edition": "ramadan",
+   "where": "rekap.khatam.progress",
+   "context": "H:1448-09",
+   "person": "aisyah",
+   "row": null,
+   "expected": 24
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.masuk.realisasi",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": "gaji",
+   "expected": 8000000
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.masuk.realisasi",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": "usaha",
+   "expected": 1750000
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.masuk.selisih",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": "usaha",
+   "expected": 750000
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.keluar.realisasi",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": "makan",
+   "expected": 815000
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.keluar.realisasi",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": "rumah",
+   "expected": 1500000
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.keluar.realisasi",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": "transport",
+   "expected": 200000
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.keluar.selisih",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": "makan",
+   "expected": 2185000
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.keluar.selisih",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": "transport",
+   "expected": 700000
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.keluar.selisih",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": "sekolah",
+   "expected": 800000
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.keluar.selisih",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": "sedekah",
+   "expected": 300000
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.ringkas.tiles[0]",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": null,
+   "expected": 10500000
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.ringkas.tiles[1]",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": null,
+   "expected": 6500000
+  },
+  {
+   "edition": "financial",
+   "where": "anggaran.ringkas.tiles[2]",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": null,
+   "expected": 4000000
+  },
+  {
+   "edition": "financial",
+   "where": "kekayaan.bersih.tiles[0]",
+   "context": "Y:2027",
+   "person": "*",
+   "row": null,
+   "expected": 0
+  },
+  {
+   "edition": "financial",
+   "where": "kekayaan.bersih.tiles[1]",
+   "context": "Y:2027",
+   "person": "*",
+   "row": null,
+   "expected": 0
+  },
+  {
+   "edition": "financial",
+   "where": "kekayaan.bersih.tiles[2]",
+   "context": "Y:2027",
+   "person": "*",
+   "row": null,
+   "expected": 0
+  },
+  {
+   "edition": "financial",
+   "where": "tagihan.total.tiles[0]",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": null,
+   "expected": 0
+  },
+  {
+   "edition": "financial",
+   "where": "tagihan.total.tiles[1]",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": null,
+   "expected": 0
+  },
+  {
+   "edition": "financial",
+   "where": "transaksi.saldo.tiles[0]",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": null,
+   "expected": 9750000
+  },
+  {
+   "edition": "financial",
+   "where": "transaksi.saldo.tiles[1]",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": null,
+   "expected": 2515000
+  },
+  {
+   "edition": "financial",
+   "where": "transaksi.saldo.tiles[2]",
+   "context": "M:2027-01",
+   "person": "*",
+   "row": null,
+   "expected": 7235000
+  },
+  {
+   "edition": "financial",
+   "where": "tujuan.daftar.terkumpul",
+   "context": "B",
+   "person": "*",
+   "row": "r-sekolah",
+   "expected": 1500000
+  },
+  {
+   "edition": "financial",
+   "where": "tujuan.daftar.persen",
+   "context": "B",
+   "person": "*",
+   "row": "r-sekolah",
+   "expected": 0.025
+  },
+  {
+   "edition": "financial",
+   "where": "utang.sisa.tiles[0]",
+   "context": "B",
+   "person": "*",
+   "row": null,
+   "expected": 0
+  },
+  {
+   "edition": "agenda",
+   "where": "evaluasi.angka.tiles[0]",
+   "context": "Y:2027",
+   "person": "*",
+   "row": null,
+   "expected": 0
+  },
+  {
+   "edition": "agenda",
+   "where": "evaluasi.angka.tiles[1]",
+   "context": "Y:2027",
+   "person": "*",
+   "row": null,
+   "expected": 12
+  },
+  {
+   "edition": "agenda",
+   "where": "evaluasi.angka.tiles[2]",
+   "context": "Y:2027",
+   "person": "*",
+   "row": null,
+   "expected": 2
+  },
+  {
+   "edition": "anak",
+   "where": "minggu.bintang.tiles[0]",
+   "context": "W:2027-01",
+   "person": "aisyah",
+   "row": null,
+   "expected": 30
+  },
+  {
+   "edition": "anak",
+   "where": "minggu.bintang.tiles[0]",
+   "context": "W:2027-01",
+   "person": "umar",
+   "row": null,
+   "expected": 26
+  }
+ ]
+}

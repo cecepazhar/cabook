@@ -1,0 +1,228 @@
+
+> caf-frontend@0.1.1-dev test
+> vitest run
+
+
+ RUN  v5.0.3 C:/Product/cabook/frontend
+
+stderr | src/lib/navItems.test.ts > Navigation permissions filtering (P16.2) > super role permissions ("*") returns all navigation items
+[i18n] missing key: nav.hari-ini
+[i18n] missing key: nav.rak
+[i18n] missing key: nav.pembaca
+[i18n] missing key: nav.hana
+
+stderr | src/lib/navItems.test.ts > Bundled template pages are reachable > every bundled template has a menu entry that points at its route
+[i18n] missing key: nav.hari-ini
+[i18n] missing key: nav.rak
+[i18n] missing key: nav.pembaca
+[i18n] missing key: nav.hana
+
+stderr | src/lib/navItems.test.ts > Menu order and routes > the primary action (dashboard) is the first menu entry
+[i18n] missing key: nav.hari-ini
+[i18n] missing key: nav.rak
+[i18n] missing key: nav.pembaca
+[i18n] missing key: nav.hana
+[i18n] missing key: nav.hari-ini
+[i18n] missing key: nav.rak
+[i18n] missing key: nav.pembaca
+[i18n] missing key: nav.hana
+
+ ❯ src/lib/navItems.test.ts (10 tests | 5 failed) 66ms
+   ❯ Navigation permissions filtering (P16.2) (4)
+     × super role permissions ("*") returns all navigation items 27ms
+     × viewer role permissions ("notes:view") only returns permitted items 2ms
+   ❯ Bundled template pages are reachable (4)
+     × every bundled template has a menu entry that points at its route 3ms
+     × a viewer sees the templates but not restricted entries 4ms
+   ❯ Menu order and routes (2)
+     × the primary action (dashboard) is the first menu entry 13ms
+12.38.12 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Input.svelte:95:6 Avoid using autofocus
+https://svelte.dev/e/a11y_autofocus
+12.39.19 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Modal.svelte:71:2 Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+12.39.19 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Modal.svelte:81:4 Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+12.39.19 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Modal.svelte:81:4 `<div>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+12.39.19 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/SidebarItem.svelte:71:0 `<svelte:element>` with a click handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+12.39.19 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Icon.svelte:165:0 `<svelte:component>` is deprecated in runes mode — components are dynamic by default
+https://svelte.dev/e/svelte_component_deprecated
+12.39.19 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/FramelessHeader.svelte:47:2 Redundant role 'banner'
+https://svelte.dev/e/a11y_no_redundant_roles
+12.39.19 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/SplitPane.svelte:20:21 This reference only captures the initial value of `initialSplit`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.19 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/SplitPane.svelte:85:2 noninteractive element cannot have nonnegative tabIndex value
+https://svelte.dev/e/a11y_no_noninteractive_tabindex
+12.39.19 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/SplitPane.svelte:85:2 Non-interactive element `<div>` should not be assigned mouse or keyboard event listeners
+https://svelte.dev/e/a11y_no_noninteractive_element_interactions
+12.39.19 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/CommandPalette.svelte:100:4 Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+12.39.20 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Tooltip.svelte:60:0 `<div>` with a mouseenter, mouseleave or keydown handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+12.39.20 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/DropdownMenu.svelte:137:4 Elements with the 'menu' interactive role must have a tabindex value
+https://svelte.dev/e/a11y_interactive_supports_focus
+12.39.20 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Slider.svelte:52:4 A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control
+12.39.20 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Drawer.svelte:50:2 Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+12.39.20 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Accordion.svelte:33:34 This reference only captures the initial value of `items`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.20 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/HoverCard.svelte:36:0 `<div>` with a mouseenter, mouseleave or keydown handler must have an ARIA role
+https://svelte.dev/e/a11y_no_static_element_interactions
+12.39.20 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/PinInput.svelte:30:38 This reference only captures the initial value of `length`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.20 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/TreeView.svelte:163:4 Elements with the ARIA role "treeitem" must have the following attributes defined: "aria-selected"
+https://svelte.dev/e/a11y_role_has_required_aria_props
+12.39.20 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/TreeView.svelte:162:2 Visible, non-interactive element `<div>` with a click event must be accompanied by a keyboard event handler. Consider whether an interactive element such as `<button type="button">` or `<a>` might be more appropriate
+https://svelte.dev/e/a11y_click_events_have_key_events
+12.39.20 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/TreeView.svelte:196:0 Elements with the 'tree' interactive role must have a tabindex value
+https://svelte.dev/e/a11y_interactive_supports_focus
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/ColorPicker.svelte:47:4 A form label must be associated with a control
+https://svelte.dev/e/a11y_label_has_associated_control
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Calendar.svelte:45:16 This reference only captures the initial value of `monthNames`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Carousel.svelte:42:21 This reference only captures the initial value of `itemsProp`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Carousel.svelte:193:0 Non-interactive element `<div>` should not be assigned mouse or keyboard event listeners
+https://svelte.dev/e/a11y_no_noninteractive_element_interactions
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/DatePicker.svelte:45:18 This reference only captures the initial value of `id`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/DateRangePicker.svelte:46:16 This reference only captures the initial value of `monthNames`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/DateTimePicker.svelte:47:18 This reference only captures the initial value of `id`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/DateTimePicker.svelte:67:29 This reference only captures the initial value of `dateValue`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/DateTimePicker.svelte:67:58 This reference only captures the initial value of `dateValue`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/NumberInput.svelte:132:6 Redundant role 'spinbutton'
+https://svelte.dev/e/a11y_no_redundant_roles
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Resizable.svelte:38:30 This reference only captures the initial value of `clampedMin`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Resizable.svelte:38:51 This reference only captures the initial value of `clampedMax`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Resizable.svelte:38:63 This reference only captures the initial value of `initialSplit`. Did you mean to reference it inside a derived instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Resizable.svelte:112:8 This reference only captures the initial value of `direction`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Resizable.svelte:113:8 This reference only captures the initial value of `direction`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Resizable.svelte:116:22 This reference only captures the initial value of `direction`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Resizable.svelte:117:18 This reference only captures the initial value of `direction`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Resizable.svelte:118:20 This reference only captures the initial value of `direction`. Did you mean to reference it inside a closure instead?
+https://svelte.dev/e/state_referenced_locally
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Resizable.svelte:135:2 noninteractive element cannot have nonnegative tabIndex value
+https://svelte.dev/e/a11y_no_noninteractive_tabindex
+12.39.21 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/Resizable.svelte:135:2 Non-interactive element `<div>` should not be assigned mouse or keyboard event listeners
+https://svelte.dev/e/a11y_no_noninteractive_element_interactions
+12.39.22 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/SearchInput.svelte:79:6 Avoid using autofocus
+https://svelte.dev/e/a11y_autofocus
+12.39.23 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/LoadingState.svelte:31:4 Self-closing HTML tags for non-void elements are ambiguous — use `<div ...></div>` rather than `<div ... />`
+https://svelte.dev/e/element_invalid_self_closing_tag
+12.39.23 [vite-plugin-svelte] C:/Product/caui/dist/components/ui/AmbientSettingsCard.svelte:74:6 Buttons and links should either contain text or have an `aria-label`, `aria-labelledby` or `title` attribute
+https://svelte.dev/e/a11y_consider_explicit_label
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/navItems.test.ts > Navigation permissions filtering (P16.2) > super role permissions ("*") returns all navigation items
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/lib/navItems.test.ts:15:50
+     13|     const items = navItems();
+     14|     expect(items.length).toBe(GENERATED_NAV_ITEMS.length);
+     15|     expect(items.some((i) => i.key === 'notes')).toBe(true);
+       |                                                  ^
+     16|   });
+     17|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/lib/navItems.test.ts > Navigation permissions filtering (P16.2) > viewer role permissions ("notes:view") only returns permitted items
+AssertionError: expected 0 to be greater than 0
+ ❯ src/lib/navItems.test.ts:21:26
+     19|     setSessionPermissionsForTest(['notes:view']);
+     20|     const items = navItems();
+     21|     expect(items.length).toBeGreaterThan(0);
+       |                          ^
+     22|     expect(items.every((i) => i.permission === 'notes:view' || !i.perm…
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/lib/navItems.test.ts > Bundled template pages are reachable > every bundled template has a menu entry that points at its route
+AssertionError: missing menu entry for "dashboard": expected undefined to be '/dashboard' // Object.is equality
+
+- Expected:
+"/dashboard"
+
++ Received:
+undefined
+
+ ❯ src/lib/navItems.test.ts:66:71
+     64|     const byKey = new Map(navItems().map((i) => [i.key, i]));
+     65|     for (const key of TEMPLATE_KEYS) {
+     66|       expect(byKey.get(key)?.href, `missing menu entry for "${key}"`).…
+       |                                                                       ^
+     67|     }
+     68|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/lib/navItems.test.ts > Bundled template pages are reachable > a viewer sees the templates but not restricted entries
+AssertionError: expected [] to deeply equal [ 'docs', 'notes' ]
+
+- Expected
++ Received
+
+- [
+-   "docs",
+-   "notes",
+- ]
++ []
+
+ ❯ src/lib/navItems.test.ts:86:49
+     84|   it('a viewer sees the templates but not restricted entries', () => {
+     85|     setSessionPermissionsForTest(['notes:view', 'docs:view']);
+     86|     expect(navItems().map((i) => i.key).sort()).toEqual(['docs', 'note…
+       |                                                 ^
+     87|   });
+     88| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/lib/navItems.test.ts > Menu order and routes > the primary action (dashboard) is the first menu entry
+AssertionError: expected 'hari-ini' to be 'dashboard' // Object.is equality
+
+Expected: "dashboard"
+Received: "hari-ini"
+
+ ❯ src/lib/navItems.test.ts:98:32
+     96|     setSessionPermissionsForTest(['*']);
+     97|     expect(navItems()[0]?.key).toBe(getNavigationConfig().primaryActio…
+     98|     expect(navItems()[0]?.key).toBe('dashboard');
+       |                                ^
+     99|   });
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  5 failed | 46 passed (51)
+   Start at  12:38:02
+   Duration  81.66s (transform 56%, environment 34%, import 8%, tests 2%)
+
+  Transform  transforming modules took 92.44s · 56% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             on CI this only helps when the cache directory is persisted between runs
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

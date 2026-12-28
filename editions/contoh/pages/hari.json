@@ -1,0 +1,179 @@
+{
+  "key": "hari",
+  "period": "day",
+  "title": {
+    "id": "Hari ini",
+    "en": "Today"
+  },
+  "blocks": [
+    {
+      "id": "ceklis",
+      "type": "grid",
+      "title": {
+        "id": "Kebiasaan",
+        "en": "Habits"
+      },
+      "ai": "write",
+      "rows": {
+        "from": "list",
+        "list": "kebiasaan"
+      },
+      "cols": {
+        "from": "people"
+      },
+      "cell": {
+        "key": "v",
+        "label": {
+          "id": "Selesai",
+          "en": "Done"
+        },
+        "type": "check"
+      }
+    },
+    {
+      "id": "jadwal",
+      "type": "schedule",
+      "title": {
+        "id": "Jadwal",
+        "en": "Schedule"
+      },
+      "per_person": true,
+      "start": "06:00",
+      "end": "12:00",
+      "step_minutes": 60,
+      "fields": [
+        {
+          "key": "kegiatan",
+          "label": {
+            "id": "Kegiatan",
+            "en": "Activity"
+          },
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "catatan",
+      "type": "fields",
+      "title": {
+        "id": "Catatan",
+        "en": "Notes"
+      },
+      "per_person": true,
+      "fields": [
+        {
+          "key": "syukur",
+          "label": {
+            "id": "Hal yang disyukuri",
+            "en": "Gratitude"
+          },
+          "type": "longtext"
+        },
+        {
+          "key": "suasana",
+          "label": {
+            "id": "Suasana hati",
+            "en": "Mood"
+          },
+          "type": "rating",
+          "min": 1,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "type": "reading",
+      "title": {
+        "id": "Tips",
+        "en": "Tips"
+      },
+      "content": "tips",
+      "select": "all"
+    },
+    {
+      "id": "belanja",
+      "type": "table",
+      "title": {
+        "id": "Belanja",
+        "en": "Spending"
+      },
+      "ai": "write",
+      "columns": [
+        {
+          "key": "uraian",
+          "label": {
+            "id": "Uraian",
+            "en": "Item"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "pos",
+          "label": {
+            "id": "Pos",
+            "en": "Line"
+          },
+          "type": "choice",
+          "options_from": "pos"
+        },
+        {
+          "key": "jumlah",
+          "label": {
+            "id": "Jumlah",
+            "en": "Quantity"
+          },
+          "type": "number",
+          "decimals": 2,
+          "default": 1
+        },
+        {
+          "key": "harga",
+          "label": {
+            "id": "Harga",
+            "en": "Price"
+          },
+          "type": "money",
+          "required": true
+        },
+        {
+          "key": "total",
+          "label": {
+            "id": "Total",
+            "en": "Total"
+          },
+          "type": "money",
+          "computed": {
+            "op": "expr",
+            "expr": "j * h",
+            "vars": {
+              "j": {
+                "op": "row",
+                "field": "jumlah"
+              },
+              "h": {
+                "op": "row",
+                "field": "harga"
+              }
+            }
+          }
+        }
+      ],
+      "totals": [
+        {
+          "column": "total",
+          "op": "sum"
+        }
+      ]
+    }
+  ],
+  "print": {
+    "papers": [
+      "A4",
+      "A5"
+    ],
+    "orientation": "portrait",
+    "blank": true
+  }
+}

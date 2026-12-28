@@ -1,0 +1,31 @@
+{
+  "key": "tips",
+  "title": {
+    "id": "Tips",
+    "en": "Tips"
+  },
+  "review_required": false,
+  "items": [
+    {
+      "key": "tips-1",
+      "kind": "tips",
+      "title": {
+        "id": "Mulai kecil",
+        "en": "Start small"
+      },
+      "body": {
+        "id": "Pilih satu kebiasaan dulu, lalu tambah pelan-pelan.",
+        "en": "Pick one habit first, then add slowly."
+      },
+      "refs": [
+        {
+          "type": "note",
+          "text": "Teks contoh CABook"
+        }
+      ],
+      "status": "draft",
+      "reviewed_by": null,
+      "reviewed_at": null
+    }
+  ]
+}

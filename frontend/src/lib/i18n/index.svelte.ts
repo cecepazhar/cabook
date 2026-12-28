@@ -8,6 +8,7 @@
 // goes through `t()`.
 import en, { type Dictionary } from './locales/en';
 import id from './locales/id';
+import { APP_CONFIG } from '$lib/generated/app';
 
 export type Locale = 'en' | 'id';
 
@@ -18,7 +19,7 @@ export const LOCALES: { code: Locale; label: string }[] = [
   { code: 'id', label: 'Indonesia' }
 ];
 
-const STORAGE_KEY = 'caframework_locale';
+const STORAGE_KEY = 'cabook_locale';
 
 function detectInitialLocale(): Locale {
   try {
@@ -74,10 +75,13 @@ function resolve(dict: Dictionary, path: string): unknown {
   }, dict);
 }
 
+/** Always available in every string: `{{app}}` is the product name from `app.toml`. */
+const GLOBAL_VARS: Record<string, string> = { app: APP_CONFIG.name };
+
 function interpolate(template: string, vars?: Record<string, string | number>): string {
-  if (!vars) return template;
+  const all: Record<string, string | number> = { ...GLOBAL_VARS, ...vars };
   return template.replace(/\{\{(\w+)\}\}/g, (match, name) => {
-    const value = vars[name];
+    const value = all[name];
     return value === undefined ? match : String(value);
   });
 }
@@ -98,7 +102,14 @@ export function t(key: string, vars?: Record<string, string | number>): string {
 
   if (typeof value !== 'string') {
     if (import.meta.env.DEV) console.warn(`[i18n] missing key: ${key}`);
-    return key;
+    // Safe humanized fallback that never shows a raw key (FR-10, P17.1)
+    const leaf = key.split('.').pop() || key;
+    const humanized = leaf
+      .replace(/([A-Z])/g, ' $1')
+      .replace(/[_-]/g, ' ')
+      .trim()
+      .replace(/^\w/, (c) => c.toUpperCase());
+    return interpolate(humanized, vars);
   }
   return interpolate(value, vars);
 }

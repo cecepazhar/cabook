@@ -1,0 +1,234 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://cabook.fathforce.com/skema/edition.schema.json",
+ "title": "Manifest edisi CABook",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "format": {
+   "const": "cabook.edition/1"
+  },
+  "key": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "maxLength": 40
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "min_engine": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "sku": {
+   "type": "string",
+   "pattern": "^[A-Z0-9]{4,20}$"
+  },
+  "title": {
+   "$ref": "#/$defs/text"
+  },
+  "subtitle": {
+   "$ref": "#/$defs/text"
+  },
+  "accent": {
+   "enum": [
+    "violet",
+    "sky",
+    "emerald",
+    "amber",
+    "rose",
+    "cyan",
+    "indigo",
+    "teal",
+    "orange",
+    "pink"
+   ]
+  },
+  "calendar": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "system": {
+       "const": "hijri"
+      },
+      "from": {
+       "type": "integer"
+      },
+      "to": {
+       "type": "integer"
+      },
+      "season_month": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 12
+      }
+     },
+     "required": [
+      "system",
+      "from",
+      "to",
+      "season_month"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "system": {
+       "const": "gregorian"
+      },
+      "from": {
+       "type": "integer"
+      },
+      "to": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "system",
+      "from",
+      "to"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "people": {
+   "type": "object",
+   "properties": {
+    "enabled": {
+     "type": "boolean"
+    },
+    "roles": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "key": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       },
+       "label": {
+        "$ref": "#/$defs/text"
+       }
+      },
+      "required": [
+       "key",
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "enabled",
+    "roles"
+   ],
+   "additionalProperties": false
+  },
+  "content_review_required": {
+   "type": "boolean"
+  },
+  "contents": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+    "maxLength": 40
+   }
+  },
+  "sections": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "properties": {
+     "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 40
+     },
+     "title": {
+      "$ref": "#/$defs/text"
+     },
+     "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      }
+     }
+    },
+    "required": [
+     "key",
+     "title",
+     "pages"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "hana": {
+   "type": "object",
+   "properties": {
+    "greeting": {
+     "$ref": "#/$defs/text"
+    },
+    "suggestions": {
+     "type": "array",
+     "maxItems": 5,
+     "items": {
+      "$ref": "#/$defs/text"
+     }
+    }
+   },
+   "required": [
+    "greeting",
+    "suggestions"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "format",
+  "key",
+  "version",
+  "min_engine",
+  "sku",
+  "title",
+  "subtitle",
+  "accent",
+  "calendar",
+  "people",
+  "content_review_required",
+  "contents",
+  "sections",
+  "hana"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "text": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "en": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

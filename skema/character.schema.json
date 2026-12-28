@@ -1,0 +1,118 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://cabook.fathforce.com/skema/character.schema.json",
+ "title": "Paket karakter Hana",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "format": {
+   "const": "ca.character/1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "maxLength": 40
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "name": {
+   "type": "string"
+  },
+  "frame": {
+   "type": "array",
+   "prefixItems": [
+    {
+     "type": "integer",
+     "minimum": 32,
+     "maximum": 512
+    },
+    {
+     "type": "integer",
+     "minimum": 32,
+     "maximum": 512
+    }
+   ],
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "anchor": {
+   "enum": [
+    "bottom-center",
+    "center"
+   ]
+  },
+  "pixel_art": {
+   "type": "boolean"
+  },
+  "license": {
+   "type": "string"
+  },
+  "states": {
+   "type": "object",
+   "required": [
+    "idle",
+    "talk",
+    "done"
+   ],
+   "propertyNames": {
+    "enum": [
+     "idle",
+     "wave",
+     "listen",
+     "think",
+     "talk",
+     "done",
+     "sorry"
+    ]
+   },
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+\\.png$"
+     },
+     "frames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+     },
+     "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24
+     },
+     "loop": {
+      "type": "boolean"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    },
+    "required": [
+     "file",
+     "frames",
+     "fps",
+     "loop"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "format",
+  "id",
+  "version",
+  "name",
+  "frame",
+  "anchor",
+  "pixel_art",
+  "states"
+ ],
+ "additionalProperties": false
+}

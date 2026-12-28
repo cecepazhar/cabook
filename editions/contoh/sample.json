@@ -1,0 +1,53 @@
+{
+  "today": "2027-01-12",
+  "people": [
+    {
+      "key": "ayah",
+      "name": "Ayah",
+      "role": "dewasa"
+    },
+    {
+      "key": "aisyah",
+      "name": "Aisyah",
+      "role": "anak"
+    }
+  ],
+  "entries": [
+    {
+      "block": "hari.ceklis",
+      "period": "D:2027-01-12",
+      "person": "ayah",
+      "item": "olahraga",
+      "field": "v",
+      "value": "done"
+    },
+    {
+      "block": "bulan.anggaran",
+      "period": "M:2027-01",
+      "person": "",
+      "item": "dapur",
+      "field": "rencana",
+      "value": 1500000
+    },
+    {
+      "block": "mulai.profil",
+      "period": "B",
+      "person": "",
+      "item": "",
+      "field": "target-tabungan",
+      "value": 10000000
+    }
+  ],
+  "records": [
+    {
+      "block": "hari.belanja",
+      "period": "D:2027-01-12",
+      "values": {
+        "uraian": "Beras",
+        "pos": "dapur",
+        "jumlah": 1,
+        "harga": 150000
+      }
+    }
+  ]
+}

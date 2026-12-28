@@ -1,0 +1,79 @@
+{
+  "format": "cabook.edition/1",
+  "key": "contoh",
+  "version": "1.0.0",
+  "min_engine": 1,
+  "sku": "CABOOKCTH",
+  "title": {
+    "id": "Buku Contoh",
+    "en": "Sample Book"
+  },
+  "subtitle": {
+    "id": "Semua jenis blok dalam satu buku",
+    "en": "Every block type in one book"
+  },
+  "accent": "teal",
+  "calendar": {
+    "system": "gregorian",
+    "from": 2027,
+    "to": 2036
+  },
+  "people": {
+    "enabled": true,
+    "roles": [
+      {
+        "key": "dewasa",
+        "label": {
+          "id": "Dewasa",
+          "en": "Adult"
+        }
+      },
+      {
+        "key": "anak",
+        "label": {
+          "id": "Anak",
+          "en": "Child"
+        }
+      }
+    ]
+  },
+  "content_review_required": false,
+  "contents": [
+    "tips"
+  ],
+  "sections": [
+    {
+      "key": "awal",
+      "title": {
+        "id": "Awal",
+        "en": "Start"
+      },
+      "pages": [
+        "mulai"
+      ]
+    },
+    {
+      "key": "isi",
+      "title": {
+        "id": "Isian",
+        "en": "Entries"
+      },
+      "pages": [
+        "hari",
+        "bulan"
+      ]
+    }
+  ],
+  "hana": {
+    "greeting": {
+      "id": "Halo, saya Hana.",
+      "en": "Hi, I am Hana."
+    },
+    "suggestions": [
+      {
+        "id": "Berapa total belanja bulan ini?",
+        "en": "What did we spend this month?"
+      }
+    ]
+  }
+}

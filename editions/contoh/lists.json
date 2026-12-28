@@ -1,0 +1,77 @@
+{
+  "lists": {
+    "kebiasaan": {
+      "title": {
+        "id": "Kebiasaan",
+        "en": "Habits"
+      },
+      "extensible": true,
+      "items": [
+        {
+          "key": "olahraga",
+          "label": {
+            "id": "Olahraga",
+            "en": "Exercise"
+          },
+          "points": 2
+        },
+        {
+          "key": "membaca",
+          "label": {
+            "id": "Membaca",
+            "en": "Reading"
+          },
+          "states": [
+            {
+              "key": "penuh",
+              "label": {
+                "id": "Penuh",
+                "en": "Full"
+              },
+              "counts": true
+            },
+            {
+              "key": "sebagian",
+              "label": {
+                "id": "Sebagian",
+                "en": "Partly"
+              },
+              "counts": false
+            }
+          ]
+        },
+        {
+          "key": "rencana-esok",
+          "label": {
+            "id": "Siapkan esok hari",
+            "en": "Prepare tomorrow"
+          },
+          "available": "anytime"
+        }
+      ]
+    },
+    "pos": {
+      "title": {
+        "id": "Pos belanja",
+        "en": "Budget lines"
+      },
+      "extensible": true,
+      "items": [
+        {
+          "key": "dapur",
+          "label": {
+            "id": "Dapur",
+            "en": "Kitchen"
+          }
+        },
+        {
+          "key": "transport",
+          "label": {
+            "id": "Transportasi",
+            "en": "Transport"
+          }
+        }
+      ]
+    }
+  }
+}

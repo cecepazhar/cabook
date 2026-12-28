@@ -1,0 +1,1079 @@
+{
+ "format": "cabook.hijri-months/1",
+ "generated": "2026-12-28",
+ "status": "estimate",
+ "method": "Hisab kriteria MABIMS baru (tinggi >= 3 derajat, elongasi >= 6,4 derajat) di wilayah Indonesia saat magrib, dihitung dengan PyEphem. Bukan ketetapan resmi.",
+ "borderline_note": "borderline=true berarti hasil dekat ambang kriteria dan paling mungkin bergeser satu hari.",
+ "month_names_id": [
+  "Muharram",
+  "Safar",
+  "Rabiulawal",
+  "Rabiulakhir",
+  "Jumadilawal",
+  "Jumadilakhir",
+  "Rajab",
+  "Syakban",
+  "Ramadan",
+  "Syawal",
+  "Zulkaidah",
+  "Zulhijah"
+ ],
+ "months": [
+  {
+   "y": 1448,
+   "m": 1,
+   "start": "2026-06-16",
+   "length": 30,
+   "umm_alqura_start": "2026-06-16",
+   "borderline": true
+  },
+  {
+   "y": 1448,
+   "m": 2,
+   "start": "2026-07-16",
+   "length": 29,
+   "umm_alqura_start": "2026-07-15",
+   "borderline": false
+  },
+  {
+   "y": 1448,
+   "m": 3,
+   "start": "2026-08-14",
+   "length": 30,
+   "umm_alqura_start": "2026-08-14",
+   "borderline": false
+  },
+  {
+   "y": 1448,
+   "m": 4,
+   "start": "2026-09-13",
+   "length": 29,
+   "umm_alqura_start": "2026-09-12",
+   "borderline": false
+  },
+  {
+   "y": 1448,
+   "m": 5,
+   "start": "2026-10-12",
+   "length": 30,
+   "umm_alqura_start": "2026-10-12",
+   "borderline": false
+  },
+  {
+   "y": 1448,
+   "m": 6,
+   "start": "2026-11-11",
+   "length": 30,
+   "umm_alqura_start": "2026-11-11",
+   "borderline": false
+  },
+  {
+   "y": 1448,
+   "m": 7,
+   "start": "2026-12-11",
+   "length": 29,
+   "umm_alqura_start": "2026-12-10",
+   "borderline": true
+  },
+  {
+   "y": 1448,
+   "m": 8,
+   "start": "2027-01-09",
+   "length": 30,
+   "umm_alqura_start": "2027-01-09",
+   "borderline": true
+  },
+  {
+   "y": 1448,
+   "m": 9,
+   "start": "2027-02-08",
+   "length": 30,
+   "umm_alqura_start": "2027-02-08",
+   "borderline": false
+  },
+  {
+   "y": 1448,
+   "m": 10,
+   "start": "2027-03-10",
+   "length": 30,
+   "umm_alqura_start": "2027-03-09",
+   "borderline": false
+  },
+  {
+   "y": 1448,
+   "m": 11,
+   "start": "2027-04-09",
+   "length": 29,
+   "umm_alqura_start": "2027-04-08",
+   "borderline": true
+  },
+  {
+   "y": 1448,
+   "m": 12,
+   "start": "2027-05-08",
+   "length": 29,
+   "umm_alqura_start": "2027-05-07",
+   "borderline": false
+  },
+  {
+   "y": 1449,
+   "m": 1,
+   "start": "2027-06-06",
+   "length": 30,
+   "umm_alqura_start": "2027-06-06",
+   "borderline": false
+  },
+  {
+   "y": 1449,
+   "m": 2,
+   "start": "2027-07-06",
+   "length": 29,
+   "umm_alqura_start": "2027-07-05",
+   "borderline": true
+  },
+  {
+   "y": 1449,
+   "m": 3,
+   "start": "2027-08-04",
+   "length": 29,
+   "umm_alqura_start": "2027-08-03",
+   "borderline": false
+  },
+  {
+   "y": 1449,
+   "m": 4,
+   "start": "2027-09-02",
+   "length": 30,
+   "umm_alqura_start": "2027-09-02",
+   "borderline": false
+  },
+  {
+   "y": 1449,
+   "m": 5,
+   "start": "2027-10-02",
+   "length": 29,
+   "umm_alqura_start": "2027-10-01",
+   "borderline": false
+  },
+  {
+   "y": 1449,
+   "m": 6,
+   "start": "2027-10-31",
+   "length": 30,
+   "umm_alqura_start": "2027-10-31",
+   "borderline": false
+  },
+  {
+   "y": 1449,
+   "m": 7,
+   "start": "2027-11-30",
+   "length": 29,
+   "umm_alqura_start": "2027-11-29",
+   "borderline": false
+  },
+  {
+   "y": 1449,
+   "m": 8,
+   "start": "2027-12-29",
+   "length": 30,
+   "umm_alqura_start": "2027-12-29",
+   "borderline": true
+  },
+  {
+   "y": 1449,
+   "m": 9,
+   "start": "2028-01-28",
+   "length": 30,
+   "umm_alqura_start": "2028-01-28",
+   "borderline": false
+  },
+  {
+   "y": 1449,
+   "m": 10,
+   "start": "2028-02-27",
+   "length": 30,
+   "umm_alqura_start": "2028-02-26",
+   "borderline": false
+  },
+  {
+   "y": 1449,
+   "m": 11,
+   "start": "2028-03-28",
+   "length": 29,
+   "umm_alqura_start": "2028-03-27",
+   "borderline": false
+  },
+  {
+   "y": 1449,
+   "m": 12,
+   "start": "2028-04-26",
+   "length": 30,
+   "umm_alqura_start": "2028-04-26",
+   "borderline": false
+  },
+  {
+   "y": 1450,
+   "m": 1,
+   "start": "2028-05-26",
+   "length": 29,
+   "umm_alqura_start": "2028-05-25",
+   "borderline": false
+  },
+  {
+   "y": 1450,
+   "m": 2,
+   "start": "2028-06-24",
+   "length": 30,
+   "umm_alqura_start": "2028-06-24",
+   "borderline": false
+  },
+  {
+   "y": 1450,
+   "m": 3,
+   "start": "2028-07-24",
+   "length": 29,
+   "umm_alqura_start": "2028-07-23",
+   "borderline": false
+  },
+  {
+   "y": 1450,
+   "m": 4,
+   "start": "2028-08-22",
+   "length": 29,
+   "umm_alqura_start": "2028-08-22",
+   "borderline": false
+  },
+  {
+   "y": 1450,
+   "m": 5,
+   "start": "2028-09-20",
+   "length": 30,
+   "umm_alqura_start": "2028-09-20",
+   "borderline": false
+  },
+  {
+   "y": 1450,
+   "m": 6,
+   "start": "2028-10-20",
+   "length": 29,
+   "umm_alqura_start": "2028-10-19",
+   "borderline": false
+  },
+  {
+   "y": 1450,
+   "m": 7,
+   "start": "2028-11-18",
+   "length": 30,
+   "umm_alqura_start": "2028-11-18",
+   "borderline": false
+  },
+  {
+   "y": 1450,
+   "m": 8,
+   "start": "2028-12-18",
+   "length": 29,
+   "umm_alqura_start": "2028-12-17",
+   "borderline": false
+  },
+  {
+   "y": 1450,
+   "m": 9,
+   "start": "2029-01-16",
+   "length": 30,
+   "umm_alqura_start": "2029-01-16",
+   "borderline": false
+  },
+  {
+   "y": 1450,
+   "m": 10,
+   "start": "2029-02-15",
+   "length": 30,
+   "umm_alqura_start": "2029-02-14",
+   "borderline": false
+  },
+  {
+   "y": 1450,
+   "m": 11,
+   "start": "2029-03-17",
+   "length": 29,
+   "umm_alqura_start": "2029-03-16",
+   "borderline": false
+  },
+  {
+   "y": 1450,
+   "m": 12,
+   "start": "2029-04-15",
+   "length": 30,
+   "umm_alqura_start": "2029-04-15",
+   "borderline": true
+  },
+  {
+   "y": 1451,
+   "m": 1,
+   "start": "2029-05-15",
+   "length": 30,
+   "umm_alqura_start": "2029-05-14",
+   "borderline": false
+  },
+  {
+   "y": 1451,
+   "m": 2,
+   "start": "2029-06-14",
+   "length": 29,
+   "umm_alqura_start": "2029-06-13",
+   "borderline": false
+  },
+  {
+   "y": 1451,
+   "m": 3,
+   "start": "2029-07-13",
+   "length": 30,
+   "umm_alqura_start": "2029-07-13",
+   "borderline": false
+  },
+  {
+   "y": 1451,
+   "m": 4,
+   "start": "2029-08-12",
+   "length": 29,
+   "umm_alqura_start": "2029-08-11",
+   "borderline": true
+  },
+  {
+   "y": 1451,
+   "m": 5,
+   "start": "2029-09-10",
+   "length": 29,
+   "umm_alqura_start": "2029-09-10",
+   "borderline": false
+  },
+  {
+   "y": 1451,
+   "m": 6,
+   "start": "2029-10-09",
+   "length": 30,
+   "umm_alqura_start": "2029-10-09",
+   "borderline": false
+  },
+  {
+   "y": 1451,
+   "m": 7,
+   "start": "2029-11-08",
+   "length": 29,
+   "umm_alqura_start": "2029-11-07",
+   "borderline": false
+  },
+  {
+   "y": 1451,
+   "m": 8,
+   "start": "2029-12-07",
+   "length": 30,
+   "umm_alqura_start": "2029-12-07",
+   "borderline": false
+  },
+  {
+   "y": 1451,
+   "m": 9,
+   "start": "2030-01-06",
+   "length": 29,
+   "umm_alqura_start": "2030-01-05",
+   "borderline": false
+  },
+  {
+   "y": 1451,
+   "m": 10,
+   "start": "2030-02-04",
+   "length": 30,
+   "umm_alqura_start": "2030-02-04",
+   "borderline": false
+  },
+  {
+   "y": 1451,
+   "m": 11,
+   "start": "2030-03-06",
+   "length": 29,
+   "umm_alqura_start": "2030-03-05",
+   "borderline": false
+  },
+  {
+   "y": 1451,
+   "m": 12,
+   "start": "2030-04-04",
+   "length": 30,
+   "umm_alqura_start": "2030-04-04",
+   "borderline": true
+  },
+  {
+   "y": 1452,
+   "m": 1,
+   "start": "2030-05-04",
+   "length": 30,
+   "umm_alqura_start": "2030-05-03",
+   "borderline": false
+  },
+  {
+   "y": 1452,
+   "m": 2,
+   "start": "2030-06-03",
+   "length": 29,
+   "umm_alqura_start": "2030-06-02",
+   "borderline": false
+  },
+  {
+   "y": 1452,
+   "m": 3,
+   "start": "2030-07-02",
+   "length": 30,
+   "umm_alqura_start": "2030-07-02",
+   "borderline": true
+  },
+  {
+   "y": 1452,
+   "m": 4,
+   "start": "2030-08-01",
+   "length": 30,
+   "umm_alqura_start": "2030-08-01",
+   "borderline": false
+  },
+  {
+   "y": 1452,
+   "m": 5,
+   "start": "2030-08-31",
+   "length": 29,
+   "umm_alqura_start": "2030-08-30",
+   "borderline": true
+  },
+  {
+   "y": 1452,
+   "m": 6,
+   "start": "2030-09-29",
+   "length": 29,
+   "umm_alqura_start": "2030-09-29",
+   "borderline": false
+  },
+  {
+   "y": 1452,
+   "m": 7,
+   "start": "2030-10-28",
+   "length": 30,
+   "umm_alqura_start": "2030-10-28",
+   "borderline": false
+  },
+  {
+   "y": 1452,
+   "m": 8,
+   "start": "2030-11-27",
+   "length": 29,
+   "umm_alqura_start": "2030-11-26",
+   "borderline": false
+  },
+  {
+   "y": 1452,
+   "m": 9,
+   "start": "2030-12-26",
+   "length": 30,
+   "umm_alqura_start": "2030-12-26",
+   "borderline": false
+  },
+  {
+   "y": 1452,
+   "m": 10,
+   "start": "2031-01-25",
+   "length": 29,
+   "umm_alqura_start": "2031-01-24",
+   "borderline": false
+  },
+  {
+   "y": 1452,
+   "m": 11,
+   "start": "2031-02-23",
+   "length": 30,
+   "umm_alqura_start": "2031-02-23",
+   "borderline": false
+  },
+  {
+   "y": 1452,
+   "m": 12,
+   "start": "2031-03-25",
+   "length": 29,
+   "umm_alqura_start": "2031-03-24",
+   "borderline": false
+  },
+  {
+   "y": 1453,
+   "m": 1,
+   "start": "2031-04-23",
+   "length": 30,
+   "umm_alqura_start": "2031-04-23",
+   "borderline": false
+  },
+  {
+   "y": 1453,
+   "m": 2,
+   "start": "2031-05-23",
+   "length": 29,
+   "umm_alqura_start": "2031-05-22",
+   "borderline": false
+  },
+  {
+   "y": 1453,
+   "m": 3,
+   "start": "2031-06-21",
+   "length": 30,
+   "umm_alqura_start": "2031-06-21",
+   "borderline": true
+  },
+  {
+   "y": 1453,
+   "m": 4,
+   "start": "2031-07-21",
+   "length": 30,
+   "umm_alqura_start": "2031-07-21",
+   "borderline": false
+  },
+  {
+   "y": 1453,
+   "m": 5,
+   "start": "2031-08-20",
+   "length": 29,
+   "umm_alqura_start": "2031-08-20",
+   "borderline": false
+  },
+  {
+   "y": 1453,
+   "m": 6,
+   "start": "2031-09-18",
+   "length": 30,
+   "umm_alqura_start": "2031-09-18",
+   "borderline": false
+  },
+  {
+   "y": 1453,
+   "m": 7,
+   "start": "2031-10-18",
+   "length": 29,
+   "umm_alqura_start": "2031-10-17",
+   "borderline": false
+  },
+  {
+   "y": 1453,
+   "m": 8,
+   "start": "2031-11-16",
+   "length": 30,
+   "umm_alqura_start": "2031-11-16",
+   "borderline": false
+  },
+  {
+   "y": 1453,
+   "m": 9,
+   "start": "2031-12-16",
+   "length": 29,
+   "umm_alqura_start": "2031-12-15",
+   "borderline": false
+  },
+  {
+   "y": 1453,
+   "m": 10,
+   "start": "2032-01-14",
+   "length": 30,
+   "umm_alqura_start": "2032-01-14",
+   "borderline": false
+  },
+  {
+   "y": 1453,
+   "m": 11,
+   "start": "2032-02-13",
+   "length": 29,
+   "umm_alqura_start": "2032-02-12",
+   "borderline": false
+  },
+  {
+   "y": 1453,
+   "m": 12,
+   "start": "2032-03-13",
+   "length": 30,
+   "umm_alqura_start": "2032-03-13",
+   "borderline": false
+  },
+  {
+   "y": 1454,
+   "m": 1,
+   "start": "2032-04-12",
+   "length": 29,
+   "umm_alqura_start": "2032-04-11",
+   "borderline": false
+  },
+  {
+   "y": 1454,
+   "m": 2,
+   "start": "2032-05-11",
+   "length": 30,
+   "umm_alqura_start": "2032-05-10",
+   "borderline": false
+  },
+  {
+   "y": 1454,
+   "m": 3,
+   "start": "2032-06-10",
+   "length": 29,
+   "umm_alqura_start": "2032-06-09",
+   "borderline": true
+  },
+  {
+   "y": 1454,
+   "m": 4,
+   "start": "2032-07-09",
+   "length": 30,
+   "umm_alqura_start": "2032-07-09",
+   "borderline": false
+  },
+  {
+   "y": 1454,
+   "m": 5,
+   "start": "2032-08-08",
+   "length": 29,
+   "umm_alqura_start": "2032-08-08",
+   "borderline": false
+  },
+  {
+   "y": 1454,
+   "m": 6,
+   "start": "2032-09-06",
+   "length": 30,
+   "umm_alqura_start": "2032-09-06",
+   "borderline": true
+  },
+  {
+   "y": 1454,
+   "m": 7,
+   "start": "2032-10-06",
+   "length": 30,
+   "umm_alqura_start": "2032-10-06",
+   "borderline": false
+  },
+  {
+   "y": 1454,
+   "m": 8,
+   "start": "2032-11-05",
+   "length": 29,
+   "umm_alqura_start": "2032-11-04",
+   "borderline": false
+  },
+  {
+   "y": 1454,
+   "m": 9,
+   "start": "2032-12-04",
+   "length": 30,
+   "umm_alqura_start": "2032-12-04",
+   "borderline": false
+  },
+  {
+   "y": 1454,
+   "m": 10,
+   "start": "2033-01-03",
+   "length": 29,
+   "umm_alqura_start": "2033-01-02",
+   "borderline": false
+  },
+  {
+   "y": 1454,
+   "m": 11,
+   "start": "2033-02-01",
+   "length": 30,
+   "umm_alqura_start": "2033-02-01",
+   "borderline": false
+  },
+  {
+   "y": 1454,
+   "m": 12,
+   "start": "2033-03-03",
+   "length": 29,
+   "umm_alqura_start": "2033-03-02",
+   "borderline": false
+  },
+  {
+   "y": 1455,
+   "m": 1,
+   "start": "2033-04-01",
+   "length": 30,
+   "umm_alqura_start": "2033-04-01",
+   "borderline": false
+  },
+  {
+   "y": 1455,
+   "m": 2,
+   "start": "2033-05-01",
+   "length": 29,
+   "umm_alqura_start": "2033-04-30",
+   "borderline": true
+  },
+  {
+   "y": 1455,
+   "m": 3,
+   "start": "2033-05-30",
+   "length": 29,
+   "umm_alqura_start": "2033-05-29",
+   "borderline": false
+  },
+  {
+   "y": 1455,
+   "m": 4,
+   "start": "2033-06-28",
+   "length": 30,
+   "umm_alqura_start": "2033-06-28",
+   "borderline": false
+  },
+  {
+   "y": 1455,
+   "m": 5,
+   "start": "2033-07-28",
+   "length": 29,
+   "umm_alqura_start": "2033-07-28",
+   "borderline": false
+  },
+  {
+   "y": 1455,
+   "m": 6,
+   "start": "2033-08-26",
+   "length": 30,
+   "umm_alqura_start": "2033-08-26",
+   "borderline": true
+  },
+  {
+   "y": 1455,
+   "m": 7,
+   "start": "2033-09-25",
+   "length": 30,
+   "umm_alqura_start": "2033-09-25",
+   "borderline": false
+  },
+  {
+   "y": 1455,
+   "m": 8,
+   "start": "2033-10-25",
+   "length": 30,
+   "umm_alqura_start": "2033-10-24",
+   "borderline": false
+  },
+  {
+   "y": 1455,
+   "m": 9,
+   "start": "2033-11-24",
+   "length": 29,
+   "umm_alqura_start": "2033-11-23",
+   "borderline": true
+  },
+  {
+   "y": 1455,
+   "m": 10,
+   "start": "2033-12-23",
+   "length": 30,
+   "umm_alqura_start": "2033-12-23",
+   "borderline": false
+  },
+  {
+   "y": 1455,
+   "m": 11,
+   "start": "2034-01-22",
+   "length": 29,
+   "umm_alqura_start": "2034-01-21",
+   "borderline": false
+  },
+  {
+   "y": 1455,
+   "m": 12,
+   "start": "2034-02-20",
+   "length": 30,
+   "umm_alqura_start": "2034-02-20",
+   "borderline": true
+  },
+  {
+   "y": 1456,
+   "m": 1,
+   "start": "2034-03-22",
+   "length": 29,
+   "umm_alqura_start": "2034-03-21",
+   "borderline": false
+  },
+  {
+   "y": 1456,
+   "m": 2,
+   "start": "2034-04-20",
+   "length": 29,
+   "umm_alqura_start": "2034-04-20",
+   "borderline": false
+  },
+  {
+   "y": 1456,
+   "m": 3,
+   "start": "2034-05-19",
+   "length": 30,
+   "umm_alqura_start": "2034-05-19",
+   "borderline": true
+  },
+  {
+   "y": 1456,
+   "m": 4,
+   "start": "2034-06-18",
+   "length": 29,
+   "umm_alqura_start": "2034-06-17",
+   "borderline": false
+  },
+  {
+   "y": 1456,
+   "m": 5,
+   "start": "2034-07-17",
+   "length": 30,
+   "umm_alqura_start": "2034-07-17",
+   "borderline": false
+  },
+  {
+   "y": 1456,
+   "m": 6,
+   "start": "2034-08-16",
+   "length": 29,
+   "umm_alqura_start": "2034-08-15",
+   "borderline": false
+  },
+  {
+   "y": 1456,
+   "m": 7,
+   "start": "2034-09-14",
+   "length": 30,
+   "umm_alqura_start": "2034-09-14",
+   "borderline": false
+  },
+  {
+   "y": 1456,
+   "m": 8,
+   "start": "2034-10-14",
+   "length": 30,
+   "umm_alqura_start": "2034-10-13",
+   "borderline": false
+  },
+  {
+   "y": 1456,
+   "m": 9,
+   "start": "2034-11-13",
+   "length": 29,
+   "umm_alqura_start": "2034-11-12",
+   "borderline": true
+  },
+  {
+   "y": 1456,
+   "m": 10,
+   "start": "2034-12-12",
+   "length": 30,
+   "umm_alqura_start": "2034-12-12",
+   "borderline": false
+  },
+  {
+   "y": 1456,
+   "m": 11,
+   "start": "2035-01-11",
+   "length": 30,
+   "umm_alqura_start": "2035-01-11",
+   "borderline": false
+  },
+  {
+   "y": 1456,
+   "m": 12,
+   "start": "2035-02-10",
+   "length": 29,
+   "umm_alqura_start": "2035-02-09",
+   "borderline": false
+  },
+  {
+   "y": 1457,
+   "m": 1,
+   "start": "2035-03-11",
+   "length": 30,
+   "umm_alqura_start": "2035-03-11",
+   "borderline": true
+  },
+  {
+   "y": 1457,
+   "m": 2,
+   "start": "2035-04-10",
+   "length": 29,
+   "umm_alqura_start": "2035-04-09",
+   "borderline": false
+  },
+  {
+   "y": 1457,
+   "m": 3,
+   "start": "2035-05-09",
+   "length": 29,
+   "umm_alqura_start": "2035-05-09",
+   "borderline": false
+  },
+  {
+   "y": 1457,
+   "m": 4,
+   "start": "2035-06-07",
+   "length": 30,
+   "umm_alqura_start": "2035-06-07",
+   "borderline": true
+  },
+  {
+   "y": 1457,
+   "m": 5,
+   "start": "2035-07-07",
+   "length": 29,
+   "umm_alqura_start": "2035-07-06",
+   "borderline": false
+  },
+  {
+   "y": 1457,
+   "m": 6,
+   "start": "2035-08-05",
+   "length": 30,
+   "umm_alqura_start": "2035-08-05",
+   "borderline": false
+  },
+  {
+   "y": 1457,
+   "m": 7,
+   "start": "2035-09-04",
+   "length": 29,
+   "umm_alqura_start": "2035-09-03",
+   "borderline": true
+  },
+  {
+   "y": 1457,
+   "m": 8,
+   "start": "2035-10-03",
+   "length": 30,
+   "umm_alqura_start": "2035-10-02",
+   "borderline": false
+  },
+  {
+   "y": 1457,
+   "m": 9,
+   "start": "2035-11-02",
+   "length": 29,
+   "umm_alqura_start": "2035-11-01",
+   "borderline": true
+  },
+  {
+   "y": 1457,
+   "m": 10,
+   "start": "2035-12-01",
+   "length": 30,
+   "umm_alqura_start": "2035-12-01",
+   "borderline": false
+  },
+  {
+   "y": 1457,
+   "m": 11,
+   "start": "2035-12-31",
+   "length": 30,
+   "umm_alqura_start": "2035-12-30",
+   "borderline": false
+  },
+  {
+   "y": 1457,
+   "m": 12,
+   "start": "2036-01-30",
+   "length": 30,
+   "umm_alqura_start": "2036-01-29",
+   "borderline": false
+  },
+  {
+   "y": 1458,
+   "m": 1,
+   "start": "2036-02-29",
+   "length": 29,
+   "umm_alqura_start": "2036-02-28",
+   "borderline": false
+  },
+  {
+   "y": 1458,
+   "m": 2,
+   "start": "2036-03-29",
+   "length": 30,
+   "umm_alqura_start": "2036-03-29",
+   "borderline": false
+  },
+  {
+   "y": 1458,
+   "m": 3,
+   "start": "2036-04-28",
+   "length": 29,
+   "umm_alqura_start": "2036-04-27",
+   "borderline": false
+  },
+  {
+   "y": 1458,
+   "m": 4,
+   "start": "2036-05-27",
+   "length": 30,
+   "umm_alqura_start": "2036-05-27",
+   "borderline": false
+  },
+  {
+   "y": 1458,
+   "m": 5,
+   "start": "2036-06-26",
+   "length": 29,
+   "umm_alqura_start": "2036-06-25",
+   "borderline": true
+  },
+  {
+   "y": 1458,
+   "m": 6,
+   "start": "2036-07-25",
+   "length": 29,
+   "umm_alqura_start": "2036-07-24",
+   "borderline": false
+  },
+  {
+   "y": 1458,
+   "m": 7,
+   "start": "2036-08-23",
+   "length": 29,
+   "umm_alqura_start": "2036-08-23",
+   "borderline": false
+  },
+  {
+   "y": 1458,
+   "m": 8,
+   "start": "2036-09-21",
+   "length": 30,
+   "umm_alqura_start": "2036-09-21",
+   "borderline": true
+  },
+  {
+   "y": 1458,
+   "m": 9,
+   "start": "2036-10-21",
+   "length": 29,
+   "umm_alqura_start": "2036-10-20",
+   "borderline": false
+  },
+  {
+   "y": 1458,
+   "m": 10,
+   "start": "2036-11-19",
+   "length": 30,
+   "umm_alqura_start": "2036-11-19",
+   "borderline": true
+  },
+  {
+   "y": 1458,
+   "m": 11,
+   "start": "2036-12-19",
+   "length": 30,
+   "umm_alqura_start": "2036-12-19",
+   "borderline": false
+  },
+  {
+   "y": 1458,
+   "m": 12,
+   "start": "2037-01-18",
+   "length": 30,
+   "umm_alqura_start": "2037-01-17",
+   "borderline": false
+  }
+ ]
+}

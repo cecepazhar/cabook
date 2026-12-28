@@ -1,0 +1,72 @@
+{
+  "key": "mulai",
+  "period": "book",
+  "title": {
+    "id": "Mulai",
+    "en": "Start"
+  },
+  "blocks": [
+    {
+      "id": "anggota",
+      "type": "people",
+      "title": {
+        "id": "Anggota keluarga",
+        "en": "Family members"
+      }
+    },
+    {
+      "id": "petunjuk",
+      "type": "text",
+      "title": {
+        "id": "Petunjuk",
+        "en": "How to use"
+      },
+      "body": {
+        "id": "Buku ini berisi contoh. Coba isi setiap bagian.",
+        "en": "This book is a sample. Try every part."
+      }
+    },
+    {
+      "id": "profil",
+      "type": "fields",
+      "title": {
+        "id": "Profil",
+        "en": "Profile"
+      },
+      "fields": [
+        {
+          "key": "nama-buku",
+          "label": {
+            "id": "Nama buku",
+            "en": "Book name"
+          },
+          "type": "text"
+        },
+        {
+          "key": "target-tabungan",
+          "label": {
+            "id": "Target tabungan",
+            "en": "Savings goal"
+          },
+          "type": "money"
+        },
+        {
+          "key": "mulai-tanggal",
+          "label": {
+            "id": "Mulai tanggal",
+            "en": "Start date"
+          },
+          "type": "date"
+        }
+      ]
+    }
+  ],
+  "print": {
+    "papers": [
+      "A4",
+      "A5"
+    ],
+    "orientation": "portrait",
+    "blank": true
+  }
+}

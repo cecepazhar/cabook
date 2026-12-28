@@ -1,0 +1,1320 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://cabook.fathforce.com/skema/page.schema.json",
+ "title": "Halaman edisi CABook",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "key": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "maxLength": 40
+  },
+  "period": {
+   "enum": [
+    "book",
+    "season",
+    "year",
+    "quarter",
+    "month",
+    "week",
+    "day"
+   ]
+  },
+  "title": {
+   "$ref": "#/$defs/text"
+  },
+  "blocks": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/block"
+   }
+  },
+  "print": {
+   "type": "object",
+   "properties": {
+    "papers": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "enum": [
+       "A4",
+       "A5",
+       "B5"
+      ]
+     }
+    },
+    "orientation": {
+     "enum": [
+      "portrait",
+      "landscape"
+     ]
+    },
+    "blank": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "papers",
+    "orientation",
+    "blank"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "key",
+  "period",
+  "title",
+  "blocks",
+  "print"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "text": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "en": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "source": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "op": {
+       "enum": [
+        "sum",
+        "count",
+        "count_rows",
+        "avg",
+        "last",
+        "min",
+        "max",
+        "streak",
+        "points"
+       ]
+      },
+      "block": {
+       "type": "string",
+       "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
+      },
+      "field": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "window": {
+       "enum": [
+        "period",
+        "month",
+        "quarter",
+        "year",
+        "season",
+        "book"
+       ]
+      },
+      "item": {
+       "type": "string"
+      },
+      "person": {
+       "enum": [
+        "*",
+        "each",
+        "current"
+       ]
+      },
+      "where": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "field": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 40
+         },
+         "eq": {
+          "type": [
+           "string",
+           "number"
+          ]
+         }
+        },
+        "required": [
+         "field",
+         "eq"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "op",
+      "block",
+      "window"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "op": {
+       "const": "expr"
+      },
+      "expr": {
+       "type": "string",
+       "maxLength": 200
+      },
+      "vars": {
+       "type": "object",
+       "additionalProperties": {
+        "$ref": "#/$defs/source"
+       }
+      }
+     },
+     "required": [
+      "op",
+      "expr",
+      "vars"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "op": {
+       "const": "row"
+      },
+      "field": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      }
+     },
+     "required": [
+      "op",
+      "field"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "op": {
+       "const": "calc"
+      },
+      "block": {
+       "type": "string",
+       "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
+      },
+      "output": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      }
+     },
+     "required": [
+      "op",
+      "block",
+      "output"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "field": {
+   "type": "object",
+   "properties": {
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+     "maxLength": 40
+    },
+    "label": {
+     "$ref": "#/$defs/text"
+    },
+    "type": {
+     "enum": [
+      "check",
+      "number",
+      "money",
+      "percent",
+      "text",
+      "longtext",
+      "date",
+      "time",
+      "choice",
+      "multi",
+      "rating",
+      "person",
+      "ref"
+     ]
+    },
+    "required": {
+     "type": "boolean"
+    },
+    "unit": {
+     "type": "string"
+    },
+    "min": {
+     "type": "number"
+    },
+    "max": {
+     "type": "number"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3
+    },
+    "default": {},
+    "default_from": {
+     "enum": [
+      "people_count"
+     ]
+    },
+    "options": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "properties": {
+       "key": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       },
+       "label": {
+        "$ref": "#/$defs/text"
+       }
+      },
+      "required": [
+       "key",
+       "label"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "options_from": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+     "maxLength": 40
+    },
+    "ref": {
+     "type": "string",
+     "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
+    },
+    "ref_label": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+     "maxLength": 40
+    },
+    "roles": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 40
+     }
+    },
+    "computed": {
+     "$ref": "#/$defs/source"
+    },
+    "show_if": {
+     "type": "object",
+     "properties": {
+      "field": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "eq": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "field",
+      "eq"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "key",
+    "label",
+    "type"
+   ],
+   "additionalProperties": false
+  },
+  "axis": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "from": {
+       "const": "list"
+      },
+      "list": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      }
+     },
+     "required": [
+      "from",
+      "list"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "from": {
+       "const": "people"
+      },
+      "roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      }
+     },
+     "required": [
+      "from"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "from": {
+       "const": "days"
+      },
+      "range": {
+       "type": "array",
+       "prefixItems": [
+        {
+         "type": "integer",
+         "minimum": 1
+        },
+        {
+         "type": "integer",
+         "maximum": 31
+        }
+       ],
+       "minItems": 2,
+       "maxItems": 2
+      }
+     },
+     "required": [
+      "from"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "from": {
+       "const": "single"
+      }
+     },
+     "required": [
+      "from"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "from": {
+       "const": "fields"
+      },
+      "fields": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/field"
+       }
+      }
+     },
+     "required": [
+      "from",
+      "fields"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "block": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "title": {
+       "$ref": "#/$defs/text"
+      },
+      "help": {
+       "$ref": "#/$defs/text"
+      },
+      "per_person": {
+       "type": "boolean"
+      },
+      "person_roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      },
+      "ai": {
+       "enum": [
+        "write",
+        "read",
+        "none"
+       ]
+      },
+      "sensitive": {
+       "type": "boolean"
+      },
+      "type": {
+       "const": "people"
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "title": {
+       "$ref": "#/$defs/text"
+      },
+      "help": {
+       "$ref": "#/$defs/text"
+      },
+      "per_person": {
+       "type": "boolean"
+      },
+      "person_roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      },
+      "ai": {
+       "enum": [
+        "write",
+        "read",
+        "none"
+       ]
+      },
+      "sensitive": {
+       "type": "boolean"
+      },
+      "type": {
+       "const": "text"
+      },
+      "body": {
+       "$ref": "#/$defs/text"
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "body"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "title": {
+       "$ref": "#/$defs/text"
+      },
+      "help": {
+       "$ref": "#/$defs/text"
+      },
+      "per_person": {
+       "type": "boolean"
+      },
+      "person_roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      },
+      "ai": {
+       "enum": [
+        "write",
+        "read",
+        "none"
+       ]
+      },
+      "sensitive": {
+       "type": "boolean"
+      },
+      "type": {
+       "const": "fields"
+      },
+      "fields": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/field"
+       }
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "fields"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "title": {
+       "$ref": "#/$defs/text"
+      },
+      "help": {
+       "$ref": "#/$defs/text"
+      },
+      "per_person": {
+       "type": "boolean"
+      },
+      "person_roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      },
+      "ai": {
+       "enum": [
+        "write",
+        "read",
+        "none"
+       ]
+      },
+      "sensitive": {
+       "type": "boolean"
+      },
+      "type": {
+       "const": "grid"
+      },
+      "rows": {
+       "$ref": "#/$defs/axis"
+      },
+      "cols": {
+       "$ref": "#/$defs/axis"
+      },
+      "cell": {
+       "$ref": "#/$defs/field"
+      },
+      "view_of": {
+       "type": "string",
+       "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
+      },
+      "item": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title"
+     ],
+     "additionalProperties": false,
+     "anyOf": [
+      {
+       "required": [
+        "rows",
+        "cols"
+       ]
+      },
+      {
+       "required": [
+        "view_of"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "title": {
+       "$ref": "#/$defs/text"
+      },
+      "help": {
+       "$ref": "#/$defs/text"
+      },
+      "per_person": {
+       "type": "boolean"
+      },
+      "person_roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      },
+      "ai": {
+       "enum": [
+        "write",
+        "read",
+        "none"
+       ]
+      },
+      "sensitive": {
+       "type": "boolean"
+      },
+      "type": {
+       "const": "table"
+      },
+      "columns": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/field"
+       }
+      },
+      "totals": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "column": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 40
+         },
+         "op": {
+          "enum": [
+           "sum",
+           "count",
+           "avg"
+          ]
+         }
+        },
+        "required": [
+         "column",
+         "op"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "columns"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "title": {
+       "$ref": "#/$defs/text"
+      },
+      "help": {
+       "$ref": "#/$defs/text"
+      },
+      "per_person": {
+       "type": "boolean"
+      },
+      "person_roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      },
+      "ai": {
+       "enum": [
+        "write",
+        "read",
+        "none"
+       ]
+      },
+      "sensitive": {
+       "type": "boolean"
+      },
+      "type": {
+       "const": "goal"
+      },
+      "target": {
+       "$ref": "#/$defs/source"
+      },
+      "progress": {
+       "$ref": "#/$defs/source"
+      },
+      "unit": {
+       "$ref": "#/$defs/text"
+      },
+      "format": {
+       "enum": [
+        "money",
+        "number"
+       ]
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "target",
+      "progress"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "title": {
+       "$ref": "#/$defs/text"
+      },
+      "help": {
+       "$ref": "#/$defs/text"
+      },
+      "per_person": {
+       "type": "boolean"
+      },
+      "person_roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      },
+      "ai": {
+       "enum": [
+        "write",
+        "read",
+        "none"
+       ]
+      },
+      "sensitive": {
+       "type": "boolean"
+      },
+      "type": {
+       "const": "schedule"
+      },
+      "start": {
+       "type": "string",
+       "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+      },
+      "end": {
+       "type": "string",
+       "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+      },
+      "step_minutes": {
+       "enum": [
+        15,
+        30,
+        60
+       ]
+      },
+      "fields": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/field"
+       }
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "start",
+      "end",
+      "step_minutes",
+      "fields"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "title": {
+       "$ref": "#/$defs/text"
+      },
+      "help": {
+       "$ref": "#/$defs/text"
+      },
+      "per_person": {
+       "type": "boolean"
+      },
+      "person_roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      },
+      "ai": {
+       "enum": [
+        "write",
+        "read",
+        "none"
+       ]
+      },
+      "sensitive": {
+       "type": "boolean"
+      },
+      "type": {
+       "const": "calendar"
+      },
+      "show_hijri": {
+       "type": "boolean"
+      },
+      "marks": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "$ref": "#/$defs/text"
+         },
+         "block": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+\\.[a-z0-9-]+$"
+         },
+         "date_field": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 40
+         },
+         "title_field": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 40
+         },
+         "repeat_field": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 40
+         }
+        },
+        "required": [
+         "label",
+         "block",
+         "date_field",
+         "title_field"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "marks"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "title": {
+       "$ref": "#/$defs/text"
+      },
+      "help": {
+       "$ref": "#/$defs/text"
+      },
+      "per_person": {
+       "type": "boolean"
+      },
+      "person_roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      },
+      "ai": {
+       "enum": [
+        "write",
+        "read",
+        "none"
+       ]
+      },
+      "sensitive": {
+       "type": "boolean"
+      },
+      "type": {
+       "const": "chart"
+      },
+      "kind": {
+       "enum": [
+        "line",
+        "bar"
+       ]
+      },
+      "x": {
+       "enum": [
+        "day",
+        "week",
+        "month",
+        "quarter",
+        "year",
+        "season",
+        "record_date"
+       ]
+      },
+      "date_field": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "series": {
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 4,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "$ref": "#/$defs/text"
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         }
+        },
+        "required": [
+         "label",
+         "source"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "kind",
+      "x",
+      "series"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "title": {
+       "$ref": "#/$defs/text"
+      },
+      "help": {
+       "$ref": "#/$defs/text"
+      },
+      "per_person": {
+       "type": "boolean"
+      },
+      "person_roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      },
+      "ai": {
+       "enum": [
+        "write",
+        "read",
+        "none"
+       ]
+      },
+      "sensitive": {
+       "type": "boolean"
+      },
+      "type": {
+       "const": "summary"
+      },
+      "tiles": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "$ref": "#/$defs/text"
+         },
+         "format": {
+          "enum": [
+           "money",
+           "number",
+           "percent"
+          ]
+         },
+         "source": {
+          "$ref": "#/$defs/source"
+         }
+        },
+        "required": [
+         "label",
+         "format",
+         "source"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "tiles"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "title": {
+       "$ref": "#/$defs/text"
+      },
+      "help": {
+       "$ref": "#/$defs/text"
+      },
+      "per_person": {
+       "type": "boolean"
+      },
+      "person_roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      },
+      "ai": {
+       "enum": [
+        "write",
+        "read",
+        "none"
+       ]
+      },
+      "sensitive": {
+       "type": "boolean"
+      },
+      "type": {
+       "const": "reading"
+      },
+      "content": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "select": {
+       "enum": [
+        "by_day",
+        "all"
+       ]
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "content",
+      "select"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 40
+      },
+      "title": {
+       "$ref": "#/$defs/text"
+      },
+      "help": {
+       "$ref": "#/$defs/text"
+      },
+      "per_person": {
+       "type": "boolean"
+      },
+      "person_roles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 40
+       }
+      },
+      "ai": {
+       "enum": [
+        "write",
+        "read",
+        "none"
+       ]
+      },
+      "sensitive": {
+       "type": "boolean"
+      },
+      "type": {
+       "const": "calculator"
+      },
+      "inputs": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/field"
+       }
+      },
+      "outputs": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "properties": {
+         "key": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 40
+         },
+         "label": {
+          "$ref": "#/$defs/text"
+         },
+         "format": {
+          "enum": [
+           "money",
+           "number",
+           "percent"
+          ]
+         },
+         "unit": {
+          "type": "string"
+         },
+         "formula": {
+          "type": "string",
+          "maxLength": 200
+         }
+        },
+        "required": [
+         "key",
+         "label",
+         "format",
+         "formula"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "note": {
+       "$ref": "#/$defs/text"
+      }
+     },
+     "required": [
+      "id",
+      "type",
+      "title",
+      "inputs",
+      "outputs"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  }
+ }
+}

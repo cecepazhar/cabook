@@ -1,0 +1,240 @@
+{
+  "key": "bulan",
+  "period": "month",
+  "title": {
+    "id": "Bulan ini",
+    "en": "This month"
+  },
+  "blocks": [
+    {
+      "id": "kalender",
+      "type": "calendar",
+      "title": {
+        "id": "Kalender",
+        "en": "Calendar"
+      },
+      "show_hijri": true,
+      "marks": [
+        {
+          "label": {
+            "id": "Agenda",
+            "en": "Events"
+          },
+          "block": "bulan.agenda",
+          "date_field": "tanggal",
+          "title_field": "judul"
+        }
+      ]
+    },
+    {
+      "id": "agenda",
+      "type": "table",
+      "title": {
+        "id": "Agenda",
+        "en": "Events"
+      },
+      "columns": [
+        {
+          "key": "tanggal",
+          "label": {
+            "id": "Tanggal",
+            "en": "Date"
+          },
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "judul",
+          "label": {
+            "id": "Judul",
+            "en": "Title"
+          },
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "anggaran",
+      "type": "grid",
+      "title": {
+        "id": "Anggaran",
+        "en": "Budget"
+      },
+      "rows": {
+        "from": "list",
+        "list": "pos"
+      },
+      "cols": {
+        "from": "fields",
+        "fields": [
+          {
+            "key": "rencana",
+            "label": {
+              "id": "Rencana",
+              "en": "Planned"
+            },
+            "type": "money"
+          },
+          {
+            "key": "terpakai",
+            "label": {
+              "id": "Terpakai",
+              "en": "Spent"
+            },
+            "type": "money",
+            "computed": {
+              "op": "sum",
+              "block": "hari.belanja",
+              "field": "total",
+              "window": "month",
+              "where": [
+                {
+                  "field": "pos",
+                  "eq": "$row"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rekap",
+      "type": "summary",
+      "title": {
+        "id": "Rekap",
+        "en": "Recap"
+      },
+      "tiles": [
+        {
+          "label": {
+            "id": "Total belanja",
+            "en": "Total spending"
+          },
+          "format": "money",
+          "source": {
+            "op": "sum",
+            "block": "hari.belanja",
+            "field": "total",
+            "window": "month"
+          }
+        },
+        {
+          "label": {
+            "id": "Poin kebiasaan",
+            "en": "Habit points"
+          },
+          "format": "number",
+          "source": {
+            "op": "points",
+            "block": "hari.ceklis",
+            "window": "month"
+          }
+        },
+        {
+          "label": {
+            "id": "Rangkaian olahraga",
+            "en": "Exercise streak"
+          },
+          "format": "number",
+          "source": {
+            "op": "streak",
+            "block": "hari.ceklis",
+            "item": "olahraga",
+            "window": "month"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tabungan",
+      "type": "goal",
+      "title": {
+        "id": "Tabungan",
+        "en": "Savings"
+      },
+      "format": "money",
+      "target": {
+        "op": "last",
+        "block": "mulai.profil",
+        "field": "target-tabungan",
+        "window": "book"
+      },
+      "progress": {
+        "op": "calc",
+        "block": "bulan.hitung",
+        "output": "sisa"
+      }
+    },
+    {
+      "id": "hitung",
+      "type": "calculator",
+      "title": {
+        "id": "Hitung sisa",
+        "en": "Remainder"
+      },
+      "inputs": [
+        {
+          "key": "pemasukan",
+          "label": {
+            "id": "Pemasukan",
+            "en": "Income"
+          },
+          "type": "money"
+        },
+        {
+          "key": "pengeluaran",
+          "label": {
+            "id": "Pengeluaran",
+            "en": "Expenses"
+          },
+          "type": "money"
+        }
+      ],
+      "outputs": [
+        {
+          "key": "sisa",
+          "label": {
+            "id": "Sisa",
+            "en": "Remainder"
+          },
+          "format": "money",
+          "formula": "max(pemasukan - pengeluaran, 0)"
+        }
+      ]
+    },
+    {
+      "id": "grafik",
+      "type": "chart",
+      "title": {
+        "id": "Belanja harian",
+        "en": "Daily spending"
+      },
+      "kind": "bar",
+      "x": "day",
+      "series": [
+        {
+          "label": {
+            "id": "Belanja",
+            "en": "Spending"
+          },
+          "source": {
+            "op": "sum",
+            "block": "hari.belanja",
+            "field": "total",
+            "window": "period"
+          }
+        }
+      ]
+    }
+  ],
+  "print": {
+    "papers": [
+      "A4",
+      "A5"
+    ],
+    "orientation": "portrait",
+    "blank": true
+  }
+}

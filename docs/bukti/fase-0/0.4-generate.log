@@ -1,0 +1,9 @@
+$ caf-xtask validate --config C:/Product/_cabtmp-gen/cfg/app.toml
+app.toml validation succeeded for CABook
+EXIT=0
+$ caf-xtask new-app --config C:/Product/_cabtmp-gen/cfg/app.toml --out C:/Product/_cabtmp-gen/app
+Scaffolding new app 'CABook' (cabook) into "C:/Product/_cabtmp-gen/app"
+TypeScript bindings successfully generated.
+Codegen completed successfully for CABook
+Successfully scaffolded CABook at "C:/Product/_cabtmp-gen/app" (537 files)
+EXIT=0

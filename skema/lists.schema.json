@@ -1,0 +1,113 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://cabook.fathforce.com/skema/lists.schema.json",
+ "title": "Daftar edisi CABook",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "lists": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "$ref": "#/$defs/text"
+     },
+     "extensible": {
+      "type": "boolean"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "key": {
+         "type": "string",
+         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+         "maxLength": 40
+        },
+        "label": {
+         "$ref": "#/$defs/text"
+        },
+        "points": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "available": {
+         "enum": [
+          "day",
+          "eve",
+          "anytime"
+         ]
+        },
+        "states": {
+         "type": "array",
+         "minItems": 1,
+         "items": {
+          "type": "object",
+          "properties": {
+           "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 40
+           },
+           "label": {
+            "$ref": "#/$defs/text"
+           },
+           "counts": {
+            "type": "boolean"
+           }
+          },
+          "required": [
+           "key",
+           "label",
+           "counts"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "key",
+        "label"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "title",
+     "extensible",
+     "items"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "lists"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "text": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "en": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "gregorian_to_hijri": [
+  {
+   "date": "2026-12-28",
+   "hijri": "H:1448-07-18"
+  },
+  {
+   "date": "2027-01-01",
+   "hijri": "H:1448-07-22"
+  },
+  {
+   "date": "2027-02-07",
+   "hijri": "H:1448-08-30"
+  },
+  {
+   "date": "2027-02-08",
+   "hijri": "H:1448-09-01"
+  },
+  {
+   "date": "2027-03-09",
+   "hijri": "H:1448-09-30"
+  },
+  {
+   "date": "2027-03-10",
+   "hijri": "H:1448-10-01"
+  },
+  {
+   "date": "2030-01-05",
+   "hijri": "H:1451-08-30"
+  },
+  {
+   "date": "2030-01-06",
+   "hijri": "H:1451-09-01"
+  },
+  {
+   "date": "2030-12-26",
+   "hijri": "H:1452-09-01"
+  },
+  {
+   "date": "2033-11-24",
+   "hijri": "H:1455-09-01"
+  },
+  {
+   "date": "2035-11-02",
+   "hijri": "H:1457-09-01"
+  },
+  {
+   "date": "2035-11-30",
+   "hijri": "H:1457-09-29"
+  },
+  {
+   "date": "2035-12-01",
+   "hijri": "H:1457-10-01"
+  },
+  {
+   "date": "2036-12-31",
+   "hijri": "H:1458-11-13"
+  }
+ ],
+ "spans": [
+  {
+   "key": "Y:2027",
+   "start": "2027-01-01",
+   "end": "2027-12-31"
+  },
+  {
+   "key": "Q:2027-1",
+   "start": "2027-01-01",
+   "end": "2027-03-31"
+  },
+  {
+   "key": "Q:2036-4",
+   "start": "2036-10-01",
+   "end": "2036-12-31"
+  },
+  {
+   "key": "M:2028-02",
+   "start": "2028-02-01",
+   "end": "2028-02-29"
+  },
+  {
+   "key": "M:2027-02",
+   "start": "2027-02-01",
+   "end": "2027-02-28"
+  },
+  {
+   "key": "W:2026-53",
+   "start": "2026-12-28",
+   "end": "2027-01-03"
+  },
+  {
+   "key": "W:2027-01",
+   "start": "2027-01-04",
+   "end": "2027-01-10"
+  },
+  {
+   "key": "W:2032-53",
+   "start": "2032-12-27",
+   "end": "2033-01-02"
+  },
+  {
+   "key": "D:2028-02-29",
+   "start": "2028-02-29",
+   "end": "2028-02-29"
+  },
+  {
+   "key": "H:1448-09",
+   "start": "2027-02-08",
+   "end": "2027-03-09"
+  },
+  {
+   "key": "H:1451-09",
+   "start": "2030-01-06",
+   "end": "2030-02-03"
+  },
+  {
+   "key": "H:1448-09-30",
+   "start": "2027-03-09",
+   "end": "2027-03-09"
+  },
+  {
+   "key": "H:1451-09-29",
+   "start": "2030-02-03",
+   "end": "2030-02-03"
+  }
+ ],
+ "widen": [
+  {
+   "key": "D:2027-01-01",
+   "window": "month",
+   "expected": "M:2027-01"
+  },
+  {
+   "key": "D:2027-12-31",
+   "window": "quarter",
+   "expected": "Q:2027-4"
+  },
+  {
+   "key": "W:2026-53",
+   "window": "year",
+   "expected": "Y:2026"
+  },
+  {
+   "key": "W:2027-01",
+   "window": "month",
+   "expected": "M:2027-01"
+  },
+  {
+   "key": "H:1448-09-12",
+   "window": "season",
+   "expected": "H:1448-09"
+  },
+  {
+   "key": "M:2027-04",
+   "window": "quarter",
+   "expected": "Q:2027-2"
+  },
+  {
+   "key": "M:2027-04",
+   "window": "book",
+   "expected": "B"
+  }
+ ],
+ "ramadan": [
+  {
+   "year": 1448,
+   "start": "2027-02-08",
+   "length": 30,
+   "borderline": false
+  },
+  {
+   "year": 1449,
+   "start": "2028-01-28",
+   "length": 30,
+   "borderline": false
+  },
+  {
+   "year": 1450,
+   "start": "2029-01-16",
+   "length": 30,
+   "borderline": false
+  },
+  {
+   "year": 1451,
+   "start": "2030-01-06",
+   "length": 29,
+   "borderline": false
+  },
+  {
+   "year": 1452,
+   "start": "2030-12-26",
+   "length": 30,
+   "borderline": false
+  },
+  {
+   "year": 1453,
+   "start": "2031-12-16",
+   "length": 29,
+   "borderline": false
+  },
+  {
+   "year": 1454,
+   "start": "2032-12-04",
+   "length": 30,
+   "borderline": false
+  },
+  {
+   "year": 1455,
+   "start": "2033-11-24",
+   "length": 29,
+   "borderline": true
+  },
+  {
+   "year": 1456,
+   "start": "2034-11-13",
+   "length": 29,
+   "borderline": true
+  },
+  {
+   "year": 1457,
+   "start": "2035-11-02",
+   "length": 29,
+   "borderline": true
+  }
+ ],
+ "corrections": [
+  {
+   "desc": "Awal Ramadan 1451 dikoreksi mundur satu hari",
+   "year": 1451,
+   "month": 9,
+   "new_start": "2030-01-05",
+   "check": {
+    "H:1451-09-01": "2030-01-05",
+    "H:1451-09-10": "2030-01-14"
+   },
+   "rule": "Kunci hijriah tetap, tanggal masehi bergeser. Isian hari ke-n tidak berpindah.",
+   "prev_month_length": 29
+  }
+ ]
+}
