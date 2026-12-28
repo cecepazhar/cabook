@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "dev": "vite dev",
-    "prebuild": "node ./scripts/modules-exclusion.js stash",
+    "dev": "node ./scripts/pdf-assets.js && vite dev",
+    "prebuild": "node ./scripts/pdf-assets.js && node ./scripts/modules-exclusion.js stash",
     "build": "vite build",
     "postbuild": "node ./scripts/modules-exclusion.js restore",
     "preview": "vite preview",
@@ -34,7 +34,8 @@
     "@tauri-apps/plugin-dialog": "^2.7.3",
     "@tauri-apps/plugin-fs": "^2.5.2",
     "@tauri-apps/plugin-process": "^2.3.1",
-    "@tauri-apps/plugin-updater": "^2.12.0"
+    "@tauri-apps/plugin-updater": "^2.12.0",
+    "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.10",

@@ -3,7 +3,7 @@
 
 use super::license::{self, Answer, Client};
 use super::service::{self, App, Read, Write};
-use super::{Actor, archive, db_err, export, lock, migrate};
+use super::{Actor, archive, db_err, export, library, lock, migrate};
 use crate::error::{CafError, IoError};
 use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
@@ -22,6 +22,44 @@ pub enum LicenseRequest {
     },
     /// Checks every stored token with the server now.
     Refresh,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(tag = "op", rename_all = "snake_case")]
+pub enum LibraryRequest {
+    List,
+    Import {
+        path: PathBuf,
+    },
+    Remove {
+        id: String,
+    },
+    State {
+        id: String,
+        page: u32,
+        pages: u32,
+        view: Value,
+    },
+    Notes {
+        id: String,
+    },
+    AddNote {
+        id: String,
+        note: library::NewNote,
+    },
+    UpdateNote {
+        note: String,
+        body: String,
+        #[serde(default)]
+        color: Option<String>,
+    },
+    DeleteNote {
+        note: String,
+    },
+    ExportNotes {
+        id: String,
+        path: PathBuf,
+    },
 }
 
 /// Debug builds only: tests set the clock. A release build always uses the real one.
@@ -231,6 +269,21 @@ pub fn recover(words: &str, password: &str) -> Result<(), CafError> {
 
 /// Opens the shop page. No other address can be opened through this function.
 pub fn open_shop() -> Result<(), CafError> {
+    open_address(SHOP_URL)
+}
+
+/// The only addresses the app may hand to the system (integrasi CACalm: no parameters).
+pub fn open_cacalm(action: &str) -> Result<(), CafError> {
+    open_address(match action {
+        "open" => "cacalm://open",
+        "play" => "cacalm://play",
+        "pause" => "cacalm://pause",
+        "store" => "https://apps.microsoft.com/detail/9N3NCPBHLJS9",
+        _ => return Err(crate::cabook::invalid("unknown CACalm action")),
+    })
+}
+
+fn open_address(address: &str) -> Result<(), CafError> {
     let mut command = if cfg!(target_os = "windows") {
         let mut c = std::process::Command::new("rundll32.exe");
         c.arg("url.dll,FileProtocolHandler");
@@ -241,8 +294,58 @@ pub fn open_shop() -> Result<(), CafError> {
         std::process::Command::new("xdg-open")
     };
     command
-        .arg(SHOP_URL)
+        .arg(address)
         .spawn()
         .map(|_| ())
         .map_err(|e| CafError::Io(IoError::Generic(e.to_string())))
+}
+
+/// The PDF reader's library. No licence is asked: reading is free.
+pub fn library(request: &LibraryRequest) -> Result<Value, CafError> {
+    let a = actor()?;
+    let mut conn = open()?;
+    let data_dir = crate::paths::data_dir()?;
+    Ok(match request {
+        LibraryRequest::List => json!(library::list(&conn)?),
+        LibraryRequest::Import { path } => {
+            json!({"id": library::import(&mut conn, &a, &data_dir, path)?})
+        }
+        LibraryRequest::Remove { id } => {
+            library::remove(&mut conn, &a, id)?;
+            Value::Null
+        }
+        LibraryRequest::State {
+            id,
+            page,
+            pages,
+            view,
+        } => {
+            library::set_state(&conn, &a, id, *page, *pages, view)?;
+            Value::Null
+        }
+        LibraryRequest::Notes { id } => json!(library::notes(&conn, id)?),
+        LibraryRequest::AddNote { id, note } => {
+            json!({"id": library::add_note(&mut conn, &a, id, note)?})
+        }
+        LibraryRequest::UpdateNote { note, body, color } => {
+            library::update_note(&mut conn, &a, note, body, color.as_deref())?;
+            Value::Null
+        }
+        LibraryRequest::DeleteNote { note } => {
+            library::delete_note(&mut conn, &a, note)?;
+            Value::Null
+        }
+        LibraryRequest::ExportNotes { id, path } => {
+            let markdown = library::notes_markdown(&conn, id)?;
+            std::fs::write(path, markdown)
+                .map_err(|e| CafError::Io(IoError::Generic(e.to_string())))?;
+            Value::Null
+        }
+    })
+}
+
+/// A slice of one library PDF for the reader.
+pub fn pdf_chunk(id: &str, offset: u64, length: u64) -> Result<Vec<u8>, CafError> {
+    let conn = open()?;
+    library::chunk(&conn, &crate::paths::data_dir()?, id, offset, length)
 }

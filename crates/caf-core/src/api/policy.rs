@@ -75,6 +75,24 @@ pub const COMMAND_POLICIES: &[CommandPolicy] = &[
         module: None,
     },
     CommandPolicy {
+        name: "cabook_library",
+        policy: Policy::Session,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
+        name: "cabook_pdf_chunk",
+        policy: Policy::Session,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
+        name: "cabook_cacalm",
+        policy: Policy::Session,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
         name: "cabook_recover",
         policy: Policy::Public,
         returns_list: false,

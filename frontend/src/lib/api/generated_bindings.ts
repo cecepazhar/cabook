@@ -94,6 +94,18 @@ export async function invoke_cabookRecover(words: string, password: string): Pro
   return invoke('cabook_recover', { words: words, password: password });
 }
 
+export async function invoke_cabookLibrary(request: any): Promise<any> {
+  return invoke('cabook_library', { request: request });
+}
+
+export async function invoke_cabookPdfChunk(id: string, offset: number, length: number): Promise<any> {
+  return invoke('cabook_pdf_chunk', { id: id, offset: offset, length: length });
+}
+
+export async function invoke_cabookCacalm(action: string): Promise<boolean> {
+  return invoke('cabook_cacalm', { action: action });
+}
+
 export async function invoke_cabookOpenShop(): Promise<any> {
   return invoke('cabook_open_shop');
 }

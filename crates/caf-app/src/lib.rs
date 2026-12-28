@@ -20,6 +20,7 @@
     )
 )]
 
+mod cacalm;
 mod commands;
 mod jobs;
 mod print;
@@ -144,6 +145,9 @@ pub fn run_with_start(start: std::time::Instant) {
             commands::cabook_backup,
             commands::cabook_lock,
             commands::cabook_recover,
+            commands::cabook_library,
+            commands::cabook_pdf_chunk,
+            commands::cabook_cacalm,
             commands::window_minimize,
             commands::window_maximize,
             commands::window_close,

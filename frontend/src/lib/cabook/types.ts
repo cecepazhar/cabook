@@ -202,3 +202,22 @@ export interface TodayCard {
   total?: number;
   yesterday?: string;
 }
+
+export interface LibraryDocument {
+  id: string;
+  title: string;
+  size: number;
+  pages: number | null;
+  lastPage: number;
+  view: unknown;
+}
+
+export interface ReaderNote {
+  id: string;
+  kind: 'bookmark' | 'highlight' | 'note';
+  page: number;
+  color: string | null;
+  quote: string | null;
+  anchor: [number, number, number, number][] | null;
+  body: string;
+}

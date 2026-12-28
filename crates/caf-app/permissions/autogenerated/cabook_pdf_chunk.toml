@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-cabook-pdf-chunk"
+description = "Enables the cabook_pdf_chunk command without any pre-configured scope."
+commands.allow = ["cabook_pdf_chunk"]
+
+[[permission]]
+identifier = "deny-cabook-pdf-chunk"
+description = "Denies the cabook_pdf_chunk command without any pre-configured scope."
+commands.deny = ["cabook_pdf_chunk"]

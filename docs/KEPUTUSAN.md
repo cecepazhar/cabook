@@ -57,3 +57,11 @@ Tidak dilakukan: deploy, rilis, tag, belanja, kirim pesan, ubah `caframework` da
 
 - Bila awal bulan digeser dan panjang bulan itu menjadi 28 atau 31 hari, bulan-bulan perkiraan sesudahnya ikut bergeser sehari sampai panjangnya 29 atau 30. Tanpa ini, Ramadan 1448 tidak bisa dikoreksi ke arah mana pun. Bulan sebelumnya tetap tidak boleh berubah panjang di luar 29 atau 30. Tidak ada vektor uji yang diubah.
 - Akibatnya 1 Syawal dan bulan sesudahnya bisa ikut bergeser sehari. Isian tidak pindah karena memakai kunci hijriah. Pemilik perlu memastikan perilaku ini sesuai maunya.
+
+## Pembaca PDF dan CACalm (fase 9)
+
+- Satu halaman (atau dua berdampingan) per layar, bukan gulir bersambung, agar memori stabil.
+- Tidak ada lapisan anotasi dan sandbox skrip, sehingga JavaScript di PDF tidak pernah jalan; tautan di dalam PDF juga tidak bisa diklik.
+- "Hapus dari daftar" tidak menghapus salinan PDF maupun catatan; menambahkan berkas yang sama mengembalikannya.
+- CACalm memakai jalur tombol media yang sudah ada. Skema didaftarkan lewat konfigurasi bundler dan manifest MSIX tanpa tauri-plugin-deep-link; argumen dicocokkan persis.
+- CACalm 1.1.15 di branch feat/remote-control belum pernah dibangun menjadi installer. Bagian frontend-nya BELUM DIVERIFIKASI (tanpa node_modules di worktree).

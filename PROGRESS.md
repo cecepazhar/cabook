@@ -109,11 +109,11 @@ Sumber tugas: `task.md` di folder catatan. Keputusan: `docs/KEPUTUSAN.md`. Statu
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 9.1 | TODO | Import by copy, SHA-256 deduplication, library list, remove. |  |
-| 9.2 | TODO | PDF.js with ranged reads through IPC. Resume, zoom, outline, search, two-page view. |  |
-| 9.3 | TODO | Bookmarks, highlights (5 colours, PDF coordinates), notes, notes panel, export to Markdown |  |
-| 9.4 | TODO | Encrypted PDFs, scanned PDFs, broken PDFs, 1,000-page PDFs. |  |
-| 9.5 | TODO | CACalm branch feat/remote-control as in integrasi-cacalm.md, if allowed. CABook side alway |  |
+| 9.1 | DONE | Import by copy, SHA-256 deduplication, library list, remove. | tes inti dan aplikasi, bukti/fase-9/ |
+| 9.2 | DONE | PDF.js with ranged reads through IPC. Resume, zoom, outline, search, two-page view. | 500 halaman p95 82 ms; 1000 halaman; dua halaman |
+| 9.3 | DONE | Bookmarks, highlights (5 colours, PDF coordinates), notes, notes panel, export to Markdown | sorotan tetap di kata setelah zoom, putar, dan mulai ulang |
+| 9.4 | DONE | Encrypted PDFs, scanned PDFs, broken PDFs, 1,000-page PDFs. | sandi, pindai, rusak, skrip, 1000 halaman |
+| 9.5 | DONE | CACalm branch feat/remote-control as in integrasi-cacalm.md, if allowed. CABook side alway | sisi CABook dan branch cacalm feat/remote-control (commit 1ab726a); tabel uji NSIS dan MSIX BELUM DIVERIFIKASI: perlu installer |
 
 ## Fase 10: Hana
 
@@ -148,4 +148,4 @@ Lihat `PROMPT-LANJUT.md`.
 
 ## Gerbang
 
-Gerbang 0 sampai 4 dan 6 sampai 8 lulus (bukti di `docs/bukti/`, tidak ikut git). Gerbang 5 lulus untuk edisi contoh; halaman Ramadan diperiksa di fase 8.
+Gerbang 0 sampai 4 dan 6 sampai 9 lulus (bukti di `docs/bukti/`, tidak ikut git). Gerbang 5 lulus untuk edisi contoh; halaman Ramadan diperiksa di fase 8.

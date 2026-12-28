@@ -1,6 +1,7 @@
 <script lang="ts">
   import { EmptyState, PageContainer, PageHeader } from '@cecepazhar/caui';
   import { getLocale, setLocale, t } from '$lib/i18n/index.svelte';
+  import CalmButtons from '$lib/cabook/CalmButtons.svelte';
   import { readToday } from '$lib/cabook/api';
   import { errorText } from '$lib/cabook/autosave';
   import { invoke_cabookBackup } from '$lib/api/generated_bindings';
@@ -62,4 +63,5 @@
   {:else}
     <div class="h-24 animate-pulse rounded-lg bg-[var(--ca-border)]" aria-busy="true"></div>
   {/if}
+  <div class="mt-4"><CalmButtons /></div>
 </PageContainer>

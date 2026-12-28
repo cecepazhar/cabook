@@ -34,6 +34,7 @@ export async function launch(dir, env = {}, port = 9333) {
   return {
     ...app,
     data,
+    pid: child.pid,
     async go(url) {
       // Leaving a page flushes pending saves, so navigate inside the app.
       await app.run(`(() => { const a = document.createElement('a'); a.href = ${q(url)}; document.body.append(a); a.click(); a.remove(); })()`);

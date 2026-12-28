@@ -92,6 +92,39 @@ pub async fn cabook_recover(words: String, password: String) -> Result<(), CafEr
 }
 
 #[tauri::command]
+pub async fn cabook_library(
+    request: cabook::session::LibraryRequest,
+) -> Result<serde_json::Value, CafError> {
+    run_guarded("cabook_library", move || cabook::session::library(&request)).await
+}
+
+/// Raw bytes, so a large file is never turned into a JSON array.
+#[tauri::command]
+pub async fn cabook_pdf_chunk(
+    id: String,
+    offset: u64,
+    length: u64,
+) -> Result<tauri::ipc::Response, CafError> {
+    run_guarded("cabook_pdf_chunk", move || {
+        cabook::session::pdf_chunk(&id, offset, length)
+    })
+    .await
+    .map(tauri::ipc::Response::new)
+}
+
+/// `status` answers whether CACalm registered its address; the others open one fixed address.
+#[tauri::command]
+pub async fn cabook_cacalm(action: String) -> Result<bool, CafError> {
+    run_guarded("cabook_cacalm", move || {
+        if action == "status" {
+            return Ok(crate::cacalm::installed());
+        }
+        cabook::session::open_cacalm(&action).map(|()| true)
+    })
+    .await
+}
+
+#[tauri::command]
 pub async fn cabook_open_shop() -> Result<(), CafError> {
     run_guarded("cabook_open_shop", cabook::session::open_shop).await
 }
