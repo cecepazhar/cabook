@@ -30,3 +30,10 @@ Tidak dilakukan: deploy, rilis, tag, belanja, kirim pesan, ubah `caframework` da
 - Penjaga `genericity` kini menganggap `crates/caf-core/src/generated/` sebagai berkas produk, sama seperti `frontend/src/lib/generated/`: isinya disalin dari `app.toml`.
 - `new-app`: variabel `..._DATA_DIR` diturunkan dari `code`, bukan dari slug (perbaikan yang perlu dibawa ke CAFramework).
 
+## 2026-12-28: fase 3 dan 4
+
+- Tes UI memakai protokol debug WebView2 (CDP) lewat `tests-ui/cdp.mjs` dengan Node bawaan, bukan tauri-driver dan msedgedriver. Tidak ada unduhan tambahan dan tesnya mengendalikan aplikasi yang sebenarnya. Aplikasi uji memakai folder data dan folder WebView2 sementara.
+- Halaman hanya memuat baris harian dalam jendela yang bisa dipakai agregatnya (ditambah 7 hari). Blok dengan jendela `book` memuat semuanya. Tes `loading_only_the_needed_days_shows_what_loading_everything_shows` menjaganya.
+- Key paket yang hilang pada versi baru tetapi sudah berisi ditampilkan sebagai item tersembunyi dengan nama key-nya.
+- Dependensi baru: `@fontsource/amiri` (OFL-1.1, font Arab), `axe-core` (MPL-2.0, hanya untuk tes aksesibilitas).
+

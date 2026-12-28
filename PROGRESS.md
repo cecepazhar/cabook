@@ -10,78 +10,78 @@ Sumber tugas: `task.md` di folder catatan. Keputusan: `docs/KEPUTUSAN.md`. Statu
 | 0.2 | DONE | Re-check the base. |  |
 | 0.3 | DONE | Build CAUI |  |
 | 0.4 | DONE | Generate. |  |
-| 0.5 | DOING | Clean up. | sisi Rust sedang diverifikasi gerbang |
-| 0.6 | DOING | Empty routes | rute ada, aplikasi belum dijalankan |
-| 0.7 | DOING | scripts/ci-local.ps1 | ci-local.ps1 sedang dijalankan |
+| 0.5 | DONE | Clean up. | docs/bukti/fase-0/gate0-ci.log |
+| 0.6 | DONE | Empty routes | aplikasi dijalankan, tests-ui/gate4.mjs |
+| 0.7 | DONE | scripts/ci-local.ps1 | docs/bukti/fase-0/gate0-ci.log |
 | 0.8 | DONE | Vectors. |  |
 
 ## Fase 1: `edition-format`
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 1.1 | DONE | Types with deny_unknown_fields, equal to the schemas. | tes lulus lokal; bukti gerbang belum disimpan |
-| 1.2 | DONE | Semantic checks, all errors at once with file and path. Port every rule of alat/validasi_e | tes lulus lokal; bukti gerbang belum disimpan |
-| 1.3 | DONE | Formula parser shared with phase 2. | tes lulus lokal; bukti gerbang belum disimpan |
-| 1.4 | DONE | Pack, sign, verify, and all reading rules of the format document, section 3. | tes lulus lokal; bukti gerbang belum disimpan |
-| 1.5 | DOING | edition-cli: keygen, validate, pack, verify. Keys go to %USERPROFILE%\.cabook-keys\, never | CLI jadi, kunci paket belum dibuat |
-| 1.6 | DONE | Tests: the five editions pass. At least 25 broken inputs fail, including the 18 kinds in p | tes lulus lokal; bukti gerbang belum disimpan |
+| 1.1 | DONE | Types with deny_unknown_fields, equal to the schemas. | docs/bukti/fase-1/gate1.log |
+| 1.2 | DONE | Semantic checks, all errors at once with file and path. Port every rule of alat/validasi_e | docs/bukti/fase-1/gate1.log |
+| 1.3 | DONE | Formula parser shared with phase 2. | docs/bukti/fase-1/gate1.log |
+| 1.4 | DONE | Pack, sign, verify, and all reading rules of the format document, section 3. | docs/bukti/fase-1/gate1.log |
+| 1.5 | DONE | edition-cli: keygen, validate, pack, verify. Keys go to %USERPROFILE%\.cabook-keys\, never | kunci di %USERPROFILE%\.cabook-keys |
+| 1.6 | DONE | Tests: the five editions pass. At least 25 broken inputs fail, including the 18 kinds in p | docs/bukti/fase-1/gate1.log |
 
 ## Fase 2: `planner-engine`
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 2.1 | DONE | Period keys: parse, format, span, containment, widening, previous and next, list for a boo | tes lulus lokal; bukti gerbang belum disimpan |
-| 2.2 | DONE | Hijri: month table, overrides, validation of 29 or 30 days, conversion both ways. | tes lulus lokal; bukti gerbang belum disimpan |
-| 2.3 | DONE | Decimal formulas. | tes lulus lokal; bukti gerbang belum disimpan |
-| 2.4 | DONE | Aggregates in the format document, section 9. | tes lulus lokal; bukti gerbang belum disimpan |
-| 2.5 | DONE | Availability (day, eve, anytime) with an injectable clock. | tes lulus lokal; bukti gerbang belum disimpan |
-| 2.6 | DONE | Lint against f32 and f64. No panic on any input. | tes lulus lokal; bukti gerbang belum disimpan |
+| 2.1 | DONE | Period keys: parse, format, span, containment, widening, previous and next, list for a boo | docs/bukti/fase-2/gate2.log |
+| 2.2 | DONE | Hijri: month table, overrides, validation of 29 or 30 days, conversion both ways. | docs/bukti/fase-2/gate2.log |
+| 2.3 | DONE | Decimal formulas. | docs/bukti/fase-2/gate2.log |
+| 2.4 | DONE | Aggregates in the format document, section 9. | docs/bukti/fase-2/gate2.log |
+| 2.5 | DONE | Availability (day, eve, anytime) with an injectable clock. | docs/bukti/fase-2/gate2.log |
+| 2.6 | DONE | Lint against f32 and f64. No panic on any input. | docs/bukti/fase-2/gate2.log |
 
 ## Fase 3: Data layer
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 3.1 | DOING | Migration 1001 from data/1001_cabook_core.sql through run_product_migrations. Add indexes  | ditulis, belum dikompilasi |
-| 3.2 | DOING | Repositories. Every write: row plus sync.rs in one transaction. | ditulis, belum dikompilasi |
-| 3.3 | DOING | set_entry checks: licence gate (a trait, real in phase 6), valid address, value type, limi | ditulis, belum dikompilasi |
-| 3.4 | TODO | get_page: values, records, and computed results in one call. |  |
-| 3.5 | DOING | People, custom items, custom fields, Hijri overrides. | ditulis, belum dikompilasi |
-| 3.6 | TODO | Pack updates: added item, renamed label, removed item with data. User additions and data s |  |
-| 3.7 | TODO | Commands, policies, generated bindings. |  |
-| 3.8 | TODO | Demo mode reads sample.json in memory. No path from demo mode writes to the database. |  |
+| 3.1 | DONE | Migration 1001 from data/1001_cabook_core.sql through run_product_migrations. Add indexes  | docs/bukti/fase-3/gate3-release.log, cabook_data.rs |
+| 3.2 | DONE | Repositories. Every write: row plus sync.rs in one transaction. | docs/bukti/fase-3/gate3-release.log, cabook_data.rs |
+| 3.3 | DONE | set_entry checks: licence gate (a trait, real in phase 6), valid address, value type, limi | docs/bukti/fase-3/gate3-release.log, cabook_data.rs |
+| 3.4 | DONE | get_page: values, records, and computed results in one call. | docs/bukti/fase-3/gate3-release.log, cabook_data.rs |
+| 3.5 | DONE | People, custom items, custom fields, Hijri overrides. | docs/bukti/fase-3/gate3-release.log, cabook_data.rs |
+| 3.6 | DONE | Pack updates: added item, renamed label, removed item with data. User additions and data s | docs/bukti/fase-3/gate3-release.log, cabook_data.rs |
+| 3.7 | DONE | Commands, policies, generated bindings. | docs/bukti/fase-3/gate3-release.log, cabook_data.rs |
+| 3.8 | DONE | Demo mode reads sample.json in memory. No path from demo mode writes to the database. | docs/bukti/fase-3/gate3-release.log, cabook_data.rs |
 
 ## Fase 4: Shelf, Today, pages
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 4.1 | TODO | One component per block type, driven only by data. **No edition key may appear in frontend |  |
-| 4.2 | TODO | Autosave: 500 ms debounce, flush on blur, navigation, and window close. Visible failure st |  |
-| 4.3 | TODO | Period picker, shortcuts, selector for people. |  |
-| 4.4 | TODO | Multi-state checks, future dates disabled. |  |
-| 4.5 | TODO | Add, rename, reorder, hide items; add fields. |  |
-| 4.6 | TODO | Shelf with owned, preview, and read-only states; empty book creation. |  |
-| 4.7 | TODO | Today page across books. Ramadan card outside Ramadan. |  |
-| 4.8 | TODO | Hijri confirmation flow and settings. |  |
-| 4.9 | TODO | Reading blocks: approved content only. Arabic font bundled with its licence file. |  |
-| 4.10 | TODO | First-run flow, all states from ux.md section 7, Indonesian and English. |  |
+| 4.1 | DONE | One component per block type, driven only by data. **No edition key may appear in frontend | docs/bukti/fase-4/gate4.log |
+| 4.2 | DONE | Autosave: 500 ms debounce, flush on blur, navigation, and window close. Visible failure st | docs/bukti/fase-4/gate4.log |
+| 4.3 | DONE | Period picker, shortcuts, selector for people. | docs/bukti/fase-4/gate4.log |
+| 4.4 | DONE | Multi-state checks, future dates disabled. | docs/bukti/fase-4/gate4.log |
+| 4.5 | DONE | Add, rename, reorder, hide items; add fields. | docs/bukti/fase-4/gate4.log |
+| 4.6 | DONE | Shelf with owned, preview, and read-only states; empty book creation. | docs/bukti/fase-4/gate4.log |
+| 4.7 | DOING | Today page across books. Ramadan card outside Ramadan. | kartu Ramadan di luar Ramadan belum diuji dengan edisi Ramadan |
+| 4.8 | DONE | Hijri confirmation flow and settings. | docs/bukti/fase-4/gate4.log |
+| 4.9 | UNVERIFIED | Reading blocks: approved content only. Arabic font bundled with its licence file. | blok bacaan dan font Amiri terpasang; belum diuji dengan konten disetujui |
+| 4.10 | DONE | First-run flow, all states from ux.md section 7, Indonesian and English. | docs/bukti/fase-4/gate4.log |
 
 ## Fase 5: Print and export
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 5.1 | TODO | Route /cetak: print stylesheet, repeated table headers, no split rows, header, footer, pag |  |
-| 5.2 | TODO | PrintToPdf through WebView2, plus the system print dialog. |  |
-| 5.3 | TODO | Scope: page, section, period. Papers A4, A5, B5. Watermark "Contoh" in demo mode. |  |
-| 5.4 | TODO | CSV and XLSX export of tables through the framework data module. |  |
+| 5.1 | DOING | Route /cetak: print stylesheet, repeated table headers, no split rows, header, footer, pag | rute dibuat, belum diuji |
+| 5.2 | DOING | PrintToPdf through WebView2, plus the system print dialog. | ditulis, belum diuji |
+| 5.3 | DOING | Scope: page, section, period. Papers A4, A5, B5. Watermark "Contoh" in demo mode. | ditulis, belum diuji |
+| 5.4 | DOING | CSV and XLSX export of tables through the framework data module. | tes unit lulus, UI belum diuji |
 
 ## Fase 6: Licence
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 6.1 | TODO | Crate license-v2: pure verification, exactly the rules in lisensi-gcc.md section 3. |  |
-| 6.2 | TODO | Client: activate, verify, transfer, refresh job. A network failure changes nothing. A revo |  |
-| 6.3 | TODO | Gate in core on every write command. Read, print, export, backup always work. |  |
-| 6.4 | TODO | UI: enter key, bundle, transfer with next date, all messages. |  |
+| 6.1 | DOING | Crate license-v2: pure verification, exactly the rules in lisensi-gcc.md section 3. | crate dan vektor lulus |
+| 6.2 | DOING | Client: activate, verify, transfer, refresh job. A network failure changes nothing. A revo | ditulis, tes server tiruan belum |
+| 6.3 | DOING | Gate in core on every write command. Read, print, export, backup always work. | tes tolak semua tulis lulus |
+| 6.4 | DOING | UI: enter key, bundle, transfer with next date, all messages. | panel dasar |
 | 6.5 | TODO | The build fails if a release contains the test public key, or no production key. |  |
 | 6.6 | TODO | GCC branch feat/cabook-license in C:\Product\gcc if the owner allowed it: section 4 of lis |  |
 
