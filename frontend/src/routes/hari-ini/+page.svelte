@@ -1,9 +1,51 @@
 <script lang="ts">
-  import { t } from '$lib/i18n/index.svelte';
   import { EmptyState, PageContainer, PageHeader } from '@cecepazhar/caui';
+  import { t } from '$lib/i18n/index.svelte';
+  import { readToday } from '$lib/cabook/api';
+  import { errorText } from '$lib/cabook/autosave';
+  import { formatDate, tx } from '$lib/cabook/text';
+  import type { TodayCard } from '$lib/cabook/types';
+
+  let data = $state<{ date: string; cards: TodayCard[] } | null>(null);
+  let failure = $state('');
+
+  function load() {
+    failure = '';
+    readToday().then((d) => (data = d), (e) => (failure = errorText(e)));
+  }
+  load();
+
+  const link = (card: TodayCard, period: string) =>
+    `/buku?${new URLSearchParams({ book: card.book, page: card.page, period })}`;
 </script>
 
 <PageContainer surface="none">
   <PageHeader title={t('nav.hari-ini')} />
-  <EmptyState title={t('cabook.underConstruction')} />
+  {#if data}<p class="mt-0 text-[var(--ca-text-muted)]">{formatDate(data.date, { dateStyle: 'full' })}</p>{/if}
+  {#if failure}
+    <p role="alert">{failure} <button class="underline" onclick={load}>{t('cabook.retry')}</button></p>
+  {:else if data && data.cards.length === 0}
+    <EmptyState title={t('cabook.noBooks')} />
+    <p class="text-center"><a class="underline" href="/rak">{t('cabook.openShelf')}</a></p>
+  {:else if data}
+    <ul class="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
+      {#each data.cards as card (`${card.book}|${card.page}`)}
+        <li class="rounded-lg border border-[var(--ca-border)] bg-[var(--ca-surface)] p-4">
+          <p class="m-0 text-xs text-[var(--ca-text-muted)]">{card.bookTitle}</p>
+          <h2 class="mb-2 mt-0 text-lg font-semibold">{tx(card.title)}</h2>
+          {#if card.daysUntil > 0}
+            <p class="m-0 text-sm">{t('cabook.startsIn', { days: card.daysUntil, date: formatDate(card.date, { dateStyle: 'long' }) })}</p>
+          {:else if card.daysUntil === 0 && card.total !== undefined}
+            <p class="m-0 text-sm tabular-nums">{t('cabook.filled', { done: card.done ?? 0, total: card.total })}</p>
+          {/if}
+          <p class="mb-0 mt-3 flex gap-3 text-sm">
+            <a class="font-medium underline" href={link(card, card.period)}>{t('cabook.open')}</a>
+            {#if card.yesterday}<a class="underline" href={link(card, card.yesterday)}>{t('cabook.fillYesterday')}</a>{/if}
+          </p>
+        </li>
+      {/each}
+    </ul>
+  {:else}
+    <div class="h-24 animate-pulse rounded-lg bg-[var(--ca-border)]" aria-busy="true"></div>
+  {/if}
 </PageContainer>
