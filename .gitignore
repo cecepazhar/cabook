@@ -46,8 +46,8 @@ dist/
 *.apk
 flatpak/tools/.venv
 
-# Evidence logs are tracked
-!docs/bukti/**/*.log
+# Evidence stays on this machine: the hygiene guard forbids it in the public repository
+docs/bukti/
 
 # Secrets and keys never enter the repo
 .env
