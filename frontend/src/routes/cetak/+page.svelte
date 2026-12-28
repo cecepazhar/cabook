@@ -75,17 +75,20 @@
     void load();
   });
 
-  // The paper choice only exists in CSS, so it is written into a style element.
+  // The paper choice only exists in CSS. A constructed sheet, because the app's CSP refuses
+  // style elements added at run time.
   $effect(() => {
-    const style = document.createElement('style');
+    const sheet = new CSSStyleSheet();
     const size = { A4: '210mm 297mm', A5: '148mm 210mm', B5: '176mm 250mm' }[paper] ?? 'A4';
     const [w, h] = size.split(' ');
     const esc = (s: string) => s.replace(/["\\]/g, ' ');
-    style.textContent = `@page { size: ${orientation ? `${h} ${w}` : size}; margin: 12mm 10mm 14mm;
+    sheet.replaceSync(`@page { size: ${orientation ? `${h} ${w}` : size}; margin: 12mm 10mm 14mm; background: #fff;
       @top-left { content: "${esc(edition ? tx(edition.title) : '')}"; font-size: 8pt; }
-      @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; } }`;
-    document.head.appendChild(style);
-    return () => style.remove();
+      @bottom-center { content: counter(page) " / " counter(pages); font-size: 8pt; } }`);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    return () => {
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter((s) => s !== sheet);
+    };
   });
 
   async function toPdf() {
@@ -160,6 +163,16 @@
   .sheet-page + .sheet-page { break-before: page; margin-top: 8mm; }
   .watermark { position: fixed; inset: 40% 0 auto; text-align: center; font-size: 72pt; color: rgb(0 0 0 / 10%); transform: rotate(-30deg); pointer-events: none; z-index: 10; }
   @media print {
+    /* The dark theme would paint the page margins dark and hide the header and page numbers. */
+    :global(html) { color-scheme: light !important; }
+    /* Print the sheet alone: drop the app shell around it and let it flow over any number of pages. */
+    :global(body *:not(:has(.sheet), .sheet, .sheet *)) { display: none !important; }
+    :global(html), :global(body), :global(body *:has(.sheet)) {
+      display: block !important; position: static !important; inset: auto !important;
+      width: auto !important; height: auto !important; min-height: 0 !important; max-width: none !important;
+      margin: 0 !important; padding: 0 !important; border: 0 !important; overflow: visible !important;
+      transform: none !important; contain: none !important; background: #fff !important; box-shadow: none !important;
+    }
     .toolbar { display: none !important; }
     .sheet { max-width: none; padding: 0; }
     .sheet-page + .sheet-page { margin-top: 0; }

@@ -65,7 +65,7 @@
     {:else if block.type === 'text'}
       <p class="pre">{tx(block.body)}</p>
     {:else if block.type === 'fields'}
-      <table><tbody>
+      <table class="pairs"><tbody>
         {#each (block.cells ?? []) as Cell[] as cell (cell.at.field)}
           <tr>
             <th scope="row">{tx(cell.field.label)}</th>
@@ -74,7 +74,7 @@
         {/each}
       </tbody></table>
     {:else if block.type === 'grid'}
-      <table class="grid">
+      <table class="ticks">
         <thead><tr>
           <th></th>
           {#each block.cols ?? [] as col (col.key)}<th scope="col">{tx(col.label)}</th>{/each}
@@ -188,7 +188,8 @@
   thead { display: table-header-group; }
   tr { break-inside: avoid; }
   th, td { border: 1px solid #777; padding: 3px 5px; text-align: left; vertical-align: top; height: 1.5em; }
-  table.grid td { text-align: center; }
+  table.pairs th { width: 35%; }
+  table.ticks td { text-align: center; }
   .tall { height: 6em; }
   .pre { white-space: pre-line; overflow-wrap: anywhere; }
   .total { font-weight: bold; }

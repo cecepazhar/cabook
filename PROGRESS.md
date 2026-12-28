@@ -69,10 +69,10 @@ Sumber tugas: `task.md` di folder catatan. Keputusan: `docs/KEPUTUSAN.md`. Statu
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 5.1 | DOING | Route /cetak: print stylesheet, repeated table headers, no split rows, header, footer, pag | rute dibuat, belum diuji |
-| 5.2 | DOING | PrintToPdf through WebView2, plus the system print dialog. | ditulis, belum diuji |
-| 5.3 | DOING | Scope: page, section, period. Papers A4, A5, B5. Watermark "Contoh" in demo mode. | ditulis, belum diuji |
-| 5.4 | DOING | CSV and XLSX export of tables through the framework data module. | tes unit lulus, UI belum diuji |
+| 5.1 | DONE | Route /cetak: print stylesheet, repeated table headers, no split rows, header, footer, pag | PDF diperiksa, bukti/fase-5/ |
+| 5.2 | DONE | PrintToPdf through WebView2, plus the system print dialog. | PrintToPdf teruji; dialog cetak sistem belum diklik otomatis |
+| 5.3 | DONE | Scope: page, section, period. Papers A4, A5, B5. Watermark "Contoh" in demo mode. | A4, A5, B5, halaman, 30 hari, watermark teruji; cetak per bagian belum diuji |
+| 5.4 | DONE | CSV and XLSX export of tables through the framework data module. | CSV dan XLSX 300 baris lewat aplikasi |
 
 ## Fase 6: Licence
 
@@ -148,4 +148,4 @@ Lihat `PROMPT-LANJUT.md`.
 
 ## Gerbang
 
-Gerbang 0 sampai 4 dan 6 lulus (bukti di `docs/bukti/`, tidak ikut git). Gerbang 5 belum: PDF cetakan belum diperiksa.
+Gerbang 0 sampai 4 dan 6 lulus (bukti di `docs/bukti/`, tidak ikut git). Gerbang 5 lulus untuk edisi contoh; halaman Ramadan diperiksa di fase 8.
