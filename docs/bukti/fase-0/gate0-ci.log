@@ -3031,3 +3031,155 @@ warning: `caf-core` (lib test) generated 1 warning (1 duplicate)
    Compiling tauri-plugin-dialog v2.7.3
 warning: `caf-app` (lib test) generated 1 warning (1 duplicate)
 warning: `caf-app` (lib) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized] target(s) in 11m 14s
+     Running unittests src\lib.rs (C:\cargo-shared\target\debug\deps\caf_app_lib-f0ef95a65d9648ba.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\cargo-shared\target\debug\deps\caf_app-1644a283a0e9c907.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (C:\cargo-shared\target\debug\deps\cabookctl-18a1c119bd66711a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (C:\cargo-shared\target\debug\deps\caf_core-ad8430e2c53633ca.exe)
+
+running 83 tests
+test ai::legacy::export_bindings_aisettings ... ok
+test ai::legacy::export_bindings_contextpayload ... ok
+test ai::legacy::tests::test_compose_prompt_order ... ok
+test ai::legacy::export_bindings_aichatresponse ... ok
+test ai::legacy::export_bindings_aimode ... ok
+test ai::legacy::export_bindings_privacylevel ... ok
+test ai::scrubber::tests::test_scrub_bearer_token ... ok
+test ai::scrubber::tests::test_scrub_password_flag ... ok
+test ai::scrubber::tests::test_scrub_ansi_codes ... ok
+test ai::scrubber::tests::test_scrub_private_key ... ok
+test crash::tests::scrubber_is_idempotent_with_no_secrets ... ok
+test crash::tests::scrubber_redacts_a_bare_username_outside_any_path ... ok
+test crash::tests::scrubber_redacts_every_documented_category ... ok
+test crash::tests::valid_id_rejects_path_traversal_and_junk ... ok
+test data_io::csv::tests::test_csv_parser_row_limit ... ok
+test data_io::entity::tests::test_builtin_notes_registered ... ok
+test data_io::csv::tests::test_csv_writer_and_reader_roundtrip ... ok
+test data_io::formula::tests::test_neutralize_formula_prefixes ... ok
+test data_io::formula::tests::test_unneutralize_roundtrip ... ok
+test data_io::templates::tests::test_template_generation_all_formats ... ok
+test data_io::json::tests::test_json_stream_writer_and_parser_roundtrip ... ok
+test data_io::xlsx::tests::test_xlsx_generator_and_parser_roundtrip ... ok
+test db::tests::test_open_encrypted_roundtrip ... ok
+test dual_split::tests::test_dual_split_tree_lifecycle ... ok
+test keyring::proptests::arbitrary_json_file_never_panics ... ok
+test keyring::proptests::fuzzed_password_slot_ct_never_panics ... ok
+test keyring::proptests::fuzzed_recovery_slot_never_panics ... ok
+test ai::legacy::tests::test_mode_off_returns_disabled ... ok
+test keyring::tests::change_master_password_short_new_password_rejected ... ok
+test keyring::proptests::fuzzed_password_slot_nonce_never_panics ... ok
+test ai::legacy::tests::test_ai_settings_save_and_get ... ok
+test keyring::tests::confirm_recovery_words_correct_positions ... ok
+test keyring::tests::corrupted_ciphertext_detected ... ok
+test keyring::tests::confirm_recovery_words_wrong_word_fails ... ok
+test ai::legacy::tests::test_privacy_levels_context ... ok
+test keyring::tests::legacy_layout_reports_legacy_format ... ok
+test keyring::tests::change_master_password_success ... ok
+test keyring::tests::corrupted_nonce_detected ... ok
+test keyring::tests::malformed_json_is_rejected ... ok
+test keyring::tests::recovery_roundtrip ... ok
+test crash::tests::never_again_disables_reporting_and_clears_the_backlog has been running for over 60 seconds
+test crash::tests::no_pending_report_when_directory_is_empty has been running for over 60 seconds
+test crash::tests::writes_scrubs_and_lets_the_user_send_then_delete_the_newest_dump has been running for over 60 seconds
+test keyring::tests::initialize_writes_no_plaintext_words_to_disk ... ok
+test keyring::tests::password_roundtrip ... ok
+test crash::tests::never_again_disables_reporting_and_clears_the_backlog ... ok
+test keyring::tests::initialize_vault_keyring_creates_valid_keyring ... ok
+test crash::tests::no_pending_report_when_directory_is_empty ... ok
+test keyring::tests::replace_recovery_slot_increments_generation ... ok
+test keyring::tests::short_password_rejected_by_initialize ... ok
+test crash::tests::writes_scrubs_and_lets_the_user_send_then_delete_the_newest_dump ... ok
+test keyring::tests::truncated_json_is_rejected_not_panicking ... ok
+test keyring::tests::lockout_after_max_failures has been running for over 60 seconds
+test keyring::tests::rewrap_password_slot_works ... ok
+test keyring::tests::recovery_unlock_and_reset_password has been running for over 60 seconds
+test keyring::tests::regenerate_recovery_code_revokes_old has been running for over 60 seconds
+test keyring::tests::save_and_load_round_trips ... ok
+test migrations::tests::test_migrations_forward_encrypted ... ok
+test keyring::tests::wrong_recovery_returns_error ... ok
+test migrations::tests::test_migrations_range_enforcement ... ok
+test paths::tests::db_path_is_data_dir_slash_cabook_db ... ok
+test paths::tests::env_override_takes_precedence ... ok
+test paths::tests::two_variants_have_separate_data_dirs ... ok
+test pii::tests::test_api_keys_and_tokens ... ok
+test pii::tests::test_card_non_luhn_not_redacted ... ok
+test pii::tests::test_card_redaction_luhn_valid ... ok
+test pii::tests::test_email_redaction ... ok
+test pii::tests::test_iban_redaction ... ok
+test pii::tests::test_indonesian_phone_redaction ... ok
+test pii::tests::test_ipv4_redaction ... ok
+test pii::tests::test_luhn_algorithm ... ok
+test prefs::tests::corrupt_file_yields_defaults ... ok
+test keyring::tests::wrong_password_returns_error ... ok
+test prefs::tests::missing_file_yields_defaults ... ok
+test prefs::tests::round_trips ... ok
+test secret::tests::garbage_input_is_rejected_not_panicking ... ok
+test secret::tests::roundtrips ... ok
+test secret::tests::two_encryptions_of_same_plaintext_differ ... ok
+test prefs::tests::unknown_or_missing_fields_use_defaults ... ok
+test secret::tests::wrong_key_fails_to_decrypt ... ok
+test visibility::tests::test_can_modify ... ok
+test visibility::tests::test_visibility_sql_scope_is_static ... ok
+test sync::tests::test_change_log_append_and_atomicity ... ok
+test keyring::tests::rewrap_produces_different_ct has been running for over 60 seconds
+test keyring::tests::successful_auth_resets_counter has been running for over 60 seconds
+test keyring::tests::lockout_after_max_failures ... ok
+test profiles::tests::test_profile_crud_and_pin_verification ... ok
+test keyring::tests::rewrap_produces_different_ct ... ok
+test keyring::tests::recovery_unlock_and_reset_password ... ok
+test keyring::tests::regenerate_recovery_code_revokes_old ... ok
+test keyring::tests::successful_auth_resets_counter ... ok
+
+test result: ok. 83 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 330.79s
+
+     Running tests\ai_alignment_p12_tests.rs (C:\cargo-shared\target\debug\deps\ai_alignment_p12_tests-a1c4338824918934.exe)
+
+running 5 tests
+test test_p12_4_guardrail_composition_and_error_codes ... ok
+test test_p12_5_mod_ai_advanced_cargo_feature_gating ... ok
+test test_p12_3_context_provider_registry_and_visibility_isolation ... ok
+test test_p12_1_api_keys_never_reach_webview_and_cleared_on_host_change ... ok
+test test_p12_2_privacy_levels_consent_and_pii_scrubber ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.35s
+
+     Running tests\arch.rs (C:\cargo-shared\target\debug\deps\arch-32722b809b1c1950.exe)
+
+running 5 tests
+test test_command_registry_five_sources_fails_on_fixture_when_source_lacks_command ... ok
+test tauri_commands_in_caf_app_are_thin_bindings ... ok
+test tauri_command_registry_build_script_and_acl_agree ... FAILED
+test caf_core_source_never_mentions_tauri_directly ... ok
+test caf_core_dependency_tree_has_no_gui_crates ... ok
+
+failures:
+
+---- tauri_command_registry_build_script_and_acl_agree stdout ----
+
+thread 'tauri_command_registry_build_script_and_acl_agree' (25056) panicked at crates\caf-core\tests\arch.rs:404:5:
+command terdaftar tetapi tidak memiliki policy entry di caf_core::api::policy: ["ai_delete_habit", "ai_delete_persona", "ai_delete_provider", "ai_delete_skill", "ai_dispatch_task", "ai_dispatch_task_with_skill", "ai_get_habits", "ai_get_personas", "ai_get_providers", "ai_get_routing_matrix", "ai_get_skills", "ai_save_persona", "ai_save_provider", "ai_save_routing_rule", "ai_save_skill", "ai_search_habits", "ai_toggle_habit_pin"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tauri_command_registry_build_script_and_acl_agree
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.79s
+
+error: test failed, to rerun pass `-p caf-core --test arch`
+FAILED: cargo test

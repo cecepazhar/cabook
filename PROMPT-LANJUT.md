@@ -15,6 +15,7 @@ First read, in this order: PROGRESS.md, docs/KEPUTUSAN.md, docs/HAMBATAN.md, the
 Work until phase 12 is finished. Do not stop after a phase, and do not end your turn to report progress. A blocker goes to docs/HAMBATAN.md (at most three attempts), then continue with other work. Stop only for the reasons in prompt-ultra.md section 4. Never claim something works without real command output saved under docs/bukti/.
 
 Known facts about this machine and repo:
+- Last gate run: clippy passed; cargo test failed only in caf-core test `arch` (tauri_command_registry_build_script_and_acl_agree): the ai_* commands of mod-ai-advanced are still registered or listed in the build script/ACL but have no policy entry now that the feature is off. 92 Rust tests had passed before it stopped; later tests have not run.
 - State at hand-over: phase 0 gate not yet green. Run scripts/ci-local.ps1 first. crates/edition-format and crates/planner-engine are written and their tests passed; phase 1.5 (keygen) and the gate evidence for phases 1 and 2 are still missing.
 - crates/caf-core/src/cabook/ (mod.rs, store.rs) is written but NOT registered in lib.rs, never compiled, and mod.rs declares a `page` module that does not exist yet. caf-core will need edition-format and planner-engine as dependencies.
 - The data folder variable is CABOOK_DATA_DIR (not CAF_DATA_DIR). Every test must set it to a temporary folder. Never touch %APPDATA%\com.fathforce.cabook.
