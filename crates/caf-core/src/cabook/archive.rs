@@ -30,6 +30,8 @@ const WEEK_MS: i64 = 7 * 24 * 3600 * 1000;
 const REMIND_MS: i64 = 30 * 24 * 3600 * 1000;
 /// Settings of this installation in `app_kv`; a backup neither carries nor replaces them.
 const LOCAL_KEYS: &str = "cabook.backup.";
+/// The AI key and settings of this computer stay here too.
+const AI_KEYS: &str = "cabook.ai.";
 
 #[derive(Debug, Serialize, Deserialize)]
 struct Manifest {
@@ -91,7 +93,7 @@ fn dump(conn: &Connection, now_ms: i64) -> Result<BackupPayload, CafError> {
         table.rows.retain(|row| {
             !row.first()
                 .and_then(serde_json::Value::as_str)
-                .is_some_and(|k| k.starts_with(LOCAL_KEYS))
+                .is_some_and(|k| k.starts_with(LOCAL_KEYS) || k.starts_with(AI_KEYS))
         });
     }
     Ok(BackupPayload {
@@ -255,7 +257,7 @@ fn replace_tables(conn: &mut Connection, tables: &[TableDump]) -> Result<(), Caf
         .filter(|n| !LOCAL_TABLES.contains(&n.as_str()))
     {
         let keep = if name == "app_kv" {
-            format!(" WHERE key NOT LIKE '{LOCAL_KEYS}%'")
+            format!(" WHERE key NOT LIKE '{LOCAL_KEYS}%' AND key NOT LIKE '{AI_KEYS}%'")
         } else {
             String::new()
         };

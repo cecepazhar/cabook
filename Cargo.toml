@@ -9,6 +9,7 @@ members = [
     "crates/edition-format",
     "crates/planner-engine",
     "crates/license-v2",
+    "crates/hana-core",
     "tools/edition-cli",
 ]
 

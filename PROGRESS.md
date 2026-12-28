@@ -119,12 +119,12 @@ Sumber tugas: `task.md` di folder catatan. Keputusan: `docs/KEPUTUSAN.md`. Statu
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 10.1 | TODO | hana-core: local parser, proposals, confirmation, undo, expiry. |  |
-| 10.2 | TODO | Bridge built from edition data. Blocks with ai: none are invisible to it. |  |
-| 10.3 | TODO | Memory with its page. |  |
-| 10.4 | TODO | hana-ui: widget, confirmation card, sprite player, badge fallback, reduced motion. |  |
-| 10.5 | TODO | AI layer: settings, providers, name masking, payload preview, consent, strict JSON parsing |  |
-| 10.6 | TODO | Prove reuse: a tiny demo page in packages/hana-ui with a fake bridge, no CABook import. |  |
+| 10.1 | DONE | hana-core: local parser, proposals, confirmation, undo, expiry. | 38/38 kasus tanpa jaringan; docs/bukti/fase-10/kasus-hana.log, uji-rust.log |
+| 10.2 | DONE | Bridge built from edition data. Blocks with ai: none are invisible to it. | crates/caf-core/tests/cabook_hana_app.rs |
+| 10.3 | DONE | Memory with its page. | gate10-ui.log, 03-ingatan.png |
+| 10.4 | DONE | hana-ui: widget, confirmation card, sprite player, badge fallback, reduced motion. | gate10-ui.log, 01-usulan.png, 02-tersimpan.png. Belum ada aset sprite, jadi lencana H |
+| 10.5 | DONE | AI layer: settings, providers, name masking, payload preview, consent, strict JSON parsing | Penyedia tiruan lulus; kiriman-ai.json tanpa nama. Model asli BELUM DIVERIFIKASI (tidak ada kunci) |
+| 10.6 | DONE | Prove reuse: a tiny demo page in packages/hana-ui with a fake bridge, no CABook import. | npm --prefix frontend run hana-demo (vite build berhasil) |
 
 ## Fase 11: Three more editions
 
@@ -148,4 +148,4 @@ Lihat `PROMPT-LANJUT.md`.
 
 ## Gerbang
 
-Gerbang 0 sampai 4 dan 6 sampai 9 lulus (bukti di `docs/bukti/`, tidak ikut git). Gerbang 5 lulus untuk edisi contoh; halaman Ramadan diperiksa di fase 8.
+Gerbang 0 sampai 4 dan 6 sampai 10 lulus (bukti di `docs/bukti/`, tidak ikut git). Gerbang 5 lulus untuk edisi contoh; halaman Ramadan diperiksa di fase 8.

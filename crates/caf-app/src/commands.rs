@@ -98,6 +98,13 @@ pub async fn cabook_library(
     run_guarded("cabook_library", move || cabook::session::library(&request)).await
 }
 
+#[tauri::command]
+pub async fn cabook_hana(
+    request: cabook::hana::HanaRequest,
+) -> Result<serde_json::Value, CafError> {
+    run_guarded("cabook_hana", move || cabook::session::hana(&request)).await
+}
+
 /// Raw bytes, so a large file is never turned into a JSON array.
 #[tauri::command]
 pub async fn cabook_pdf_chunk(

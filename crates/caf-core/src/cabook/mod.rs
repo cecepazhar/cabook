@@ -5,6 +5,8 @@ pub mod archive;
 pub mod catalog;
 pub mod data;
 pub mod export;
+pub mod hana;
+pub mod hana_bridge;
 pub mod library;
 pub mod license;
 pub mod lock;

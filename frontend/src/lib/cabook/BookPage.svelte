@@ -48,6 +48,13 @@
     void refresh();
   });
 
+  // Hana wrote something: show it.
+  $effect(() => {
+    const changed = () => void refresh();
+    window.addEventListener('cabook:changed', changed);
+    return () => window.removeEventListener('cabook:changed', changed);
+  });
+
   const saving = saveState();
 
   onMount(() => {

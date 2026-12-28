@@ -35,7 +35,7 @@
     setFeatureFlag,
     type FeatureToggleItem,
   } from "$lib/api/features";
-  import AiSettingsForm from "$lib/components/AiSettingsForm.svelte";
+  import HanaSettings from "$lib/cabook/HanaSettings.svelte";
   import ProfileAvatar from "$lib/components/ProfileAvatar.svelte";
   import AvatarPicker from "$lib/components/AvatarPicker.svelte";
   import { showToast, confirmModal } from "$lib/stores/uiNotifications.svelte";
@@ -1190,14 +1190,8 @@
       {/if}
     </div>
   {:else if activeTab === "ai"}
-    <div class="{CARD} space-y-4">
-      <div>
-        <h2 class="text-lg font-semibold text-[var(--ca-text-primary)]">
-          {t("settings.ai.title")}
-        </h2>
-        <p class="{MUTED} text-sm">{t("settings.ai.subtitle")}</p>
-      </div>
-      <AiSettingsForm />
+    <div class="{CARD}">
+      <HanaSettings />
     </div>
   {:else if activeTab === "subscription"}
     <div class="{CARD} space-y-6">

@@ -72,6 +72,7 @@
     "allow-cabook-backup",
     "allow-cabook-lock",
     "allow-cabook-library",
+    "allow-cabook-hana",
     "allow-cabook-pdf-chunk",
     "allow-cabook-cacalm",
     "allow-cabook-recover",

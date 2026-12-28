@@ -1,0 +1,12 @@
+[package]
+name = "hana-core"
+description = "Hana: a local command parser, proposals with confirmation and undo, and a guarded AI layer."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+serde = { workspace = true }
+serde_json = { workspace = true }

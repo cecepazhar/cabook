@@ -81,6 +81,12 @@ pub const COMMAND_POLICIES: &[CommandPolicy] = &[
         module: None,
     },
     CommandPolicy {
+        name: "cabook_hana",
+        policy: Policy::Session,
+        returns_list: false,
+        module: None,
+    },
+    CommandPolicy {
         name: "cabook_pdf_chunk",
         policy: Policy::Session,
         returns_list: false,

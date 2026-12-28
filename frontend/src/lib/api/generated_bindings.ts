@@ -98,6 +98,10 @@ export async function invoke_cabookLibrary(request: any): Promise<any> {
   return invoke('cabook_library', { request: request });
 }
 
+export async function invoke_cabookHana(request: any): Promise<any> {
+  return invoke('cabook_hana', { request: request });
+}
+
 export async function invoke_cabookPdfChunk(id: string, offset: number, length: number): Promise<any> {
   return invoke('cabook_pdf_chunk', { id: id, offset: offset, length: length });
 }

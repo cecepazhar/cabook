@@ -65,3 +65,12 @@ Tidak dilakukan: deploy, rilis, tag, belanja, kirim pesan, ubah `caframework` da
 - "Hapus dari daftar" tidak menghapus salinan PDF maupun catatan; menambahkan berkas yang sama mengembalikannya.
 - CACalm memakai jalur tombol media yang sudah ada. Skema didaftarkan lewat konfigurasi bundler dan manifest MSIX tanpa tauri-plugin-deep-link; argumen dicocokkan persis.
 - CACalm 1.1.15 di branch feat/remote-control belum pernah dibangun menjadi installer. Bagian frontend-nya BELUM DIVERIFIKASI (tanpa node_modules di worktree).
+
+## Hana (fase 10)
+
+- Tombol "Hana AI" dan panel obrolan bawaan kerangka dihapus, begitu juga formulir AI-nya di Pengaturan; digantikan widget dan halaman "Yang Hana ingat".
+- Kalimat tanpa AI hanya Bahasa Indonesia. Bila ragu, Hana menjawab tidak paham, bukan menebak.
+- Bila sebuah blok per orang dan bukunya hanya punya satu orang, orang itu dipakai tanpa bertanya.
+- Penyedia "komputer ini" (localhost) tidak meminta persetujuan kirim; penyedia internet meminta sekali per alamat. Kunci API tidak ikut cadangan dan dihapus bila alamatnya diganti.
+- Jumlah centang untuk beberapa orang dijumlahkan dan ditulis "(dijumlahkan)".
+- Langkah "batalkan" hanya berlaku selama aplikasi terbuka, paling lama satu jam.

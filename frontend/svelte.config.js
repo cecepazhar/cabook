@@ -9,6 +9,7 @@ import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 const config = {
   preprocess: vitePreprocess(),
   kit: {
+    alias: { "@cecepazhar/hana-ui": "../packages/hana-ui/src" },
     adapter: adapter({
       fallback: "index.html",
     }),

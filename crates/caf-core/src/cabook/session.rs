@@ -62,6 +62,10 @@ pub enum LibraryRequest {
     },
 }
 
+pub fn hana(request: &super::hana::HanaRequest) -> Result<Value, CafError> {
+    with_app(|conn, app| super::hana::handle(conn, app, request))
+}
+
 /// Debug builds only: tests set the clock. A release build always uses the real one.
 fn local_now() -> chrono::NaiveDateTime {
     #[cfg(debug_assertions)]

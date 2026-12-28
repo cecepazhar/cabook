@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-cabook-hana"
+description = "Enables the cabook_hana command without any pre-configured scope."
+commands.allow = ["cabook_hana"]
+
+[[permission]]
+identifier = "deny-cabook-hana"
+description = "Denies the cabook_hana command without any pre-configured scope."
+commands.deny = ["cabook_hana"]

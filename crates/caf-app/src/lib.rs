@@ -146,6 +146,7 @@ pub fn run_with_start(start: std::time::Instant) {
             commands::cabook_lock,
             commands::cabook_recover,
             commands::cabook_library,
+            commands::cabook_hana,
             commands::cabook_pdf_chunk,
             commands::cabook_cacalm,
             commands::window_minimize,

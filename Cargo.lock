@@ -647,6 +647,7 @@ dependencies = [
  "directories",
  "ed25519-dalek 2.2.0",
  "edition-format",
+ "hana-core",
  "hex",
  "hkdf",
  "hmac 0.12.1",
@@ -2208,6 +2209,15 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "hana-core"
+version = "0.1.1-dev"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
