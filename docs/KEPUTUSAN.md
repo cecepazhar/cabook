@@ -52,3 +52,8 @@ Tidak dilakukan: deploy, rilis, tag, belanja, kirim pesan, ubah `caframework` da
 - Cadangan mingguan menyimpan kunci turunan (bukan kata sandi) di dalam basis data terenkripsi.
 - Tab "Cadangkan & Pulihkan" bawaan kerangka diganti dengan milik CABook.
 - Uji gerbang 7 memakai empat buku dengan kunci edisi berbeda di inti; uji dengan empat edisi asli menunggu fase 11. Dialog pilih berkas tidak diklik otomatis, perintah di baliknya yang dipanggil.
+
+## Koreksi awal bulan hijriah (fase 8)
+
+- Bila awal bulan digeser dan panjang bulan itu menjadi 28 atau 31 hari, bulan-bulan perkiraan sesudahnya ikut bergeser sehari sampai panjangnya 29 atau 30. Tanpa ini, Ramadan 1448 tidak bisa dikoreksi ke arah mana pun. Bulan sebelumnya tetap tidak boleh berubah panjang di luar 29 atau 30. Tidak ada vektor uji yang diubah.
+- Akibatnya 1 Syawal dan bulan sesudahnya bisa ikut bergeser sehari. Isian tidak pindah karena memakai kunci hijriah. Pemilik perlu memastikan perilaku ini sesuai maunya.

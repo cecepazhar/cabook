@@ -98,12 +98,12 @@ Sumber tugas: `task.md` di folder catatan. Keputusan: `docs/KEPUTUSAN.md`. Statu
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 8.1 | TODO | Fresh install, preview, activate with a test-signed token, add six people. |  |
-| 8.2 | TODO | Fill 30 days through the UI or an automated UI script for all members. Compare the recap w |  |
-| 8.3 | TODO | Do every item in "Uji penerimaan" of edisi/ramadan/RANCANGAN.md. |  |
-| 8.4 | TODO | Clock tests: a day before Ramadan, evening before day 1, day 12, day 30 in a 29-day month, |  |
-| 8.5 | TODO | Content still draft does not appear anywhere, including search and print. |  |
-| 8.6 | TODO | Offline for the whole run after activation. |  |
+| 8.1 | DONE | Fresh install, preview, activate with a test-signed token, add six people. | build debug dengan token uji, bukti/fase-8/; build rilis diulang di fase 12 |
+| 8.2 | DONE | Fill 30 days through the UI or an automated UI script for all members. Compare the recap w | build debug dengan token uji, bukti/fase-8/; build rilis diulang di fase 12 |
+| 8.3 | DONE | Do every item in "Uji penerimaan" of edisi/ramadan/RANCANGAN.md. | build debug dengan token uji, bukti/fase-8/; build rilis diulang di fase 12 |
+| 8.4 | DONE | Clock tests: a day before Ramadan, evening before day 1, day 12, day 30 in a 29-day month, | build debug dengan token uji, bukti/fase-8/; build rilis diulang di fase 12 |
+| 8.5 | DONE | Content still draft does not appear anywhere, including search and print. | build debug dengan token uji, bukti/fase-8/; build rilis diulang di fase 12 |
+| 8.6 | DONE | Offline for the whole run after activation. | build debug dengan token uji, bukti/fase-8/; build rilis diulang di fase 12 |
 
 ## Fase 9: PDF reader and CACalm
 
@@ -148,4 +148,4 @@ Lihat `PROMPT-LANJUT.md`.
 
 ## Gerbang
 
-Gerbang 0 sampai 4, 6, dan 7 lulus (bukti di `docs/bukti/`, tidak ikut git). Gerbang 5 lulus untuk edisi contoh; halaman Ramadan diperiksa di fase 8.
+Gerbang 0 sampai 4 dan 6 sampai 8 lulus (bukti di `docs/bukti/`, tidak ikut git). Gerbang 5 lulus untuk edisi contoh; halaman Ramadan diperiksa di fase 8.
