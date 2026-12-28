@@ -179,7 +179,54 @@ const COMMANDS: &[&str] = &[
     "set_feature_flag",
 ];
 
+/// A release must carry the production licence key, never a test one. `CABOOK_TEST_BUILD=1`
+/// allows a release-mode build for local testing, which must not be shipped.
+fn check_licence_keys() {
+    for name in [
+        "CA_LICENSE_PUBKEY_V1",
+        "CA_LICENSE_PUBKEY_V2",
+        "CABOOK_TEST_BUILD",
+        "PROFILE",
+    ] {
+        println!("cargo:rerun-if-env-changed={name}");
+    }
+    let release = std::env::var("PROFILE").is_ok_and(|p| p == "release");
+    if !release {
+        return;
+    }
+    if std::env::var("CABOOK_TEST_BUILD").is_ok_and(|v| v == "1") {
+        println!("cargo:warning=TEST BUILD: it may trust a test licence key. Do not ship it.");
+        return;
+    }
+    println!("cargo:rerun-if-changed=../../tests/vectors/kasus-lisensi.json");
+    println!("cargo:rerun-if-changed=../../tests-ui/test-public-key.txt");
+    let test_keys = [
+        include_str!("../../tests/vectors/kasus-lisensi.json"),
+        include_str!("../../tests-ui/test-public-key.txt"),
+    ]
+    .concat()
+    .to_lowercase();
+    let mut production = 0;
+    for name in ["CA_LICENSE_PUBKEY_V1", "CA_LICENSE_PUBKEY_V2"] {
+        let Ok(key) = std::env::var(name) else {
+            continue;
+        };
+        let key = key.to_lowercase();
+        assert!(
+            key.len() == 64 && key.chars().all(|c| c.is_ascii_hexdigit()),
+            "{name} is not a 64 character hex public key"
+        );
+        assert!(!test_keys.contains(&key), "{name} is a test key");
+        production += 1;
+    }
+    assert!(
+        production > 0,
+        "a release needs CA_LICENSE_PUBKEY_V1, the production licence public key"
+    );
+}
+
 fn main() {
+    check_licence_keys();
     println!("cargo:rerun-if-changed=icons/icon.ico");
     println!("cargo:rerun-if-changed=tauri.conf.json");
     tauri_build::try_build(

@@ -21,6 +21,7 @@
 )]
 
 mod commands;
+mod jobs;
 mod print;
 mod splash;
 mod window;
@@ -76,6 +77,7 @@ pub fn run_with_start(start: std::time::Instant) {
             // Splash dulu (muncul lebih cepat), lalu jendela utama yang tersembunyi sampai siap.
             let splash_window = splash::create(app);
             window::create_main_window(app, splash_window)?;
+            jobs::start();
 
             #[cfg(desktop)]
             app.handle()
