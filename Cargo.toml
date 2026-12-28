@@ -8,6 +8,7 @@ members = [
     "crates/caf-template",
     "crates/edition-format",
     "crates/planner-engine",
+    "crates/license-v2",
     "tools/edition-cli",
 ]
 

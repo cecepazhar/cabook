@@ -645,18 +645,22 @@ dependencies = [
  "chrono",
  "directories",
  "ed25519-dalek 2.2.0",
+ "edition-format",
  "hex",
  "hkdf",
  "hmac 0.12.1",
+ "license-v2",
  "machine-uid",
  "md-5",
  "notify",
  "once_cell",
  "parking_lot",
+ "planner-engine",
  "proptest",
  "rand 0.8.8",
  "regex",
  "rusqlite",
+ "rust_decimal",
  "secrecy",
  "serde",
  "serde_json",
@@ -2944,6 +2948,18 @@ dependencies = [
  "openssl-sys",
  "pkg-config",
  "vcpkg",
+]
+
+[[package]]
+name = "license-v2"
+version = "0.1.1-dev"
+dependencies = [
+ "base64 0.22.1",
+ "ed25519-dalek 2.2.0",
+ "proptest",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
 ]
 
 [[package]]
