@@ -297,7 +297,13 @@ impl Client<'_> {
         let Reply::Server { status, body } = post(self.server, "verify", &body) else {
             return Ok(());
         };
-        if status == 200 && succeeded(&body) {
+        // A good answer may still say that the licence is over, or no longer on this computer.
+        let ended = ["valid", "device_registered"]
+            .iter()
+            .any(|k| find(&body, k).and_then(Value::as_bool) == Some(false));
+        if status == 200 && succeeded(&body) && ended {
+            drop_token(conn, license_key)?;
+        } else if status == 200 && succeeded(&body) {
             // A bad token in a good answer leaves the old one in place.
             let _ = store_token(conn, self.keys, self.device, license_key, &body, self.now);
         } else if matches!(status, 400 | 403 | 404 | 410) && !succeeded(&body) {

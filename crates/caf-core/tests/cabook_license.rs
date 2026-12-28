@@ -160,6 +160,17 @@ fn activation_refresh_and_every_refusal() {
         assert!(tokens(&conn).unwrap().is_empty(), "{code}");
     }
 
+    // GCC answers 200 for a revoked licence or an unbound device, and says so in the data.
+    for field in ["valid", "device_registered"] {
+        answer(&next, 200, &token(DEVICE));
+        activate();
+        let mut data = json!({"valid": true, "device_registered": true, "signed_token": null});
+        data[field] = json!(false);
+        answer(&next, 200, &json!({"success": true, "data": data}));
+        client.refresh(&conn, true).unwrap();
+        assert!(tokens(&conn).unwrap().is_empty(), "{field}");
+    }
+
     let date = "2027-12-28T00:00:00Z";
     answer(
         &next,
