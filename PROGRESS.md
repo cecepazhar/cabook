@@ -1,21 +1,151 @@
 # PROGRESS
 
-Sumber tugas: `C:\Notes\notes\4 - Product\9 CABook\task.md`. Keputusan: `docs/KEPUTUSAN.md`.
+Sumber tugas: `task.md` di folder catatan. Keputusan: `docs/KEPUTUSAN.md`. Status: TODO, DOING, DONE, BLOCKED, UNVERIFIED.
 
-| Task | Status | Bukti / catatan |
-|---|---|---|
-| 0.1 Arsip kode lama | DONE | branch `arsip/v0.1.1` ada di remote, SHA 2dfd291 |
-| 0.2 Cek basis framework | DONE | `docs/bukti/fase-0/0.2-rust.log`, `0.2-frontend.log` (231 tes Rust, 51 tes frontend) |
-| 0.3 Build CAUI | DONE | `0.3-caui.log`; lihat `docs/HAMBATAN.md` |
-| 0.4 Generate | DONE | `0.4-generate.log` |
-| 0.5 Bersihkan | DOING | template dibuang, tema, ikon, fitur default, guard, tes menu. Frontend: check 0 error, 44 tes lulus (belum disimpan ke log). Sisi Rust BELUM DIVERIFIKASI |
-| 0.6 Empat rute kosong | DOING | rute ada; aplikasi belum pernah dijalankan |
-| 0.7 ci-local.ps1 | DOING | skrip ditulis, BELUM DIVERIFIKASI; workflow GitHub belum disesuaikan |
-| 0.8 Vektor dan edisi contoh | DONE | `tests/vectors`, `skema`, `data`, `editions/contoh` (lulus validator Python) |
-| Gerbang 0 | TODO | belum boleh push ke `main` |
-| Fase 1 sampai 12 | TODO | |
+## Fase 0: Foundation
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+| 0.1 | DONE | Preserve the old code. | branch arsip/v0.1.1 ada di remote |
+| 0.2 | DONE | Re-check the base. |  |
+| 0.3 | DONE | Build CAUI |  |
+| 0.4 | DONE | Generate. |  |
+| 0.5 | DOING | Clean up. | sisi Rust sedang diverifikasi gerbang |
+| 0.6 | DOING | Empty routes | rute ada, aplikasi belum dijalankan |
+| 0.7 | DOING | scripts/ci-local.ps1 | ci-local.ps1 sedang dijalankan |
+| 0.8 | DONE | Vectors. |  |
+
+## Fase 1: `edition-format`
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+| 1.1 | DONE | Types with deny_unknown_fields, equal to the schemas. | tes lulus lokal; bukti gerbang belum disimpan |
+| 1.2 | DONE | Semantic checks, all errors at once with file and path. Port every rule of alat/validasi_e | tes lulus lokal; bukti gerbang belum disimpan |
+| 1.3 | DONE | Formula parser shared with phase 2. | tes lulus lokal; bukti gerbang belum disimpan |
+| 1.4 | DONE | Pack, sign, verify, and all reading rules of the format document, section 3. | tes lulus lokal; bukti gerbang belum disimpan |
+| 1.5 | DOING | edition-cli: keygen, validate, pack, verify. Keys go to %USERPROFILE%\.cabook-keys\, never | CLI jadi, kunci paket belum dibuat |
+| 1.6 | DONE | Tests: the five editions pass. At least 25 broken inputs fail, including the 18 kinds in p | tes lulus lokal; bukti gerbang belum disimpan |
+
+## Fase 2: `planner-engine`
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+| 2.1 | DONE | Period keys: parse, format, span, containment, widening, previous and next, list for a boo | tes lulus lokal; bukti gerbang belum disimpan |
+| 2.2 | DONE | Hijri: month table, overrides, validation of 29 or 30 days, conversion both ways. | tes lulus lokal; bukti gerbang belum disimpan |
+| 2.3 | DONE | Decimal formulas. | tes lulus lokal; bukti gerbang belum disimpan |
+| 2.4 | DONE | Aggregates in the format document, section 9. | tes lulus lokal; bukti gerbang belum disimpan |
+| 2.5 | DONE | Availability (day, eve, anytime) with an injectable clock. | tes lulus lokal; bukti gerbang belum disimpan |
+| 2.6 | DONE | Lint against f32 and f64. No panic on any input. | tes lulus lokal; bukti gerbang belum disimpan |
+
+## Fase 3: Data layer
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+| 3.1 | DOING | Migration 1001 from data/1001_cabook_core.sql through run_product_migrations. Add indexes  | ditulis, belum dikompilasi |
+| 3.2 | DOING | Repositories. Every write: row plus sync.rs in one transaction. | ditulis, belum dikompilasi |
+| 3.3 | DOING | set_entry checks: licence gate (a trait, real in phase 6), valid address, value type, limi | ditulis, belum dikompilasi |
+| 3.4 | TODO | get_page: values, records, and computed results in one call. |  |
+| 3.5 | DOING | People, custom items, custom fields, Hijri overrides. | ditulis, belum dikompilasi |
+| 3.6 | TODO | Pack updates: added item, renamed label, removed item with data. User additions and data s |  |
+| 3.7 | TODO | Commands, policies, generated bindings. |  |
+| 3.8 | TODO | Demo mode reads sample.json in memory. No path from demo mode writes to the database. |  |
+
+## Fase 4: Shelf, Today, pages
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+| 4.1 | TODO | One component per block type, driven only by data. **No edition key may appear in frontend |  |
+| 4.2 | TODO | Autosave: 500 ms debounce, flush on blur, navigation, and window close. Visible failure st |  |
+| 4.3 | TODO | Period picker, shortcuts, selector for people. |  |
+| 4.4 | TODO | Multi-state checks, future dates disabled. |  |
+| 4.5 | TODO | Add, rename, reorder, hide items; add fields. |  |
+| 4.6 | TODO | Shelf with owned, preview, and read-only states; empty book creation. |  |
+| 4.7 | TODO | Today page across books. Ramadan card outside Ramadan. |  |
+| 4.8 | TODO | Hijri confirmation flow and settings. |  |
+| 4.9 | TODO | Reading blocks: approved content only. Arabic font bundled with its licence file. |  |
+| 4.10 | TODO | First-run flow, all states from ux.md section 7, Indonesian and English. |  |
+
+## Fase 5: Print and export
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+| 5.1 | TODO | Route /cetak: print stylesheet, repeated table headers, no split rows, header, footer, pag |  |
+| 5.2 | TODO | PrintToPdf through WebView2, plus the system print dialog. |  |
+| 5.3 | TODO | Scope: page, section, period. Papers A4, A5, B5. Watermark "Contoh" in demo mode. |  |
+| 5.4 | TODO | CSV and XLSX export of tables through the framework data module. |  |
+
+## Fase 6: Licence
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+| 6.1 | TODO | Crate license-v2: pure verification, exactly the rules in lisensi-gcc.md section 3. |  |
+| 6.2 | TODO | Client: activate, verify, transfer, refresh job. A network failure changes nothing. A revo |  |
+| 6.3 | TODO | Gate in core on every write command. Read, print, export, backup always work. |  |
+| 6.4 | TODO | UI: enter key, bundle, transfer with next date, all messages. |  |
+| 6.5 | TODO | The build fails if a release contains the test public key, or no production key. |  |
+| 6.6 | TODO | GCC branch feat/cabook-license in C:\Product\gcc if the owner allowed it: section 4 of lis |  |
+
+## Fase 7: Backup and lock
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+| 7.1 | TODO | .cabook = ZIP with manifest.json (kind: "backup", versions, SHA-256), vault.cafbak, option |  |
+| 7.2 | TODO | Restore: verify everything first, make a safety copy of the current data, replace all or n |  |
+| 7.3 | TODO | Weekly job, retention of 8 files, never deletes foreign files, reminder after 30 days. |  |
+| 7.4 | TODO | App lock: password, 24-word recovery code that must be confirmed, device secret file remov |  |
+
+## Fase 8: Ramadan release gate
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+| 8.1 | TODO | Fresh install, preview, activate with a test-signed token, add six people. |  |
+| 8.2 | TODO | Fill 30 days through the UI or an automated UI script for all members. Compare the recap w |  |
+| 8.3 | TODO | Do every item in "Uji penerimaan" of edisi/ramadan/RANCANGAN.md. |  |
+| 8.4 | TODO | Clock tests: a day before Ramadan, evening before day 1, day 12, day 30 in a 29-day month, |  |
+| 8.5 | TODO | Content still draft does not appear anywhere, including search and print. |  |
+| 8.6 | TODO | Offline for the whole run after activation. |  |
+
+## Fase 9: PDF reader and CACalm
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+| 9.1 | TODO | Import by copy, SHA-256 deduplication, library list, remove. |  |
+| 9.2 | TODO | PDF.js with ranged reads through IPC. Resume, zoom, outline, search, two-page view. |  |
+| 9.3 | TODO | Bookmarks, highlights (5 colours, PDF coordinates), notes, notes panel, export to Markdown |  |
+| 9.4 | TODO | Encrypted PDFs, scanned PDFs, broken PDFs, 1,000-page PDFs. |  |
+| 9.5 | TODO | CACalm branch feat/remote-control as in integrasi-cacalm.md, if allowed. CABook side alway |  |
+
+## Fase 10: Hana
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+| 10.1 | TODO | hana-core: local parser, proposals, confirmation, undo, expiry. |  |
+| 10.2 | TODO | Bridge built from edition data. Blocks with ai: none are invisible to it. |  |
+| 10.3 | TODO | Memory with its page. |  |
+| 10.4 | TODO | hana-ui: widget, confirmation card, sprite player, badge fallback, reduced motion. |  |
+| 10.5 | TODO | AI layer: settings, providers, name masking, payload preview, consent, strict JSON parsing |  |
+| 10.6 | TODO | Prove reuse: a tiny demo page in packages/hana-ui with a fake bridge, no CABook import. |  |
+
+## Fase 11: Three more editions
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+
+## Fase 12: Release and self-audit
+
+| Task | Status | Uraian | Catatan |
+|---|---|---|---|
+| 12.1 | TODO | NSIS installer, Indonesian and English, per user, with editions as signed resources. Unins |  |
+| 12.2 | TODO | Install on a clean Windows user profile. Update from a previous build keeps data. Measure  |  |
+| 12.3 | TODO | Search for leftovers: TODO, unimplemented, todo!, skipped tests, hard-coded results, "unde |  |
+| 12.4 | TODO | Fresh clone in a temporary folder: run all gates again. |  |
+| 12.5 | TODO | Table of F-01 to F-13 and K-01 to K-22: status, evidence path, or gap. |  |
+| 12.6 | TODO | docs/LAPORAN-AKHIR.md. |  |
 
 ## Lanjutkan dari sini
-1. Jalankan `scripts/ci-local.ps1`, perbaiki sampai keluar 0.
-2. Sesuaikan `.github/workflows`, jalankan aplikasi di Windows, cek database terenkripsi (gerbang 0), lalu push `main`.
-3. Hapus folder sementara `C:\Product\_cabtmp-caframework` dan `C:\Product\_cabtmp-gen`.
+
+Lihat `PROMPT-LANJUT.md`.
+
+## Gerbang
+
+Belum ada gerbang yang lulus. `main` di remote belum berubah.

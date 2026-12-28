@@ -233,24 +233,23 @@ pub fn is_module_compiled(key: &str) -> bool {
 
 /// Check if the feature is licensed (entitlements check).
 pub fn is_module_licensed(key: &str) -> bool {
-    if let Some(def) = get_feature_definition(key) {
-        if def.pro_gated {
-            #[cfg(feature = "mod-pro")]
-            {
-                crate::pro::get_pro_status()
-                    .map(|s| s.is_pro)
-                    .unwrap_or(false)
-            }
-            #[cfg(not(feature = "mod-pro"))]
-            {
-                false
-            }
-        } else {
-            true
-        }
-    } else {
-        true
+    match get_feature_definition(key) {
+        Some(def) if def.pro_gated => pro_active(),
+        _ => true,
     }
+}
+
+#[cfg(feature = "mod-pro")]
+fn pro_active() -> bool {
+    crate::pro::get_pro_status()
+        .map(|s| s.is_pro)
+        .unwrap_or(false)
+}
+
+/// Without the framework Pro client nothing gated by it is unlocked.
+#[cfg(not(feature = "mod-pro"))]
+fn pro_active() -> bool {
+    false
 }
 
 /// Seeds feature definitions into `feature_flags` table if not present.

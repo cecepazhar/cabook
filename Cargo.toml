@@ -6,6 +6,9 @@ members = [
     "crates/caf-app",
     "crates/caf-xtask",
     "crates/caf-template",
+    "crates/edition-format",
+    "crates/planner-engine",
+    "tools/edition-cli",
 ]
 
 [workspace.package]

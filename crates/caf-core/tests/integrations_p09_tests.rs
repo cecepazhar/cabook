@@ -1,3 +1,4 @@
+#![cfg(feature = "mod-integrations")]
 //! Comprehensive test suite for P09 (HTTP, integrations, outbox, secrets, redaction, GCC adapter).
 
 use axum::{

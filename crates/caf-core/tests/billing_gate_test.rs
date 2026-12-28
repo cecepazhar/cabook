@@ -1,3 +1,4 @@
+#![cfg(feature = "mod-pro")]
 use base64::Engine;
 use caf_core::billing::gate::require_pro;
 use caf_core::billing::store;

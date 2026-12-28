@@ -516,9 +516,16 @@ fn check_genericity(
             || unix_rel.contains("lib/blocks/")
             || unix_rel.contains("lib/i18n/locales/")
             || unix_rel.contains("lib/generated/")
-            || ["editions/", "tests/", "docs/", "data/", "tools/", "packages/"]
-                .iter()
-                .any(|p| unix_rel.starts_with(p));
+            || [
+                "editions/",
+                "tests/",
+                "docs/",
+                "data/",
+                "tools/",
+                "packages/",
+            ]
+            .iter()
+            .any(|p| unix_rel.starts_with(p));
         if is_product
             || rel.starts_with("Notes/")
             || rel.starts_with("crates/caf-xtask/src/guard.rs")

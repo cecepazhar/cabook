@@ -1,3 +1,4 @@
+#![cfg(feature = "mod-pro")]
 //! Comprehensive test suite for P11: Pro Licensing Client, Token Verification, and Core Gating (FR-8).
 //! Tests:
 //! - P11.1: Licensing commands against gcc-mock.
@@ -236,8 +237,7 @@ fn test_p11_2_token_verification_and_tamper_detection() {
     );
 
     // 3. Device ID or Product Code mismatch rejected
-    let verify_wrong_dev =
-        verify_and_parse_token(&valid_token, &pubkeys, "CABOOK", "wrong-device");
+    let verify_wrong_dev = verify_and_parse_token(&valid_token, &pubkeys, "CABOOK", "wrong-device");
     assert!(
         verify_wrong_dev.is_err(),
         "device mismatch must be rejected"

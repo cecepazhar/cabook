@@ -54,3 +54,6 @@ flatpak/tools/.venv
 .env.*
 *.key
 *.pem
+
+# Generated progress page
+docs/dashboard.html

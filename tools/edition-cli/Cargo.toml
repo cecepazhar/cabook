@@ -1,0 +1,12 @@
+[package]
+name = "edition-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+edition-format = { path = "../../crates/edition-format" }
+clap.workspace = true
+ed25519-dalek = "2"
+getrandom = "0.3"

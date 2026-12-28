@@ -18,3 +18,7 @@ Tidak dilakukan: deploy, rilis, tag, belanja, kirim pesan, ubah `caframework` da
 ## Pilihan tanpa bertanya
 - Dokumen internal framework (`IDEA.md`, `PRD_AUDIT.md`, `STATUS.md`, `.cabook.yaml`) tidak disalin ke repo publik CABook.
 - `app.toml` lolos `validate` tanpa perubahan.
+- Workflow macOS dan release otomatis dihapus: rilis 1.0 hanya Windows dan agent tidak merilis.
+- Variabel folder data untuk tes adalah `CABOOK_DATA_DIR` (generator mengganti awalan `CAF`).
+- `tests/vectors/kasus-ringkasan.json` di repo publik hanya berisi angka harapan dan kunci baris, mengikuti task 0.8. Isi edisi tidak disalin.
+- Tes framework untuk modul yang dimatikan (pro, integrations) diberi syarat fitur, tidak dihapus.

@@ -1,3 +1,4 @@
+#![cfg(feature = "mod-pro")]
 use base64::Engine;
 use caf_core::billing::client::{BillingConfig, GccBillingClient};
 use caf_core::billing::state::EffectiveTier;

@@ -1,3 +1,4 @@
+#![cfg(feature = "mod-pro")]
 use base64::Engine;
 use caf_core::billing::state::{EffectiveTier, compute_effective_state};
 use caf_core::billing::token::{EntitlementPayload, verify_and_parse_token};

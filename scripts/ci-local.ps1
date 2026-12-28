@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 $env:PATH = "C:\Strawberry\perl\bin;$env:PATH"
 $env:CI = 'true'
-$env:CAF_DATA_DIR = Join-Path ([IO.Path]::GetTempPath()) ("cabook-ci-" + [guid]::NewGuid())
+$env:CABOOK_DATA_DIR = Join-Path ([IO.Path]::GetTempPath()) ("cabook-ci-" + [guid]::NewGuid())
 function Invoke-Step([string]$Name, [scriptblock]$Block) {
   Write-Host ">>> $Name"
   & $Block

@@ -451,11 +451,5 @@ fn get_gcc_adapter() -> Result<crate::integrations::gcc::GccAdapter, CafError> {
     let device_id = crate::paths::device_id().unwrap_or_else(|_| "device-local".into());
     let host = crate::http::HttpClient::extract_host(&base_url)
         .unwrap_or_else(|_| "gcc.fathforce.com".into());
-    crate::integrations::gcc::GccAdapter::new(
-        &base_url,
-        "CABOOK",
-        "2.1.0",
-        &device_id,
-        vec![host],
-    )
+    crate::integrations::gcc::GccAdapter::new(&base_url, "CABOOK", "2.1.0", &device_id, vec![host])
 }
