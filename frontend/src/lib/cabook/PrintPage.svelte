@@ -145,13 +145,13 @@
         {/each}
       </tbody></table>
     {:else if block.type === 'goal'}
-      <p>{computed(block.progress ?? null, block.format ?? 'number')} / {computed(block.target ?? null, block.format ?? 'number')} {tx(block.unit)}</p>
+      <p>{computed(block.progress ?? null, block.format ?? 'number')} / {computed(block.target ?? null, block.format ?? 'number')} {block.format === 'money' ? '' : tx(block.unit)}</p>
     {:else if block.type === 'chart'}
       <table>
         <thead><tr><th></th>{#each block.series ?? [] as s, i (i)}<th scope="col">{tx(s.label)}{s.person ? ` · ${s.person}` : ''}</th>{/each}</tr></thead>
         <tbody>
           {#each block.series?.[0]?.points ?? [] as point, row (point.x.key)}
-            <tr><th scope="row">{bucketLabel(point.x)}</th>{#each block.series ?? [] as s, i (i)}<td>{computed(s.points[row]?.y ?? null, 'number')}</td>{/each}</tr>
+            <tr><th scope="row">{bucketLabel(point.x, block.x === 'record_date')}</th>{#each block.series ?? [] as s, i (i)}<td>{computed(s.points[row]?.y ?? null, 'number')}</td>{/each}</tr>
           {/each}
         </tbody>
       </table>

@@ -19,9 +19,16 @@ export async function launch(dir, env = {}, port = 9333) {
       WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}`,
       ...env
     },
-    stdio: 'ignore'
+    stdio: ['ignore', 'ignore', 'pipe']
   });
+  // An app that ends by itself must say so: its exit code and last messages.
+  let messages = '';
+  let stopping = false;
+  child.stderr.on('data', (chunk) => (messages = (messages + chunk).slice(-4000)));
   const exited = new Promise((resolve) => child.once('exit', resolve));
+  child.once('exit', (code, signal) => {
+    if (!stopping) console.log(`app ended on its own: code ${code}, signal ${signal}\n${messages}`);
+  });
   const app = await connect(port);
   // A locked app shows the password field instead of the pages.
   await app.waitFor('document.querySelector("main, #master-password")');
@@ -67,6 +74,7 @@ export async function launch(dir, env = {}, port = 9333) {
     label: (selector) => app.run(`${found(selector)}?.getAttribute('aria-label') ?? null`),
     text: () => app.run('document.querySelector("main").innerText'),
     async stop() {
+      stopping = true;
       app.close();
       child.kill();
       await exited;

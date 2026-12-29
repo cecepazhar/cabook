@@ -74,3 +74,11 @@ Tidak dilakukan: deploy, rilis, tag, belanja, kirim pesan, ubah `caframework` da
 - Penyedia "komputer ini" (localhost) tidak meminta persetujuan kirim; penyedia internet meminta sekali per alamat. Kunci API tidak ikut cadangan dan dihapus bila alamatnya diganti.
 - Jumlah centang untuk beberapa orang dijumlahkan dan ditulis "(dijumlahkan)".
 - Langkah "batalkan" hanya berlaku selama aplikasi terbuka, paling lama satu jam.
+
+## Tiga edisi lain (fase 11)
+
+- Putusan gerbang 11 (build debug, kunci lisensi uji): financial LULUS, agenda LULUS, anak LULUS, ramadan LULUS, bundel LULUS. Diulang pada build rilis di fase 12.
+- `show_if` pada kolom sekarang dipatuhi saat menghitung: nilai tetap disimpan, tetapi tidak ikut jumlah bila kolomnya tidak berlaku. Tampilan masih memperlihatkan kedua kolom bersyarat.
+- Grafik per tanggal catatan hanya memuat tanggal yang punya catatan (sebelumnya satu baris per hari selama 10 tahun; cetak Ukuran 204 halaman).
+- Satu kali jalan gate11 gagal karena jendela aplikasi tertutup saat uji 500 transaksi. Tidak ada catatan crash di Windows; sebabnya TIDAK DIKETAHUI. Jalan berikutnya lulus, dan uji sekarang mencatat bila aplikasi berhenti sendiri.
+- `tauri build` tidak membangun frontend; jalankan `npm --prefix frontend run build` sebelum membangun aplikasi.

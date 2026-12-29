@@ -734,7 +734,7 @@ impl<'a> View<'a> {
             Bucket::Year => Kind::Year,
             Bucket::Season => Kind::Season,
         };
-        let buckets: Vec<PeriodKey> = periods(self.edition, self.hijri, kind)
+        let mut buckets: Vec<PeriodKey> = periods(self.edition, self.hijri, kind)
             .into_iter()
             .filter(|p| page_kind == Kind::Book || scope.period.contains(p))
             .collect();
@@ -749,7 +749,14 @@ impl<'a> View<'a> {
                 }
             }
         }
-        let mut series = Vec::new();
+        // A chart by record date has a point only where something was recorded,
+        // never one for every day of the book.
+        if bucket == Bucket::RecordDate {
+            let recorded: std::collections::HashSet<PeriodKey> =
+                self.book.records.iter().map(|r| r.period).collect();
+            buckets.retain(|b| recorded.contains(b));
+        }
+        let mut series: Vec<(Json, Option<String>, Vec<Option<Json>>)> = Vec::new();
         for s in block.series.iter().flatten() {
             let people: Vec<Option<&PersonRow>> = if s.source.person == Some(PersonScope::Each) {
                 self.each_people(&s.source).into_iter().map(Some).collect()
@@ -763,7 +770,7 @@ impl<'a> View<'a> {
                 for v in source.vars.iter_mut().flat_map(|m| m.values_mut()) {
                     v.window = None;
                 }
-                let points: Vec<Json> = buckets
+                let values: Vec<Option<Json>> = buckets
                     .iter()
                     .map(|&b| {
                         let at = Scope {
@@ -771,18 +778,38 @@ impl<'a> View<'a> {
                             person: person.map_or(scope.person, |p| p.id.as_str()),
                             row: None,
                         };
-                        let y = self
-                            .book
+                        self.book
                             .source(&source, reference, at)
                             .as_ref()
-                            .map(json_value);
-                        json!({"x": period_json(self.hijri, b), "y": y})
+                            .map(json_value)
                     })
                     .collect();
-                series.push(json!({"label": s.label, "person": person.map(|p| p.name.clone()), "points": points}));
+                series.push((json!(s.label), person.map(|p| p.name.clone()), values));
             }
         }
         self.book.records = original;
+        // Other blocks may date their rows with the same field: drop empty dates.
+        let used: Vec<usize> = (0..buckets.len())
+            .filter(|&i| {
+                bucket != Bucket::RecordDate
+                    || series
+                        .iter()
+                        .any(|(_, _, ys)| ys.get(i).is_some_and(Option::is_some))
+            })
+            .collect();
+        let series: Vec<Json> = series
+            .into_iter()
+            .map(|(label, person, ys)| {
+                let points: Vec<Json> = used
+                    .iter()
+                    .filter_map(|&i| {
+                        let x = period_json(self.hijri, *buckets.get(i)?);
+                        Some(json!({"x": x, "y": ys.get(i)?}))
+                    })
+                    .collect();
+                json!({"label": label, "person": person, "points": points})
+            })
+            .collect();
         json!({"kind": block.chart_kind, "x": block.x, "series": series})
     }
 

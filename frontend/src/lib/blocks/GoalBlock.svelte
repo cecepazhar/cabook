@@ -11,7 +11,7 @@
 
 {#if target > 0}
   <div class="flex items-baseline justify-between text-sm tabular-nums">
-    <span>{formatValue(block.progress ?? '0', block.format)} / {formatValue(block.target, block.format)} {tx(block.unit)}</span>
+    <span>{formatValue(block.progress ?? '0', block.format)} / {formatValue(block.target, block.format)} {block.format === 'money' ? '' : tx(block.unit)}</span>
     <span class="font-semibold">{percent}%</span>
   </div>
   <div class="mt-1 h-3 overflow-hidden rounded-full bg-[var(--ca-border)]" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={percent} aria-label={tx(block.title)}>

@@ -130,6 +130,11 @@ Sumber tugas: `task.md` di folder catatan. Keputusan: `docs/KEPUTUSAN.md`. Statu
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
+| 11.1 | DONE | Uji penerimaan financial (termasuk 500 transaksi). | LULUS di aplikasi nyata; docs/bukti/fase-11/gate11.log |
+| 11.2 | DONE | Uji penerimaan agenda. | LULUS; gate11.log |
+| 11.3 | DONE | Uji penerimaan anak. | LULUS; gate11.log. Tidak ada penilaian tumbuh kembang |
+| 11.4 | DONE | Periksa PDF tiap halaman, navigasi 10 tahun, token bundel. | 66 halaman setelah perbaikan grafik (sebelumnya 269); ramadan juga LULUS; lembar-*.png adalah cetakan sebelum perbaikan |
+| 11.5 | DONE | Dua edisi aktif sekaligus dengan satu cadangan. | LULUS: empat edisi dipulihkan ke folder data kosong; gate11.log |
 
 ## Fase 12: Release and self-audit
 

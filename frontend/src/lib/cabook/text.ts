@@ -36,10 +36,10 @@ export function periodLabel(p: Period): string {
   return p.key.slice(2);
 }
 
-/** Short label for a chart axis. */
-export function bucketLabel(p: Period): string {
-  if (p.kind === 'day' && p.hijri?.day) return String(p.hijri.day);
-  if (p.kind === 'day' && p.from) return formatDate(p.from, { day: 'numeric' });
+/** Short label for a chart axis. `dated` charts have gaps between days, so they name the month too. */
+export function bucketLabel(p: Period, dated = false): string {
+  if (p.kind === 'day' && p.key.startsWith('H:') && p.hijri?.day) return String(p.hijri.day);
+  if (p.kind === 'day' && p.from) return formatDate(p.from, dated ? { day: 'numeric', month: 'short', year: '2-digit' } : { day: 'numeric' });
   if (p.kind === 'month' && p.from) return formatDate(p.from, { month: 'short' });
   if (p.kind === 'season' && p.hijri) return String(p.hijri.year);
   return p.key.slice(2);

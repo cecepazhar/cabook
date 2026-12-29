@@ -211,6 +211,21 @@ impl<'a> Book<'a> {
         })
     }
 
+    /// What sums and filters see: a column whose `show_if` does not hold counts as empty. The
+    /// stored value stays, so nothing the person typed is lost.
+    fn counted(&self, record: &Record, field: &str) -> Option<Value> {
+        if let Some(condition) = self
+            .field(&record.block, field)
+            .and_then(|f| f.show_if.as_ref())
+            && !self
+                .record_value(record, &condition.field)
+                .is_some_and(|v| v.equals(&condition.eq))
+        {
+            return None;
+        }
+        self.record_value(record, field)
+    }
+
     /// A column of a table row: stored, or computed from the same row.
     pub fn record_value(&self, record: &Record, field: &str) -> Option<Value> {
         let def = self.field(&record.block, field);
@@ -311,7 +326,7 @@ impl<'a> Book<'a> {
         let found: Vec<Found> = if block.kind == BlockType::Table {
             self.matching_records(s, target, scope)
                 .filter_map(|r| {
-                    let value = self.record_value(r, field)?;
+                    let value = self.counted(r, field)?;
                     Some(Found {
                         period: r.period,
                         updated_at: r.updated_at,
@@ -462,7 +477,7 @@ impl<'a> Book<'a> {
             r.block == target
                 && window.is_some_and(|w| w.contains(&r.period))
                 && self.person_matches(s, &r.person, scope)
-                && self.conditions(s, scope, |f| self.record_value(r, f))
+                && self.conditions(s, scope, |f| self.counted(r, f))
         })
     }
 

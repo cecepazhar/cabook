@@ -113,6 +113,7 @@ export interface Block {
   }[];
   // chart
   kind?: 'line' | 'bar';
+  x?: string;
   series?: { label: Text; person: string | null; points: { x: Period; y: Value }[] }[];
   // summary
   tiles?: { label: Text; format: string; results: Result[] }[];
