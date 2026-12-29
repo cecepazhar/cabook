@@ -1121,7 +1121,7 @@ const en = {
   },
   settings: {
     title: 'Settings',
-    subtitle: 'Configure global preferences, system updates, and zero-knowledge local security.',
+    subtitle: 'Your profile, security, backups, and display.',
     tabs: {
       hijri: 'Hijri dates',
       profile: 'Profile',
@@ -1334,13 +1334,13 @@ const en = {
     },
     shortcuts: {
       title: 'Keyboard Shortcuts',
-      subtitle: 'They work everywhere, including inside a terminal. Plain Ctrl + letter keys stay with the shell (Ctrl + C, Ctrl + D, Ctrl + K…).',
+      subtitle: 'They work on every page.',
       global: 'Global',
       sessions: 'Sessions',
       terminal: 'Terminal',
       sftp: 'SFTP',
       or: 'or',
-      commandPalette: 'Command palette (Ctrl + K works outside the terminal)',
+      commandPalette: 'Command palette',
       openSettings: 'Open settings',
       lockVault: 'Lock the vault',
       newSession: 'New session (pick a host)',
@@ -1367,7 +1367,7 @@ const en = {
 			backgroundTitle: 'Automatic background memory saving',
 			backgroundBody: 'When {{app}} is minimized or idle in background for 30 seconds, it asks the rendering engine to release caches and shrink RAM.',
 			gpuTitle: 'GPU acceleration',
-			gpuBody: 'Uses graphics card to draw interface and terminals. Turning off (default) saves memory and uses software rendering.',
+			gpuBody: 'Uses the graphics card to draw the app. Off (default) saves memory.',
 			recommendedGpuOff: 'Default: Off (saves RAM)',
 			scrollbackTitle: 'Terminal Scrollback Buffer Limit',
 			scrollbackBody: 'Limits maximum history lines kept in RAM per terminal session to prevent memory spikes during high-volume logs.',

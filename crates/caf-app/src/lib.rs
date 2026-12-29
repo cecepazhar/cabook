@@ -75,6 +75,15 @@ pub fn run_with_start(start: std::time::Instant) {
                 }
             }
 
+            // Signed edition packs that ship with the installer. A missing folder is fine: the free
+            // sample is built into the app.
+            {
+                use tauri::Manager;
+                if let Ok(resources) = app.path().resource_dir() {
+                    caf_core::cabook::catalog::set_bundled_dir(resources.join("editions"));
+                }
+            }
+
             // Splash dulu (muncul lebih cepat), lalu jendela utama yang tersembunyi sampai siap.
             let splash_window = splash::create(app);
             window::create_main_window(app, splash_window)?;

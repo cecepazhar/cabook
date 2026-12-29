@@ -18,7 +18,7 @@ pub const ENABLED_MODULES: EnabledModules = EnabledModules {
     ai: true,
     pro: false,
     feedback: false,
-    updater: true,
+    updater: false,
     crash: true,
     integrations: false,
     scheduler: true,

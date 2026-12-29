@@ -89,6 +89,7 @@
   } from "$lib/api/pro";
   import { proErrorMessage } from "$lib/pro/errors";
   import { SHORTCUT_GROUPS } from "$lib/shortcuts";
+  import { ENABLED_MODULES } from "$lib/generated/modules";
   import PageHeader from "$lib/components/PageHeader.svelte";
   import AmbientSettingsCard from "$lib/components/AmbientSettingsCard.svelte";
   import {
@@ -307,7 +308,12 @@
   let activeTab = $state<string>(requestedTab || "profile");
   const visibleTabs = $derived(
     registeredSections.filter(
-      (sec) => sec.id !== "subscription" || pro.status?.signedIn,
+      (sec) =>
+        // The framework's developer, sample-data, and job tabs mean nothing to a book owner.
+        sec.id !== "features" &&
+        sec.id !== "schedules" &&
+        sec.id !== "dataIo" &&
+        (sec.id !== "subscription" || pro.status?.signedIn),
     ),
   );
   const activeCustomSection = $derived(
@@ -921,12 +927,14 @@
             >
               {profileName.trim() || profile.name}
             </h2>
-            <span
-              class="text-[10px] font-semibold tracking-wider px-1.5 py-0.5 rounded border border-[var(--ca-border)] text-[var(--ca-text-secondary)] uppercase"
-              >{profile.plan === "pro"
-                ? t("profileMenu.planPro")
-                : t("profileMenu.planFree")}</span
-            >
+            {#if ENABLED_MODULES.pro}
+              <span
+                class="text-[10px] font-semibold tracking-wider px-1.5 py-0.5 rounded border border-[var(--ca-border)] text-[var(--ca-text-secondary)] uppercase"
+                >{profile.plan === "pro"
+                  ? t("profileMenu.planPro")
+                  : t("profileMenu.planFree")}</span
+              >
+            {/if}
           </div>
           <p class="{MUTED} text-sm">{t("settings.profile.localNote")}</p>
         </div>
@@ -979,8 +987,9 @@
       </div>
     </div>
 
-    <!-- PRO Ambient Underglow Lighting Card -->
-    <AmbientSettingsCard defaultAccent="#64748b" appName="CABook" />
+    {#if ENABLED_MODULES.pro}
+      <AmbientSettingsCard defaultAccent="#64748b" appName="CABook" />
+    {/if}
   {:else if activeTab === "updates"}
     <div class="{CARD} space-y-4">
       <div class="flex flex-wrap justify-between items-center gap-4">
@@ -2739,101 +2748,6 @@
         </button>
       </div>
 
-      <!-- 3. Terminal Scrollback Buffer Limit -->
-      <div class="{SUBCARD} flex items-start justify-between gap-4">
-        <div class="min-w-0">
-          <p class="text-sm font-medium text-[var(--ca-text-primary)]">
-            {t("settings.performance.scrollbackTitle")}
-          </p>
-          <p class="text-xs {MUTED} mt-1 leading-relaxed">
-            {t("settings.performance.scrollbackBody")}
-          </p>
-        </div>
-        <select
-          value={scrollbackLines}
-          disabled={isSavingPerformance}
-          onchange={(e) =>
-            saveAllPerformancePrefs({
-              scrollbackLines: parseInt(e.currentTarget.value, 10),
-            })}
-          class="bg-[var(--ca-surface)] border border-[var(--ca-border)] rounded-lg px-3 py-1.5 text-xs text-[var(--ca-text-primary)] focus:outline-none focus:border-[var(--ca-brand)] shrink-0 cursor-pointer"
-        >
-          <option value={1000}>{t("settings.performance.scrollback1k")}</option>
-          <option value={5000}>{t("settings.performance.scrollback5k")}</option>
-          <option value={10000}
-            >{t("settings.performance.scrollback10k")}</option
-          >
-          <option value={50000}
-            >{t("settings.performance.scrollback50k")}</option
-          >
-        </select>
-      </div>
-
-      <!-- 4. Inactive Tab Sleep / Power Saver -->
-      <div class="{SUBCARD} flex items-start justify-between gap-4">
-        <div class="min-w-0">
-          <p class="text-sm font-medium text-[var(--ca-text-primary)]">
-            {t("settings.performance.sleepTitle")}
-          </p>
-          <p class="text-xs {MUTED} mt-1 leading-relaxed">
-            {t("settings.performance.sleepBody")}
-          </p>
-          <p class="text-[11px] text-[var(--ca-text-muted)] mt-2">
-            {t("settings.performance.recommended")}
-          </p>
-        </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={inactiveSessionSleep}
-          aria-label={t("settings.performance.sleepTitle")}
-          disabled={isSavingPerformance}
-          onclick={() =>
-            saveAllPerformancePrefs({
-              inactiveSessionSleep: !inactiveSessionSleep,
-            })}
-          class="relative shrink-0 w-11 h-6 rounded-full transition-colors disabled:opacity-50 {inactiveSessionSleep
-            ? 'bg-[var(--ca-brand)]'
-            : 'bg-[var(--ca-surface-subtle)]'} cursor-pointer"
-        >
-          <span
-            class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform {inactiveSessionSleep
-              ? 'translate-x-5'
-              : ''}"
-          ></span>
-        </button>
-      </div>
-
-      <!-- 5. Low-Power Mode (30 FPS Limiter) -->
-      <div class="{SUBCARD} flex items-start justify-between gap-4">
-        <div class="min-w-0">
-          <p class="text-sm font-medium text-[var(--ca-text-primary)]">
-            {t("settings.performance.lowPowerTitle")}
-          </p>
-          <p class="text-xs {MUTED} mt-1 leading-relaxed">
-            {t("settings.performance.lowPowerBody")}
-          </p>
-        </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={lowPowerMode}
-          aria-label={t("settings.performance.lowPowerTitle")}
-          disabled={isSavingPerformance}
-          onclick={() =>
-            saveAllPerformancePrefs({ lowPowerMode: !lowPowerMode })}
-          class="relative shrink-0 w-11 h-6 rounded-full transition-colors disabled:opacity-50 {lowPowerMode
-            ? 'bg-[var(--ca-brand)]'
-            : 'bg-[var(--ca-surface-subtle)]'} cursor-pointer"
-        >
-          <span
-            class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform {lowPowerMode
-              ? 'translate-x-5'
-              : ''}"
-          ></span>
-        </button>
-      </div>
-
       <!-- 6. Lock Screen Animation (On by default) -->
       <div class="{SUBCARD} flex items-start justify-between gap-4">
         <div class="min-w-0">
@@ -2872,7 +2786,7 @@
       </div>
 
       <div class="space-y-4">
-        {#each SHORTCUT_GROUPS as group, gi (group.title)}
+        {#each SHORTCUT_GROUPS.filter((g) => g.title === "global") as group, gi (group.title)}
           <h3
             class="text-sm font-semibold text-[var(--ca-text-secondary)] uppercase tracking-wider {gi >
             0
@@ -2882,7 +2796,7 @@
             {t(`settings.shortcuts.${group.title}`)}
           </h3>
           <div class="space-y-2">
-            {#each group.items as item (item.label)}
+            {#each group.items.filter((i) => ENABLED_MODULES.lockScreen || i.label !== "lockVault") as item (item.label)}
               <div
                 class="flex justify-between items-center gap-3 p-3 bg-[var(--ca-surface-elevated)] border border-[var(--ca-border)] rounded-md"
               >

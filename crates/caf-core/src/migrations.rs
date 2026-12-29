@@ -96,7 +96,10 @@ fn apply_migrations_list(
         )))
     })?;
 
-    let tx = conn.transaction().map_err(|e| {
+    // Takes the write lock at once, so a second opener waits its turn. A deferred transaction
+    // that has to upgrade later fails immediately with "database is locked".
+    let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate);
+    let tx = tx.map_err(|e| {
         CafError::Db(DbError::Generic(format!(
             "failed to start migration transaction: {e}"
         )))

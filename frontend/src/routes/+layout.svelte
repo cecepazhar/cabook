@@ -21,10 +21,12 @@
   import { t } from '$lib/i18n/index.svelte';
   import HeaderQuickControls from '$lib/components/HeaderQuickControls.svelte';
   import WindowControls from '$lib/components/WindowControls.svelte';
-  import WorkspaceMenu from '$lib/components/WorkspaceMenu.svelte';
   import Logo from '$lib/components/Logo.svelte';
   import { navItems as getNavItems, settingsNavItem, getNavigationConfig, primaryNavItem } from '$lib/navItems';
   import CommandPalette from '$lib/components/CommandPalette.svelte';
+  import { openPalette } from '$lib/stores/commandPalette.svelte';
+  import { goto } from '$app/navigation';
+  import { appCommandFor } from '$lib/shortcuts';
   import { getPalette } from '$lib/stores/commandPalette.svelte';
   import AmbientGlow from '$lib/components/AmbientGlow.svelte';
   import { getAmbientStore } from '$lib/stores/ambient.svelte';
@@ -109,7 +111,7 @@
       })
       .catch(() => {});
 
-    checkForUpdates().catch(() => {});
+    if (ENABLED_MODULES.updater) checkForUpdates().catch(() => {});
   });
 
   /** Starts the profile session and loads its permissions; the menu is gated on them. */
@@ -160,6 +162,14 @@
     if (e.key === 'Escape') {
       mobileDrawerOpen = false;
       closeAiChat();
+    }
+    const command = isVaultUnlocked ? appCommandFor(e) : null;
+    if (command?.type === 'palette') {
+      e.preventDefault();
+      openPalette();
+    } else if (command?.type === 'settings') {
+      e.preventDefault();
+      goto('/settings');
     }
   }}
 />
@@ -223,35 +233,19 @@
           <span class="w-1.5 h-1.5 rounded-full bg-[var(--ca-success)] animate-pulse shadow-[0_0_6px_rgba(16,185,129,0.8)]"></span>
         </div>
 
-        <!-- 2. Workspace Menu Icon -->
-        <WorkspaceMenu />
-
         <!-- 3. Header Quick Controls (Themes, Language, Settings) -->
         <HeaderQuickControls
           layout={1}
           showFiles={false}
           aiOpen={aiChat.open}
-          sessionCount={1}
+          sessionCount={0}
           splitOptions={[]}
           onSetLayout={() => {}}
           onToggleFiles={() => {}}
           onToggleAi={handleAiToggle}
         />
 
-        <!-- 4. Notification Bell -->
-        <button
-          type="button"
-          onclick={() => showToast('Tidak ada notifikasi baru', 'info')}
-          class="p-1.5 hover:text-[var(--ca-text-primary)] hover:bg-[var(--ca-surface-subtle)]/70 rounded-md transition-colors relative"
-          title={"Notifikasi"}
-          aria-label={"Notifikasi"}
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-          </svg>
-        </button>
-
-        <!-- 5. Window Controls -->
+        <!-- Window Controls -->
         <div class="pl-1 border-l border-[var(--ca-border)]">
           <WindowControls />
         </div>

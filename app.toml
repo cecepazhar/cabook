@@ -45,7 +45,8 @@ ai = true
 # Lisensi memakai crate sendiri (GCC License v2). Klien Pro bawaan framework memakai format token lain.
 pro = false
 feedback = false
-updater = true
+# No release channel yet: the framework endpoint and key must not be used.
+updater = false
 crash = true
 integrations = false
 scheduler = true

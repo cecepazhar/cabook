@@ -7,6 +7,7 @@
   import { getTheme, toggleTheme } from '$lib/stores/theme.svelte';
   import { checkForUpdates } from '$lib/stores/updater.svelte';
   import { can } from '$lib/stores/session.svelte';
+  import { ENABLED_MODULES } from '$lib/generated/modules';
 
   interface Props {
     onLock?: () => void;
@@ -88,23 +89,13 @@
       }
     });
 
-    list.push({
-      id: 'action-updates',
-      title: 'Check for Updates',
-      category: 'System',
-      action: () => {
-        checkForUpdates().catch(() => {});
-        closePalette();
-      }
-    });
-
-    if (can('data:export')) {
+    if (ENABLED_MODULES.updater) {
       list.push({
-        id: 'action-export',
-        title: 'Export Data (CSV / XLSX / JSON)',
-        category: 'Data',
+        id: 'action-updates',
+        title: 'Check for Updates',
+        category: 'System',
         action: () => {
-          goto('/settings?tab=dataIo');
+          checkForUpdates().catch(() => {});
           closePalette();
         }
       });

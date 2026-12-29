@@ -1122,7 +1122,7 @@ const id: Dictionary = {
   },
   settings: {
     title: 'Pengaturan',
-    subtitle: 'Atur preferensi global, pembaruan sistem, dan keamanan lokal zero-knowledge.',
+    subtitle: 'Profil, keamanan, cadangan, dan tampilan.',
     tabs: {
       hijri: 'Tanggal Hijriah',
       profile: 'Profil',
@@ -1335,13 +1335,13 @@ const id: Dictionary = {
     },
     shortcuts: {
       title: 'Pintasan Keyboard',
-      subtitle: 'Berlaku di mana saja, termasuk di dalam terminal. Ctrl + huruf biasa tetap milik shell (Ctrl + C, Ctrl + D, Ctrl + K…).',
+      subtitle: 'Berlaku di semua halaman.',
       global: 'Global',
       sessions: 'Sesi',
       terminal: 'Terminal',
       sftp: 'SFTP',
       or: 'atau',
-      commandPalette: 'Palet perintah (Ctrl + K berlaku di luar terminal)',
+      commandPalette: 'Palet perintah',
       openSettings: 'Buka pengaturan',
       lockVault: 'Kunci vault',
       newSession: 'Sesi baru (pilih host)',
@@ -1368,7 +1368,7 @@ const id: Dictionary = {
 			backgroundTitle: 'Hemat memori otomatis latar belakang',
 			backgroundBody: 'Saat {{app}} diminimize atau berada di latar belakang selama 30 detik, mesin tampilannya diminta melepas cache dan mengecilkan penggunaan RAM.',
 			gpuTitle: 'Akselerasi GPU',
-			gpuBody: 'Memakai kartu grafis untuk merender antarmuka dan terminal. Dinonaktifkan secara default untuk menghemat RAM.',
+			gpuBody: 'Memakai kartu grafis untuk menggambar aplikasi. Mati (bawaan) menghemat memori.',
 			recommendedGpuOff: 'Bawaan: Mati (hemat RAM)',
 			scrollbackTitle: 'Batas Buffer Baris Terminal (Scrollback)',
 			scrollbackBody: 'Membatasi jumlah baris riwayat terminal yang disimpan dalam memori RAM untuk mencegah lonjakan RAM saat output log panjang.',

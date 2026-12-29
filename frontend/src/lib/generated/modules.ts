@@ -5,7 +5,7 @@ export const ENABLED_MODULES = {
   ai: true,
   pro: false,
   feedback: false,
-  updater: true,
+  updater: false,
   crash: true,
   integrations: false,
   scheduler: true,

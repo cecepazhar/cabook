@@ -2,6 +2,7 @@
   import { t } from '$lib/i18n/index.svelte';
   import { goto } from '$app/navigation';
   import ProfileAvatar from './ProfileAvatar.svelte';
+  import { ENABLED_MODULES } from '$lib/generated/modules';
   import AboutModal from './AboutModal.svelte';
   import { getProfile } from '$lib/stores/profile.svelte';
   import { getFeedbackPromptState } from '$lib/stores/feedbackStore.svelte';
@@ -67,7 +68,7 @@
         <ProfileAvatar avatar={profile.avatar} name={profile.name} size={36} pro={profile.plan === 'pro'} />
         <span class="min-w-0">
           <span class="block font-semibold text-[var(--ca-text-primary)] truncate">{profile.name}</span>
-          <span class="block text-xs text-[var(--ca-text-muted)]">{planLabel}</span>
+          {#if ENABLED_MODULES.pro}<span class="block text-xs text-[var(--ca-text-muted)]">{planLabel}</span>{/if}
         </span>
       </button>
 
@@ -118,7 +119,7 @@
     onclick={() => (open = !open)}
     aria-haspopup="menu"
     aria-expanded={open}
-    title={collapsed ? `${profile.name} · ${planLabel}` : t('profileMenu.accountMenu')}
+    title={collapsed ? profile.name : t('profileMenu.accountMenu')}
     class="w-full flex items-center rounded-xl border transition-colors {collapsed ? 'justify-center p-1.5 border-transparent' : 'gap-2.5 p-2 border-[var(--ca-border)]'} {open ? 'bg-[var(--ca-surface-elevated)]' : 'hover:bg-[var(--ca-surface-elevated)]'}"
   >
     <span class="relative shrink-0">
@@ -130,9 +131,11 @@
       <span class="min-w-0 flex-1 text-left">
         <span class="flex items-center gap-1.5">
           <span class="text-[13px] font-semibold text-[var(--ca-text-primary)] truncate">{profile.name}</span>
-          <span class="shrink-0 px-1.5 py-px rounded border border-[var(--ca-border)] text-[9px] font-semibold tracking-wider text-[var(--ca-text-muted)]">
-            {planLabel.toUpperCase()}
-          </span>
+          {#if ENABLED_MODULES.pro}
+            <span class="shrink-0 px-1.5 py-px rounded border border-[var(--ca-border)] text-[9px] font-semibold tracking-wider text-[var(--ca-text-muted)]">
+              {planLabel.toUpperCase()}
+            </span>
+          {/if}
         </span>
         <span class="block text-[11px] font-mono text-[var(--ca-text-muted)] truncate">Local Encryption</span>
       </span>

@@ -12,6 +12,13 @@ pub fn open_encrypted(data_dir: &Path, passphrase: &str) -> Result<Connection, C
         .map_err(|e| CafError::Db(DbError::Generic(format!("failed to create data dir: {e}"))))?;
     let db_path = crate::paths::db_path(data_dir);
 
+    // One opener at a time: while the first one creates the file, switches it to WAL, and applies
+    // migrations, another would read a half-made database and report it as corrupted.
+    static OPENING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _turn = OPENING
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+
     let mut conn = if let Some(raw_key) = raw_key_literal(passphrase) {
         match open_keyed(&db_path, &raw_key) {
             Ok(conn) => conn,

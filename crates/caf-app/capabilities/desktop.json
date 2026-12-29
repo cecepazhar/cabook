@@ -1,8 +1,8 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "desktop",
-  "description": "Desktop-only permissions. The updater plugin is not registered on mobile, so its permission cannot live in the shared default capability.",
+  "description": "Desktop-only permissions. None: the updater module is off, so the webview may not call it.",
   "platforms": ["linux", "macOS", "windows"],
   "windows": ["main"],
-  "permissions": ["updater:default"]
+  "permissions": []
 }
