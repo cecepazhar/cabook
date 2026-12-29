@@ -140,16 +140,16 @@ Sumber tugas: `task.md` di folder catatan. Keputusan: `docs/KEPUTUSAN.md`. Statu
 
 | Task | Status | Uraian | Catatan |
 |---|---|---|---|
-| 12.1 | TODO | NSIS installer, Indonesian and English, per user, with editions as signed resources. Unins |  |
-| 12.2 | TODO | Install on a clean Windows user profile. Update from a previous build keeps data. Measure  |  |
-| 12.3 | TODO | Search for leftovers: TODO, unimplemented, todo!, skipped tests, hard-coded results, "unde |  |
-| 12.4 | TODO | Fresh clone in a temporary folder: run all gates again. |  |
-| 12.5 | TODO | Table of F-01 to F-13 and K-01 to K-22: status, evidence path, or gap. |  |
-| 12.6 | TODO | docs/LAPORAN-AKHIR.md. |  |
+| 12.1 | DONE | NSIS installer, Indonesian and English, per user, with editions as signed resources. Unins | installer uji; bukti/fase-12/uji-pasang.log |
+| 12.2 | UNVERIFIED | Install on a clean Windows user profile. Update from a previous build keeps data. Measure  | pasang, pasang ulang, copot, dan ukuran lulus; profil Windows bersih dan pembaruan dari versi lama BELUM DIVERIFIKASI |
+| 12.3 | DONE | Search for leftovers: TODO, unimplemented, todo!, skipped tests, hard-coded results, "unde | tidak ada tes dilewati atau placeholder; tidak ada rahasia atau isi berbayar di riwayat |
+| 12.4 | DONE | Fresh clone in a temporary folder: run all gates again. | bukti/fase-12/gerbang-klon-bersih.log, folder build terpisah |
+| 12.5 | DONE | Table of F-01 to F-13 and K-01 to K-22: status, evidence path, or gap. | docs/TABEL-PERSYARATAN.md |
+| 12.6 | DONE | docs/LAPORAN-AKHIR.md. | docs/LAPORAN-AKHIR.md |
 
 ## Lanjutkan dari sini
 
-Lihat `PROMPT-LANJUT.md`.
+Fase 0 sampai 12 sudah dikerjakan. Status dan tindakan pemilik ada di `docs/LAPORAN-AKHIR.md`.
 
 ## Gerbang
 

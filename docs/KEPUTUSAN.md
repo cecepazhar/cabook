@@ -82,3 +82,12 @@ Tidak dilakukan: deploy, rilis, tag, belanja, kirim pesan, ubah `caframework` da
 - Grafik per tanggal catatan hanya memuat tanggal yang punya catatan (sebelumnya satu baris per hari selama 10 tahun; cetak Ukuran 204 halaman).
 - Satu kali jalan gate11 gagal karena jendela aplikasi tertutup saat uji 500 transaksi. Tidak ada catatan crash di Windows; sebabnya TIDAK DIKETAHUI. Jalan berikutnya lulus, dan uji sekarang mencatat bila aplikasi berhenti sendiri.
 - `tauri build` tidak membangun frontend; jalankan `npm --prefix frontend run build` sebelum membangun aplikasi.
+
+## Rilis (fase 12)
+
+- Updater dimatikan (`updater = false`): tidak ada server pembaruan, dan alamat contoh tidak boleh ikut terkirim.
+- Menu kerangka yang tidak bekerja disembunyikan lewat tanda modul, bukan dihapus.
+- Kunci awal basis data diserialkan, dan migrasi memakai transaksi `Immediate`: dua pembukaan serentak pada jalan pertama sebelumnya gagal.
+- Installer NSIS per pengguna. Teks Indonesia ada di `crates/caf-app/nsis/Indonesian.nsh` karena Tauri tidak menyediakannya.
+- Edisi berbayar ikut installer sebagai paket bertanda tangan, lewat skrip di repo privat. Repo publik tidak memuatnya.
+- Nama, catatan PDF, dan ingatan Hana disimpan lewat antrean simpan saat diketik.
