@@ -67,6 +67,22 @@ await step('a new daily item of the user, and two ticks', async () => {
   assert.equal(await app.label(cell('Olahraga', 'Ayah')), 'Olahraga, Ayah: Selesai');
 });
 
+await step('a name still being typed survives a forced stop one second later', async () => {
+  await app.go(`/buku?book=${book}`);
+  await app.waitFor(`document.querySelector('li input[aria-label="Nama"]')`);
+  // No change or blur: the field still has the focus when the app is stopped.
+  await app.run(`(() => { const e = document.querySelector('li input[aria-label="Nama"]'); e.focus(); e.value = 'Ayah Ahmad'; e.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await sleep(1000);
+  await app.stop();
+  app = await launch(out, env);
+  await app.go(`/buku?book=${book}`);
+  await app.waitFor(`document.querySelector('li input[aria-label="Nama"]')`);
+  assert.equal(await app.run(`document.querySelector('li input[aria-label="Nama"]').value`), 'Ayah Ahmad');
+  // Later steps find the parent by the old name.
+  await app.fill('li input[aria-label="Nama"]', 'Ayah');
+  await sleep(1000);
+});
+
 await step('the ticks are still there after a restart', async () => {
   await app.stop();
   app = await launch(out, env);

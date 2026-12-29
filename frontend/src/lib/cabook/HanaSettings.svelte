@@ -3,6 +3,7 @@
   import { t } from '$lib/i18n/index.svelte';
   import { errorText } from './autosave';
   import { hana } from './hana';
+  import { guardWindowClose, queue } from './saving.svelte';
 
   let memories = $state<{ id: string; content: string }[]>([]);
   let provider = $state('off');
@@ -35,6 +36,18 @@
   }
   void run(async () => {}, '');
 
+  function editMemory(memory: { id: string; content: string }, content: string) {
+    if (!content.trim()) return;
+    memory.content = content;
+    queue.set(`memory|${memory.id}`, content, (v) =>
+      hana({ op: 'update_memory', id: memory.id, content: v as string }).catch((e) => {
+        failure = errorText(e);
+        throw e;
+      })
+    );
+  }
+  void guardWindowClose(() => t('cabook.closeAnyway'));
+
   async function exportAll() {
     const path = await save({ defaultPath: 'yang-hana-ingat.md', filters: [{ name: 'Markdown', extensions: ['md'] }] });
     if (path) await run(() => hana({ op: 'export_memories', path }), t('cabook.hana.exported'));
@@ -54,7 +67,7 @@
     <ul class="m-0 list-none space-y-2 p-0">
       {#each memories as memory (memory.id)}
         <li class="flex gap-2">
-          <input class={field} value={memory.content} maxlength="500" aria-label={t('cabook.hana.memory')} onchange={(e) => run(() => hana({ op: 'update_memory', id: memory.id, content: e.currentTarget.value }))} />
+          <input class={field} value={memory.content} maxlength="500" aria-label={t('cabook.hana.memory')} oninput={(e) => editMemory(memory, e.currentTarget.value)} />
           <button type="button" class={button} onclick={() => run(() => hana({ op: 'forget', id: memory.id }), t('cabook.hana.forgotten'))}>{t('cabook.hana.delete')}</button>
         </li>
       {:else}

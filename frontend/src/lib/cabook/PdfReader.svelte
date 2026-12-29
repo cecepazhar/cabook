@@ -5,6 +5,7 @@
   import type { PDFDocumentProxy, PageViewport, RenderTask } from 'pdfjs-dist';
   import { t } from '$lib/i18n/index.svelte';
   import { errorText } from './autosave';
+  import { guardWindowClose, queue } from './saving.svelte';
   import { openPdf, pdfjs } from './pdf';
   import CalmButtons from './CalmButtons.svelte';
   import type { LibraryDocument, ReaderNote } from './types';
@@ -50,7 +51,14 @@
   const texts = new Map<number, string>();
 
   const fail = (e: unknown) => (problem = errorText(e));
-  const reload = () => library<ReaderNote[]>({ op: 'notes', id: start.id }).then((n) => (notes = n), fail);
+  // Typed text goes first, so a reload cannot bring back the older one.
+  const reload = async () => {
+    await queue.flush();
+    await library<ReaderNote[]>({ op: 'notes', id: start.id }).then((n) => (notes = n), fail);
+  };
+
+  onDestroy(() => void queue.flush());
+  void guardWindowClose(() => t('cabook.closeAnyway'));
 
   onMount(async () => {
     void reload();
@@ -236,9 +244,19 @@
       fail(e);
     }
   }
-  const editNote = (note: ReaderNote, body: string) =>
-    library({ op: 'update_note', note: note.id, body }).then(reload, fail);
-  const deleteNote = (note: ReaderNote) => library({ op: 'delete_note', note: note.id }).then(reload, fail);
+  function editNote(note: ReaderNote, body: string) {
+    note.body = body;
+    queue.set(`note|${note.id}`, body, (v) =>
+      library({ op: 'update_note', note: note.id, body: v as string }).catch((e) => {
+        fail(e);
+        throw e;
+      })
+    );
+  }
+  const deleteNote = async (note: ReaderNote) => {
+    await queue.flush();
+    await library({ op: 'delete_note', note: note.id }).then(reload, fail);
+  };
 
   async function exportNotes() {
     const path = await save({ defaultPath: `${start.title}.md`, filters: [{ name: 'Markdown', extensions: ['md'] }] });
@@ -365,7 +383,7 @@
             <div class="note">
               <button type="button" class="row" onclick={() => go(note.page)}>{t(`cabook.reader.${note.kind}`)} · {t('cabook.reader.page')} {note.page}</button>
               {#if note.quote}<q class={note.color}>{note.quote}</q>{/if}
-              <textarea class="wide" rows="2" value={note.body} aria-label={t('cabook.reader.note')} onchange={(e) => editNote(note, e.currentTarget.value)}></textarea>
+              <textarea class="wide" rows="2" value={note.body} aria-label={t('cabook.reader.note')} oninput={(e) => editNote(note, e.currentTarget.value)}></textarea>
               <button type="button" onclick={() => deleteNote(note)}>{t('cabook.reader.delete')}</button>
             </div>
           {:else}<p>{t('cabook.reader.noNotes')}</p>{/each}

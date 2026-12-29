@@ -28,10 +28,14 @@
     style="--size: {size}px; --frames: {frames[mood]}; background-image: url('{sheet}')"
   ></span>
 {:else}
-  <span class="badge" data-state={mood} aria-hidden="true" style="--size: {size}px">H</span>
+  <span class="badge" data-state={mood} aria-hidden="true" style="--size: {size}px"></span>
 {/if}
 
 <style>
+  /* The letter is decoration, not part of the button's name. */
+  .badge::before {
+    content: 'H';
+  }
   .sprite,
   .badge {
     display: inline-block;

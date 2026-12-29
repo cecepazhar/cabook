@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Block, Person } from '$lib/cabook/types';
+  import { write } from '$lib/cabook/api';
   import { tx } from '$lib/cabook/text';
   import { t } from '$lib/i18n/index.svelte';
   import type { BlockContext } from './context';
@@ -18,8 +19,17 @@
     if (ok) name = '';
   }
 
-  const update = (p: Person, change: Partial<Person>) =>
-    ctx.change({ op: 'update_person', book: ctx.book(), id: p.id, name: p.name, role: p.role, hidden: p.hidden, ...change });
+  const request = (p: Person, change: Partial<Person> = {}) => ({
+    op: 'update_person' as const, book: ctx.book(), id: p.id, name: p.name, role: p.role, hidden: p.hidden, ...change
+  });
+  const update = (p: Person, change: Partial<Person>) => ctx.change(request(p, change));
+
+  // Saved while typing: waiting for the field to lose focus would lose it when the app stops.
+  function rename(p: Person, value: string) {
+    if (!value.trim()) return;
+    p.name = value;
+    ctx.queue(`person|${p.id}`, request(p), (v) => write(v as ReturnType<typeof request>));
+  }
 
   const field = 'rounded-md border border-[var(--ca-border)] bg-[var(--ca-surface)] px-2 py-1 text-sm disabled:opacity-60';
 </script>
@@ -28,7 +38,7 @@
   {#each block.people ?? [] as person (person.id)}
     <li class="flex flex-wrap items-center gap-2 {person.hidden ? 'opacity-50' : ''}">
       <input class={field} value={person.name} maxlength="80" aria-label={t('cabook.name')} disabled={!editable}
-        onchange={(e) => e.currentTarget.value.trim() && update(person, { name: e.currentTarget.value })} />
+        oninput={(e) => rename(person, e.currentTarget.value)} />
       <select class={field} value={person.role} aria-label={t('cabook.role')} disabled={!editable}
         onchange={(e) => update(person, { role: e.currentTarget.value })}>
         {#each roles as r (r.key)}<option value={r.key}>{tx(r.label)}</option>{/each}
