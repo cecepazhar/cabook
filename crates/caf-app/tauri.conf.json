@@ -45,6 +45,7 @@
         "installMode": "currentUser",
         "languages": ["Indonesian", "English"],
         "displayLanguageSelector": true,
+        "customLanguageFiles": { "Indonesian": "nsis/Indonesian.nsh" },
         "installerIcon": "icons/icon.ico",
         "headerImage": "icons/header.bmp",
         "sidebarImage": "icons/sidebar.bmp"

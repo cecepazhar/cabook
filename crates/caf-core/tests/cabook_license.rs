@@ -62,7 +62,9 @@ fn mock() -> (String, Next) {
     std::thread::spawn(move || {
         let runtime = tokio::runtime::Runtime::new().unwrap();
         runtime.block_on(async move {
-            let answer = move || {
+            // The body is read first: an unread one makes Windows reset the connection at times,
+            // and the client then sees no answer at all.
+            let answer = move |_body: String| {
                 let shared = shared.clone();
                 async move {
                     let (status, body) = shared.lock().unwrap().clone();

@@ -2,7 +2,7 @@
   import { EmptyState, PageContainer, PageHeader } from '@cecepazhar/caui';
   import { getLocale, setLocale, t } from '$lib/i18n/index.svelte';
   import CalmButtons from '$lib/cabook/CalmButtons.svelte';
-  import { readToday } from '$lib/cabook/api';
+  import { readMonths, readToday } from '$lib/cabook/api';
   import { errorText } from '$lib/cabook/autosave';
   import { invoke_cabookBackup } from '$lib/api/generated_bindings';
   import { formatDate, tx } from '$lib/cabook/text';
@@ -11,9 +11,23 @@
   let data = $state<{ date: string; cards: TodayCard[] } | null>(null);
   let failure = $state('');
 
+  // From three days before a fasting month until its start is confirmed, ask when it begins.
+  let askStart = $state(false);
+  async function checkStart(cards: TodayCard[]) {
+    const soon = cards.find((c) => c.period.startsWith('H:') && c.daysUntil > 0 && c.daysUntil <= 3);
+    if (!soon) return;
+    const [year, month] = soon.period.slice(2).split('-').map(Number);
+    const { months } = await readMonths(year);
+    askStart = months.some((m) => m.month === month && !m.confirmed);
+  }
+
   function load() {
     failure = '';
-    readToday().then((d) => (data = d), (e) => (failure = errorText(e)));
+    askStart = false;
+    readToday().then((d) => {
+      data = d;
+      return checkStart(d.cards);
+    }).catch((e) => (failure = errorText(e)));
   }
   load();
 
@@ -27,6 +41,9 @@
 <PageContainer surface="none">
   <PageHeader title={t('nav.hari-ini')} />
   {#if data}<p class="mt-0 text-[var(--ca-text-muted)]">{formatDate(data.date, { dateStyle: 'full' })}</p>{/if}
+  {#if askStart}
+    <p class="text-sm" role="status">{t('cabook.askStart')} <a class="underline" href="/settings?tab=hijri">{t('cabook.askStartOpen')}</a></p>
+  {/if}
   {#if remind}
     <p class="text-sm" role="status">{t('cabook.backupReminder')} <a class="underline" href="/settings">{t('cabook.backupOpen')}</a></p>
   {/if}
