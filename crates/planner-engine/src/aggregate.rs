@@ -100,6 +100,17 @@ pub struct Book<'a> {
     pub depth: Counter<u32>,
 }
 
+/// Whose row it is: the person it was written under, else the one chosen in its person column.
+fn owner<'r>(record: &'r Record, column: Option<&str>) -> &'r str {
+    if !record.person.is_empty() {
+        return &record.person;
+    }
+    match column.and_then(|c| record.values.get(c)) {
+        Some(Value::Text(person)) => person,
+        _ => "",
+    }
+}
+
 /// One value that a source found.
 struct Found<'b> {
     period: PeriodKey,
@@ -466,6 +477,23 @@ impl<'a> Book<'a> {
         })
     }
 
+    /// The column that names a person in a table block, such as "Name" in a list of days owed.
+    fn person_column(&self, reference: &str) -> Option<&str> {
+        let (page, id) = reference.split_once('.')?;
+        let block = self
+            .edition
+            .pages
+            .get(page)?
+            .blocks
+            .iter()
+            .find(|b| b.id == id)?;
+        let columns = block.columns.as_ref()?;
+        columns
+            .iter()
+            .find(|c| c.kind == FieldType::Person)
+            .map(|c| c.key.as_str())
+    }
+
     fn matching_records<'s>(
         &'s self,
         s: &'s Source,
@@ -473,10 +501,11 @@ impl<'a> Book<'a> {
         scope: Scope<'s>,
     ) -> impl Iterator<Item = &'s Record> {
         let window = self.window(s, scope);
+        let column = self.person_column(target);
         self.records.iter().filter(move |r| {
             r.block == target
                 && window.is_some_and(|w| w.contains(&r.period))
-                && self.person_matches(s, &r.person, scope)
+                && self.person_matches(s, owner(r, column), scope)
                 && self.conditions(s, scope, |f| self.counted(r, f))
         })
     }

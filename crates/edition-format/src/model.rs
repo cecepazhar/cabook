@@ -131,6 +131,10 @@ model!(
         pub people: People,
         pub content_review_required: bool,
         pub contents: Vec<String>,
+        /// Summary blocks of book pages, as `page.block`, that Today shows while no day of the
+        /// calendar is current, such as between two fasting months.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        pub today_off_season: Vec<String>,
         pub sections: Vec<Section>,
         pub hana: Hana,
     }

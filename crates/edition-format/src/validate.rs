@@ -949,6 +949,22 @@ fn semantics(e: &Edition, iss: &mut Issues) {
             format!("page {x} differs between sections and pages/"),
         );
     }
+    for reference in &m.today_off_season {
+        let found = reference.split_once('.').is_some_and(|(page, block)| {
+            e.pages.get(page).is_some_and(|p| {
+                p.period == Period::Book
+                    && p.blocks
+                        .iter()
+                        .any(|b| b.id == block && b.kind == BlockType::Summary)
+            })
+        });
+        if !found {
+            iss.bad(
+                "edition.json",
+                format!("today_off_season: {reference} is not a summary block of a book page"),
+            );
+        }
+    }
     let declared: BTreeSet<&str> = m.contents.iter().map(String::as_str).collect();
     let present: BTreeSet<&str> = e.content.keys().map(String::as_str).collect();
     for x in declared.symmetric_difference(&present) {

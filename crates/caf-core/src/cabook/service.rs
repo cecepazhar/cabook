@@ -410,6 +410,8 @@ fn today(conn: &Connection, app: &App) -> Result<Value, CafError> {
         let Ok(edition) = app.catalog.get(&head.edition_key) else {
             continue;
         };
+        // Shown once per book, on its first card, while its season is not running.
+        let mut off_season = Some(&edition.manifest.today_off_season);
         for page in edition.manifest.sections.iter().flat_map(|s| &s.pages) {
             if edition
                 .pages
@@ -432,6 +434,30 @@ fn today(conn: &Connection, app: &App) -> Result<Value, CafError> {
                 "daysUntil": (day - date).num_days(),
                 "status": status_word(app.licensing.status_of(&edition.manifest.sku)),
             });
+            if day > date {
+                let mut blocks = Vec::new();
+                for reference in off_season.take().into_iter().flatten() {
+                    let Some((page, id)) = reference.split_once('.') else {
+                        continue;
+                    };
+                    let query = PageQuery {
+                        page: page.to_string(),
+                        ..PageQuery::default()
+                    };
+                    let view = page_view(conn, edition, &hijri, &head, now, &query)?;
+                    let block = view
+                        .get("blocks")
+                        .and_then(Value::as_array)
+                        .and_then(|all| {
+                            all.iter()
+                                .find(|b| b.get("id").and_then(Value::as_str) == Some(id))
+                        });
+                    blocks.extend(block.cloned());
+                }
+                if !blocks.is_empty() {
+                    put(&mut card, "offSeason", blocks);
+                }
+            }
             if day == date {
                 let query = PageQuery {
                     page: page.clone(),

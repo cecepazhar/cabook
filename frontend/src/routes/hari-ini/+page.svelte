@@ -1,6 +1,7 @@
 <script lang="ts">
   import { EmptyState, PageContainer, PageHeader } from '@cecepazhar/caui';
   import { getLocale, setLocale, t } from '$lib/i18n/index.svelte';
+  import SummaryBlock from '$lib/blocks/SummaryBlock.svelte';
   import CalmButtons from '$lib/cabook/CalmButtons.svelte';
   import { readMonths, readToday } from '$lib/cabook/api';
   import { errorText } from '$lib/cabook/autosave';
@@ -70,6 +71,10 @@
           {:else if card.daysUntil === 0 && card.total !== undefined}
             <p class="m-0 text-sm tabular-nums">{t('cabook.filled', { done: card.done ?? 0, total: card.total })}</p>
           {/if}
+          {#each card.offSeason ?? [] as block (block.ref)}
+            <h3 class="mb-2 mt-3 text-sm font-semibold">{tx(block.title)}</h3>
+            <SummaryBlock {block} />
+          {/each}
           <p class="mb-0 mt-3 flex gap-3 text-sm">
             <a class="font-medium underline" href={link(card, card.period)}>{t('cabook.open')}</a>
             {#if card.yesterday}<a class="underline" href={link(card, card.yesterday)}>{t('cabook.fillYesterday')}</a>{/if}

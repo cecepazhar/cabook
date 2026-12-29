@@ -198,6 +198,7 @@ export interface TodayCard {
   period: string;
   date: string;
   daysUntil: number;
+  offSeason?: Block[];
   status: Status;
   done?: number;
   total?: number;
