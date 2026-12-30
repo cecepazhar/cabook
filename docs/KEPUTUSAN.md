@@ -91,3 +91,5 @@ Tidak dilakukan: deploy, rilis, tag, belanja, kirim pesan, ubah `caframework` da
 - Installer NSIS per pengguna. Teks Indonesia ada di `crates/caf-app/nsis/Indonesian.nsh` karena Tauri tidak menyediakannya.
 - Edisi berbayar ikut installer sebagai paket bertanda tangan, lewat skrip di repo privat. Repo publik tidak memuatnya.
 - Nama, catatan PDF, dan ingatan Hana disimpan lewat antrean simpan saat diketik.
+- Format paket edisi mendapat kolom opsional `today_off_season` (disetujui pemilik 29-12-2026). `min_engine` tetap 1 karena belum ada rilis. Skema di folder catatan belum saya ubah; salinan yang berlaku ada di `skema/edition.schema.json`.
+- Tabel tanpa pemilih orang sekarang dihitung per orang lewat kolom bertipe `person`.

@@ -60,16 +60,18 @@ Installer jual dibangun tanpa `-Test`, dengan `CA_LICENSE_PUBKEY_V1` berisi kunc
 ## 5. Belum selesai atau belum diverifikasi
 
 - **F-13 animasi Hana belum ada** (tidak ada aset).
-- **F-05 sebagian:** sisa qadha belum tampil di Hari Ini di luar Ramadan.
 - **Profil Windows bersih:** BELUM DIVERIFIKASI, tidak bisa dibuat dari sini.
 - **Pembaruan dari versi sebelumnya:** yang diuji hanya memasang ulang installer yang sama di atasnya; data tetap ada.
 - **Gerbang edisi di build rilis:** BELUM DIVERIFIKASI. Build rilis sengaja mengabaikan jam tiruan dan server uji, jadi fase 8 dan 11 hanya diuji di build debug.
 - **GCC produksi, model AI asli, CACalm terpasang (NSIS dan MSIX), perubahan frontend di repo cacalm:** BELUM DIVERIFIKASI.
 - **"Semua alur tanpa mouse":** BELUM DIVERIFIKASI; yang diuji alur isi harian dan pemeriksaan axe.
-- **Memori:** 90 MB private working set; bila halaman bersama ikut dijumlahkan 365 MB, di atas angka 300 MB.
+- **Memori:** 90 MB private working set; bila halaman bersama ikut dijumlahkan 320 sampai 380 MB, di atas angka 300 MB.
 - **Kejadian tak terjelaskan:** satu jalan gate11 jendelanya tertutup, dan satu jalan gate9 gagal membuka jendela. Keduanya lulus saat diulang.
+- **Waktu buka:** median 1,5 detik; satu dari sepuluh jalan terakhir 5,5 detik.
 - Tidak ada updater di 1.0. Versi masih `0.1.1-dev`.
 - Riwayat git publik memuat artefak build lama; pencarian rahasia tidak menemukan apa pun.
+
+Diperbaiki di fase ini: nama anggota, catatan PDF, dan ingatan Hana bisa hilang bila aplikasi mati saat sedang diketik; sisa qadha dan poin bintang yang ditukar selalu dihitung 0.
 
 Tabel lengkap F-01–F-13, K-01–K-22, dan ukuran mutu: `docs/TABEL-PERSYARATAN.md`.
 

@@ -11,7 +11,7 @@ Uji edisi berbayar dan jam tiruan hanya berjalan di build debug dengan kunci lis
 | F-02 | Mesin halaman | Lulus | fase-3, fase-4, fase-12/gate4-ulang.log | Kolom bersyarat `show_if` masih ditampilkan keduanya |
 | F-03 | Kalender | Lulus | fase-8/gate8.log, uji privat `tests/ask-start.mjs` | Menjelang Ramadan, Hari Ini menautkan ke Pengaturan; belum ada tiga tombol maju/sesuai/mundur |
 | F-04 | Tambah sendiri | Lulus | fase-4, fase-8 | |
-| F-05 | Hari Ini | **Sebagian** | fase-4, fase-8 | Di luar Ramadan hanya hitungan hari; **sisa qadha belum tampil di Hari Ini** |
+| F-05 | Hari Ini | Lulus | fase-4, fase-8, uji privat `tests/off-season.mjs` | |
 | F-06 | Cetak dan PDF | Lulus | fase-5, fase-11 | |
 | F-07 | Lisensi | Lulus terhadap server tiruan | fase-6 | Belum pernah diuji terhadap GCC produksi |
 | F-08 | Backup | Lulus | fase-7, fase-11 | Dialog pilih berkas tidak diklik otomatis |
@@ -48,11 +48,11 @@ Uji edisi berbayar dan jam tiruan hanya berjalan di build debug dengan kunci lis
 
 | Hal | Target | Hasil | Catatan |
 |---|---|---|---|
-| Buka sampai siap diisi | ≤ 3 s, median 10 kali | 1,4 s (terburuk 2,0 s) | Build rilis terpasang, mesin pengembang |
+| Buka sampai siap diisi | ≤ 3 s, median 10 kali | median 1,5 s (terburuk sekali 5,5 s) | Build rilis terpasang, mesin pengembang |
 | Halaman dengan 100.000 isian | ≤ 200 ms | median 4 ms (hari), 9 ms (bulan) | Uji inti, build rilis |
 | Rekap Ramadan 8 orang | ≤ 300 ms | median 115 ms | 240 centang, build debug |
 | Pindah halaman PDF 500 halaman | ≤ 300 ms p95 | 53 ms | build debug |
-| Memori diam, semua proses | ≤ 300 MB | 90 MB private working set | Jumlah working set termasuk halaman bersama 365 MB, di atas angka target |
+| Memori diam, semua proses | ≤ 300 MB | 90 MB private working set | Jumlah working set termasuk halaman bersama 320 sampai 380 MB, di atas angka target |
 | Installer | ≤ 40 MB | 7,3 MB | |
 | Aplikasi dimatikan paksa | maks. 1 s ketikan hilang | Lulus | Penulis basis data dan kolom nama |
 | Kontras dan keyboard | WCAG AA, semua alur | axe lulus terang dan gelap; isi sel harian lulus dengan keyboard | "Semua alur tanpa mouse" BELUM DIVERIFIKASI |
