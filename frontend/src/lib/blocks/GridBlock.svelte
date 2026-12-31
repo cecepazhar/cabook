@@ -5,6 +5,7 @@
   import CellView from './CellView.svelte';
   import ItemTools from './ItemTools.svelte';
   import AddName from './AddName.svelte';
+  import { visibleField } from '$lib/cabook/visibility';
   import { cellKey, type BlockContext } from './context';
 
   let { block, ctx }: { block: Block; ctx: BlockContext } = $props();
@@ -43,7 +44,10 @@
           </th>
           {#each cells[r] ?? [] as cell, c (cell ? cellKey(cell) : `gap-${c}`)}
             <td class="p-1 text-center align-middle">
-              {#if cell}
+              {#if cell && visibleField(cell.field, (key) => {
+                const sibling = (cells[r] ?? []).find((x) => x?.field.key === key);
+                return sibling ? ctx.valueOf(sibling) : null;
+              })}
                 <CellView {cell} {ctx} label="{tx(row.label)}{cols[c]?.label.id ? `, ${tx(cols[c].label)}` : ''}" />
               {:else}
                 <span class="text-[var(--ca-text-muted)]">·</span>

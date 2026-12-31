@@ -25,6 +25,7 @@ export interface Field {
   options?: Option[];
   computed: boolean;
   custom: boolean;
+  show_if?: { field: string; eq: string };
 }
 
 export interface Address {

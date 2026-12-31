@@ -93,3 +93,6 @@ Tidak dilakukan: deploy, rilis, tag, belanja, kirim pesan, ubah `caframework` da
 - Nama, catatan PDF, dan ingatan Hana disimpan lewat antrean simpan saat diketik.
 - Format paket edisi mendapat kolom opsional `today_off_season` (disetujui pemilik 29-12-2026). `min_engine` tetap 1 karena belum ada rilis. Skema di folder catatan belum saya ubah; salinan yang berlaku ada di `skema/edition.schema.json`.
 - Tabel tanpa pemilih orang sekarang dihitung per orang lewat kolom bertipe `person`.
+- Menjelang awal puasa, Hari Ini menampilkan tiga pilihan (maju 1 hari, sesuai perkiraan, mundur 1 hari) dan menyimpan pilihan lewat `set_month_start`.
+- Kolom atau isian dengan `show_if` kini disembunyikan di tampilan saat syaratnya tidak terpenuhi; nilainya tetap tersimpan. Tautan ke Pengaturan tetap ada di samping tiga tombol awal puasa.
+- Penerbit Windows diisi `Fathforce Studio` lewat `bundle.publisher` di `crates/caf-app/tauri.conf.json`.

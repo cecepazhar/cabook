@@ -8,8 +8,8 @@ Uji edisi berbayar dan jam tiruan hanya berjalan di build debug dengan kunci lis
 | ID | Fitur | Status | Bukti | Celah |
 |---|---|---|---|---|
 | F-01 | Rak buku | Lulus | fase-4, fase-12/uji-pasang.log | |
-| F-02 | Mesin halaman | Lulus | fase-3, fase-4, fase-12/gate4-ulang.log | Kolom bersyarat `show_if` masih ditampilkan keduanya |
-| F-03 | Kalender | Lulus | fase-8/gate8.log, uji privat `tests/ask-start.mjs` | Menjelang Ramadan, Hari Ini menautkan ke Pengaturan; belum ada tiga tombol maju/sesuai/mundur |
+| F-02 | Mesin halaman | Lulus | fase-3, fase-4, fase-12/gate4-ulang.log | |
+| F-03 | Kalender | Lulus | fase-8/gate8.log, uji privat `tests/ask-start.mjs` | |
 | F-04 | Tambah sendiri | Lulus | fase-4, fase-8 | |
 | F-05 | Hari Ini | Lulus | fase-4, fase-8, uji privat `tests/off-season.mjs` | |
 | F-06 | Cetak dan PDF | Lulus | fase-5, fase-11 | |

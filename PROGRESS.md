@@ -60,7 +60,7 @@ Sumber tugas: `task.md` di folder catatan. Keputusan: `docs/KEPUTUSAN.md`. Statu
 | 4.4 | DONE | Multi-state checks, future dates disabled. | docs/bukti/fase-4/gate4.log |
 | 4.5 | DONE | Add, rename, reorder, hide items; add fields. | docs/bukti/fase-4/gate4.log |
 | 4.6 | DONE | Shelf with owned, preview, and read-only states; empty book creation. | docs/bukti/fase-4/gate4.log |
-| 4.7 | DOING | Today page across books. Ramadan card outside Ramadan. | kartu Ramadan di luar Ramadan belum diuji dengan edisi Ramadan |
+| 4.7 | DONE | Today page across books. Ramadan card outside Ramadan. | Hari Ini lintas buku; sisa qadha tampil di luar Ramadan; uji privat `tests/off-season.mjs` |
 | 4.8 | DONE | Hijri confirmation flow and settings. | docs/bukti/fase-4/gate4.log |
 | 4.9 | UNVERIFIED | Reading blocks: approved content only. Arabic font bundled with its licence file. | blok bacaan dan font Amiri terpasang; belum diuji dengan konten disetujui |
 | 4.10 | DONE | First-run flow, all states from ux.md section 7, Indonesian and English. | docs/bukti/fase-4/gate4.log |

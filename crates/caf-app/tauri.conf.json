@@ -26,6 +26,7 @@
   },
   "bundle": {
     "active": true,
+    "publisher": "Fathforce Studio",
     "targets": "all",
     "category": "Utility",
     "shortDescription": "Local-first encrypted desktop app",

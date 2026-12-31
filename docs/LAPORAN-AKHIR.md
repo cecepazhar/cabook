@@ -71,7 +71,7 @@ Installer jual dibangun tanpa `-Test`, dengan `CA_LICENSE_PUBKEY_V1` berisi kunc
 - Tidak ada updater di 1.0. Versi masih `0.1.1-dev`.
 - Riwayat git publik memuat artefak build lama; pencarian rahasia tidak menemukan apa pun.
 
-Diperbaiki di fase ini: nama anggota, catatan PDF, dan ingatan Hana bisa hilang bila aplikasi mati saat sedang diketik; sisa qadha dan poin bintang yang ditukar selalu dihitung 0.
+Diperbaiki di fase ini: nama anggota, catatan PDF, dan ingatan Hana bisa hilang bila aplikasi mati saat sedang diketik; sisa qadha dan poin bintang yang ditukar selalu dihitung 0; kolom bersyarat `show_if` kini disembunyikan saat tidak berlaku; Hari Ini menampilkan tiga pilihan awal puasa (maju, sesuai, mundur).
 
 Tabel lengkap F-01–F-13, K-01–K-22, dan ukuran mutu: `docs/TABEL-PERSYARATAN.md`.
 

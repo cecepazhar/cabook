@@ -3,6 +3,7 @@
   import { formatValue, tx } from '$lib/cabook/text';
   import { t } from '$lib/i18n/index.svelte';
   import { write } from '$lib/cabook/api';
+  import { visibleField } from '$lib/cabook/visibility';
   import FieldInput from './FieldInput.svelte';
   import AddName from './AddName.svelte';
   import type { BlockContext } from './context';
@@ -74,19 +75,22 @@
     </thead>
     <tbody>
       {#each rows as row, i (row.id)}
+        {@const values = merged(row.id, row.values)}
         <tr class="border-t border-[var(--ca-border)]">
           {#each columns as column (column.key)}
             <td class="p-1 align-top">
-              {#if column.computed}
-                <output class="block px-2 py-1.5 text-right tabular-nums">{formatValue(row.values[column.key], column.type)}</output>
-              {:else}
-                <FieldInput
-                  field={column}
-                  value={merged(row.id, row.values)[column.key] ?? null}
-                  label="{tx(column.label)} {i + 1}"
-                  disabled={!ctx.view().writable && !ctx.view().demo}
-                  save={(value) => !ctx.view().demo && edit(row, column, value)}
-                />
+              {#if visibleField(column, (key) => values[key] ?? null)}
+                {#if column.computed}
+                  <output class="block px-2 py-1.5 text-right tabular-nums">{formatValue(row.values[column.key], column.type)}</output>
+                {:else}
+                  <FieldInput
+                    field={column}
+                    value={values[column.key] ?? null}
+                    label="{tx(column.label)} {i + 1}"
+                    disabled={!ctx.view().writable && !ctx.view().demo}
+                    save={(value) => !ctx.view().demo && edit(row, column, value)}
+                  />
+                {/if}
               {/if}
             </td>
           {/each}
@@ -109,7 +113,7 @@
           <tr class="border-t-2 border-[var(--ca-border)] print:hidden" data-draft-row>
             {#each columns as column (column.key)}
               <td class="p-1 align-top">
-                {#if !column.computed}
+                {#if !column.computed && visibleField(column, (key) => draft[key] ?? null)}
                   <FieldInput
                     field={column}
                     value={draft[column.key] ?? null}

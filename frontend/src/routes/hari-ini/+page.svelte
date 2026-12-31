@@ -3,7 +3,7 @@
   import { getLocale, setLocale, t } from '$lib/i18n/index.svelte';
   import SummaryBlock from '$lib/blocks/SummaryBlock.svelte';
   import CalmButtons from '$lib/cabook/CalmButtons.svelte';
-  import { readMonths, readToday } from '$lib/cabook/api';
+  import { readMonths, readShelf, readToday, write } from '$lib/cabook/api';
   import { errorText } from '$lib/cabook/autosave';
   import { invoke_cabookBackup } from '$lib/api/generated_bindings';
   import { formatDate, tx } from '$lib/cabook/text';
@@ -11,26 +11,54 @@
 
   let data = $state<{ date: string; cards: TodayCard[] } | null>(null);
   let failure = $state('');
+  let edition = $state('');
 
   // From three days before a fasting month until its start is confirmed, ask when it begins.
-  let askStart = $state(false);
+  let askStart = $state<{ year: number; month: number; estimated: string } | null>(null);
+  let startFailure = $state('');
+  let savingStart = $state(false);
+
   async function checkStart(cards: TodayCard[]) {
     const soon = cards.find((c) => c.period.startsWith('H:') && c.daysUntil > 0 && c.daysUntil <= 3);
-    if (!soon) return;
+    if (!soon) {
+      askStart = null;
+      return;
+    }
     const [year, month] = soon.period.slice(2).split('-').map(Number);
-    const { months } = await readMonths(year);
-    askStart = months.some((m) => m.month === month && !m.confirmed);
+    const [{ months }, shelf] = await Promise.all([readMonths(year), readShelf()]);
+    const found = months.find((m) => m.month === month && !m.confirmed);
+    edition = shelf.editions.find((e) => e.status === 'licensed')?.key ?? '';
+    askStart = found ? { year, month, estimated: found.estimated } : null;
   }
 
   function load() {
     failure = '';
-    askStart = false;
+    askStart = null;
     readToday().then((d) => {
       data = d;
       return checkStart(d.cards);
     }).catch((e) => (failure = errorText(e)));
   }
   load();
+
+  const shiftDate = (iso: string, days: number) => {
+    const date = new Date(`${iso}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() + days);
+    return date.toISOString().slice(0, 10);
+  };
+
+  async function chooseStart(start: string) {
+    if (!askStart || !edition) return;
+    startFailure = '';
+    savingStart = true;
+    try {
+      await write({ op: 'set_month_start', edition, year: askStart.year, month: askStart.month, start });
+      load();
+    } catch (e) {
+      startFailure = errorText(e);
+    }
+    savingStart = false;
+  }
 
   let remind = $state(false);
   invoke_cabookBackup({ op: 'status' }).then((s) => (remind = s.remind), () => {});
@@ -43,7 +71,31 @@
   <PageHeader title={t('nav.hari-ini')} />
   {#if data}<p class="mt-0 text-[var(--ca-text-muted)]">{formatDate(data.date, { dateStyle: 'full' })}</p>{/if}
   {#if askStart}
-    <p class="text-sm" role="status">{t('cabook.askStart')} <a class="underline" href="/settings?tab=hijri">{t('cabook.askStartOpen')}</a></p>
+    <div class="mb-2 rounded-lg border border-[var(--ca-border)] bg-[var(--ca-surface)] p-3 text-sm" role="status">
+      <p class="m-0">{t('cabook.askStart')}</p>
+      <div class="mt-2 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          class="rounded-md border border-[var(--ca-border)] bg-[var(--ca-surface)] px-2 py-1 disabled:opacity-40"
+          disabled={!edition || savingStart}
+          onclick={() => chooseStart(shiftDate(askStart!.estimated, -1))}
+        >{t('cabook.askEarlier', { date: formatDate(shiftDate(askStart!.estimated, -1), { dateStyle: 'medium' }) })}</button>
+        <button
+          type="button"
+          class="rounded-md border border-[var(--ca-border)] bg-[var(--ca-surface)] px-2 py-1 disabled:opacity-40"
+          disabled={!edition || savingStart}
+          onclick={() => chooseStart(askStart!.estimated)}
+        >{t('cabook.askMatch', { date: formatDate(askStart!.estimated, { dateStyle: 'medium' }) })}</button>
+        <button
+          type="button"
+          class="rounded-md border border-[var(--ca-border)] bg-[var(--ca-surface)] px-2 py-1 disabled:opacity-40"
+          disabled={!edition || savingStart}
+          onclick={() => chooseStart(shiftDate(askStart!.estimated, 1))}
+        >{t('cabook.askLater', { date: formatDate(shiftDate(askStart!.estimated, 1), { dateStyle: 'medium' }) })}</button>
+        <a class="underline" href="/settings?tab=hijri">{t('cabook.askStartOpen')}</a>
+      </div>
+      {#if startFailure}<p class="mb-0 mt-1 text-sm text-[var(--ca-danger)]" role="alert">{startFailure}</p>{/if}
+    </div>
   {/if}
   {#if remind}
     <p class="text-sm" role="status">{t('cabook.backupReminder')} <a class="underline" href="/settings">{t('cabook.backupOpen')}</a></p>
