@@ -22,6 +22,7 @@
 
 mod cacalm;
 mod commands;
+mod external_pdf;
 mod jobs;
 mod print;
 mod splash;
@@ -44,8 +45,12 @@ pub fn run_with_start(start: std::time::Instant) {
 
     #[cfg(desktop)]
     {
-        builder = builder.plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+        builder = builder.plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
             use tauri::Manager;
+            if let Some(path) = external_pdf::requested(&args) {
+                external_pdf::open(app, path);
+                return;
+            }
             if let Some(main) = app.get_webview_window("main") {
                 // set_focus() alone leaves a minimized window in the taskbar
                 if main.is_minimized().unwrap_or(false) {
@@ -88,6 +93,16 @@ pub fn run_with_start(start: std::time::Instant) {
             let splash_window = splash::create(app);
             window::create_main_window(app, splash_window)?;
             jobs::start();
+
+            #[cfg(desktop)]
+            {
+                use tauri::Manager;
+                app.manage(external_pdf::BrowserArgs(window::browser_args(app)));
+                let args: Vec<String> = std::env::args().collect();
+                if let Some(path) = external_pdf::requested(&args) {
+                    external_pdf::open(app.handle(), path);
+                }
+            }
 
             #[cfg(desktop)]
             app.handle()
